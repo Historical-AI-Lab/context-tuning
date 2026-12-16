@@ -281,3 +281,70 @@ and after any header or persona line (`stage3/report3.py`; all openers in `work/
   100 (another ~$0.50) and compare.* User: Yes, good plan.
 - **D5. Pilot review size.** Review all 100 pilot questions, then about 50 of the first 900?
   *Default: yes.* User: No, to be honest I'm going to be exhausted after reviewing 100. Let's stop there. I'm not that much of a perfectionist.
+
+---
+
+## Implementation status (2026-12-16): Stage 3 complete
+
+- **3a:** 148 hand-written questions over all 91 cells (`work/3a/examples.jsonl`), written with
+  `stage3/write_examples.py`. No passages were excluded.
+- **3b:** `question-codebook.md`, final prompt `5f6999abb1aa`. The user's edits after the pilot
+  are in "Shape and length": the question elicits the span, it does not summarize it; a second
+  clause only if a speaker couldn't be expected to add it unprompted; details may be omitted.
+- **3c:** `work/3c/questions.jsonl`, 9,996 questions: 9,841 from the model (`source: "3c"`),
+  148 from 3a (`"3a"`), 7 accepted by the user despite a false date flag (`"3c-accepted"`,
+  listed in `work/3c/accepted.jsonl`). 4 specs have no question (2 refusals, 1 max_tokens,
+  1 sampled date missing). Medium effort (D4, settled by a blind review of 50). $49.29 in all.
+  Report: `work/3c/report.md`. Details and the review analysis: `labnotebook.md`, 2026-12-16.
+- **Explainer for collaborators:** `question-templates-explainer.md`.
+- **Repository:** `github.com/Historical-AI-Lab/context-tuning`, rooted at `situate/`.
+  `sft/work/` is git-ignored; hand-made data files there were added with `git add -f`, and any
+  new hand-made file there needs the same.
+
+## Handoff to Stage 4 (building the answers)
+
+Stage 4 is specified in `planning-overview-revised.md` (Stage 4 and Appendix A). These Stage 3
+decisions change it or constrain it:
+
+1. **Natural continuations stay in the answer (user, 2026-12-16).** The question writer was
+   told not to anticipate every remark a speaker would naturally add, so questions are often
+   narrower than their spans ("What was a newly hatched salmon alevin like?" for a span that
+   goes on to its survival rate). The overview's reshaper instructions must be relaxed
+   accordingly:
+   - Appendix A says "Select the shortest contiguous run of sentences that fully answers the
+     question; stop as soon as it is answered."
+   - Stage 4 says "optionally truncating the last sentence once the answer is complete."
+   Both would cut exactly the continuations the questions now leave implicit. The answer
+   should keep the span's natural continuation of the topic, stopping only where the text
+   turns to something a speaker answering this question would not go on to say.
+2. **Inputs.** Join `work/3c/questions.jsonl` (one row per spec; `question` is final text) to
+   `work/2/specs.jsonl` on `spec_id` for answer type, response mode (7,362 answer, 2,634
+   performance), `span`, `context_span` (reply), `period_contrast` (short fact),
+   `referent_year`. Passages from `work/1b/passages.jsonl`, hash-checked with
+   `common1b.check_frozen()`; spans are 1-based and inclusive (median 3 sentences).
+3. **Dict headers are part of the question.** For dict-header specs the `question` field
+   already begins with the code-written line (`{date: 1870s, genre: treatise}\n…`). Prose
+   headers and persona lines are likewise part of the question text.
+4. **The voice date is `referent_year`,** not the publication year (the Appendix A prompt
+   says "a book published in {year}"; use the referent year).
+5. **Running heads and page numbers** were stripped in 1b with precision-favouring rules;
+   leftovers ("… 224 SYRIANS AND ROMAN CATHOLICS …") are expected and are Stage 4's to remove,
+   as the overview says.
+6. **Verse.** IDI text has no line breaks; the performance prompt restores lineation, and the
+   diff check must allow only whitespace changes. **Still undecided** (labnotebook): what to do
+   with verse numbers inside spans ("21", "72 1" in a psalter) — authentic there, noise in most
+   poetry. Needs one rule before the Stage 4 prompt is written.
+7. **Reply.** The question already quotes the context lines; the answer is the span (the next
+   speech) verbatim.
+8. **Reuse.** `stage3/run_questions.py` is the template for a batch runner (chunks drawn once,
+   prompt-hash and effort stamping, one resend on failed checks, `assemble`, an accepted-
+   overrides file). Name new modules uniquely (`common4`, `checks4`, `report4`): tests share
+   one pytest process. Interpreter: `/Users/tunder/Dropbox/python/py310hf/bin/python3`.
+9. **Working habits the user has confirmed.** Pilot about 100, then ask before each larger
+   spend. The user reviews about 50 items, not 100. Rule checks favour precision. For any blind
+   A/B review, balance the order: the 3c review showed a strong first-position preference
+   (21–9), and an unbalanced random order (medium shown first in only 18 of 48) partly hid the
+   real difference.
+10. **Stage 5 note.** The four-word opener cap is dropped (3.6), and the date-leakage check in
+    `stage3/checks3.py` flags subject dates that equal the voice year (7 false positives in
+    10,000); reuse it with that in mind.
