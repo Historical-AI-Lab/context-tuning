@@ -1,0 +1,1758 @@
+wd_label	n_volumes	n_authors	examples
+writer	50124	8347	William Shakespeare; Walter Scott; Charles Dickens
+poet	16177	1875	William Shakespeare; Walter Scott; Robert Louis Stevenson
+novelist	14669	1438	Walter Scott; Charles Dickens; William Makepeace Thackeray
+historian	12560	1992	Walter Scott; Washington Irving; Thomas Carlyle
+journalist	11982	2062	Charles Dickens; Robert Louis Stevenson; John Ruskin
+politician	10845	2684	Washington Irving; Macaulay, Thomas Babington Macaulay; Edward Bulwer-Lytton
+university teacher	10387	2296	John Ruskin; Oliver Wendell Holmes; Jacob Abbott
+playwright	7955	697	William Shakespeare; Walter Scott; Charles Dickens
+philosopher	6687	786	John Ruskin; Thomas Carlyle; Ralph Waldo Emerson
+translator	6226	932	Walter Scott; Thomas Carlyle; Henry Wadsworth Longfellow
+lawyer	6025	1446	Walter Scott; Washington Irving; John Fiske
+biographer	5347	568	Walter Scott; Washington Irving; Ralph Waldo Emerson
+literary critic	5083	374	Walter Scott; John Ruskin; Thomas Carlyle
+theologian	4752	842	Swedenborg, Emanuel; Samuel Taylor Coleridge; Johann Wolfgang von Goethe
+essayist	4636	282	Robert Louis Stevenson; Washington Irving; Thomas Carlyle
+children's writer	4437	331	Charles Dickens; Robert Louis Stevenson; Rudyard Kipling
+botanist	4257	1043	Charles Dickens; Herbert Spencer; Johann Wolfgang von Goethe
+jurist	4181	722	Walter Scott; James Russell Lowell; William Hickling Prescott
+editor	3789	709	Charles Dickens; George Eliot; John Gibson Lockhart
+linguist	3417	467	Walter Scott; Thomas Carlyle; Geoffrey Chaucer
+physician	3267	980	Oliver Goldsmith; Oliver Wendell Holmes; Charles Lever
+zoologist	3253	653	Johann Wolfgang von Goethe; Thomas Henry Huxley; Alpheus Spring Packard
+diplomat	3192	604	Nathaniel Hawthorne; Washington Irving; James Russell Lowell
+short story writer	3011	144	Walter Scott; Charles Dickens; Robert Louis Stevenson
+prose writer	2956	105	Charles Dickens; William Makepeace Thackeray; Edward Bulwer-Lytton
+author	2950	580	Charles Dickens; Jacob Abbott; Herbert Spencer
+teacher	2306	500	Thomas Carlyle; James Russell Lowell; Mark Twain
+scientific collector	2244	493	David Starr Jordan; Theodore Roosevelt; Asa Gray
+autobiographer	2198	182	Rudyard Kipling; Anthony Trollope; Mark Twain
+naturalist	2166	406	John Burroughs; Johann Wolfgang von Goethe; Thomas Henry Huxley
+botanical collector	2094	513	John Stuart Mill; Alpheus Spring Packard; Asa Gray
+economist	1994	423	Herbert Spencer; John Stuart Mill; Harriet Martineau
+painter	1947	543	John Ruskin; Johann Wolfgang von Goethe; Winslow Homer
+librettist	1938	184	Rudyard Kipling; Ralph Waldo Emerson; Percy Bysshe Shelley
+dramaturge	1928	44	William Shakespeare; Oliver Goldsmith; Balzac, Honoré de
+judge	1912	459	Walter Scott; Samuel Pepys; Henry Fielding
+actor	1889	241	William Shakespeare; Arthur Wing Pinero; Charles Dudley Warner
+art historian	1879	327	John Ruskin; Johann Wolfgang von Goethe; John Addington Symonds
+science fiction writer	1833	131	Edward Bulwer-Lytton; Rudyard Kipling; Nathaniel Hawthorne
+screenwriter	1793	278	Rudyard Kipling; Henry James; H. G. Wells
+anthropologist	1672	347	Herbert Spencer; Thomas Henry Huxley; Hubert Howe Bancroft
+mathematician	1599	350	Thomas Carlyle; Swedenborg, Emanuel; Charles Davies
+librarian	1566	386	Johann Wolfgang von Goethe; John Richard Green; Friedrich Schiller
+explorer	1537	452	Theodore Roosevelt; Bayard Taylor; Edward Drinker Cope
+geologist	1522	398	Alpheus Spring Packard; William Morris Davis; Nathaniel Shaler
+barrister	1494	428	Henry Hallam; John Morley; Bryce, James Bryce
+stage actor	1488	128	William Shakespeare; Arthur Wing Pinero; Molière
+Christian minister	1474	334	Ralph Waldo Emerson; Edward Everett Hale; William Ellery Channing
+philologist	1464	345	Matthew Arnold; Henry Hallam; William Wilson Hunter
+entomologist	1454	369	Samuel Hubbard Scudder; John Bernhardt Smith; John Lubbock, 1st Baron Avebury
+publisher	1427	301	Balzac, Honoré de; James Russell Lowell; Daniel Defoe
+military officer	1383	458	James Fenimore Cooper; Abraham Lincoln; Frederick Marryat
+Anglican priest	1377	324	John Henry Newman; Jonathan Swift; Richard Chenevix Trench
+pedagogue	1331	245	James Russell Lowell; Jacob Abbott; Leo Tolstoy
+poet lawyer	1320	44	Walter Scott; Macaulay, Thomas Babington Macaulay; Henry James
+opinion journalist	1301	198	Daniel Defoe; Mark Twain; Johann Wolfgang von Goethe
+archaeologist	1290	342	Thomas Jefferson; John Lubbock, 1st Baron Avebury; Jesse Walter Fewkes
+sociologist	1267	174	John Ruskin; Herbert Spencer; H. G. Wells
+researcher	1195	586	Charles Morris; John T. Prince; David A. Wells
+musicologist	1175	134	Walter Scott; Robert Burns; George Lyman Kittredge
+diarist	1174	88	Ralph Waldo Emerson; Johann Wolfgang von Goethe; Byron, George Gordon Byron
+cleric	1085	273	Charles Kingsley; Augustine of Hippo; George MacDonald
+physicist	1065	266	Swedenborg, Emanuel; Johann Wolfgang von Goethe; John Tyndall
+paleontologist	1034	163	Thomas Henry Huxley; Alpheus Spring Packard; Thomas Jefferson
+composer	1019	388	Johann Wolfgang von Goethe; Mahaffy, J. P.; Rabindranath Tagore
+biologist	1013	216	Thomas Henry Huxley; Henry Drummond; Herbert William Conn
+literary historian	1011	129	Thomas Carlyle; John Morley; Samuel Johnson
+ornithologist	994	231	Theodore Roosevelt; Gilbert White; Alfred Russel Wallace
+art critic	974	79	John Ruskin; Balzac, Honoré de; Johann Wolfgang von Goethe
+photographer	956	228	Thomas Henry Huxley; Winslow Homer; John Henry Parker
+priest	933	199	James Anthony Froude; Charles Kingsley; Plutarch
+businessperson	913	282	Daniel Defoe; United States.; Charles Francis Adams Jr.
+engineer	905	366	Francis Hopkinson Smith; Walter Bagehot; George Washington
+architect	884	222	John Ruskin; Thomas Jefferson; William Morris
+abolitionist	842	72	Macaulay, Thomas Babington Macaulay; Ralph Waldo Emerson; Harriet Beecher Stowe
+illustrator	819	222	Winslow Homer; William Morris; Chesterton, G. K.
+classical philologist	810	238	William Smith; Albert Harkness; Mahaffy, J. P.
+missionary	803	317	Thomas Chalmers; Jonathan Edwards; John Wesley
+literary scholar	802	148	Johann Wolfgang von Goethe; Van Dyke, Henry; Brander Matthews
+chemist	781	331	John William Draper; Jacques Loeb; Francis Gano Benedict
+educator	765	272	William Francis Allen; George Ticknor; Thomas Hopkins Gallaudet
+psychologist	752	178	Herbert Spencer; William James; Havelock Ellis
+songwriter	745	79	Robert Louis Stevenson; Robert Burns; Thomas Moore
+scientist	733	113	Thomas Carlyle; Swedenborg, Emanuel; Francis Bacon
+political scientist	731	87	Albert Bushnell Hart; Edmund Burke; Henry Cabot Lodge
+military personnel	729	275	Julius Caesar; Xenophon; Alexander Hamilton
+geographer	728	190	Harriet Martineau; William Morris Davis; Richard Hakluyt
+editing staff	716	105	James Anthony Froude; William Dean Howells; Henry James
+lexicographer	713	116	William Smith; Richard Chenevix Trench; Samuel Johnson
+pastor	707	126	Jacob Abbott; William Ellery Channing; Abbott, John S. C.
+professor	705	154	Henry Wadsworth Longfellow; Brander Matthews; Ernest Renan
+hymnwriter	683	116	John Henry Newman; William Cowper; John Dryden
+travel writer	676	93	Mark Twain; Francis Parkman; Johann Wolfgang von Goethe
+inventor	673	182	Swedenborg, Emanuel; Thomas Jefferson; John Tyndall
+critic	668	92	Samuel Taylor Coleridge; Matthew Arnold; Joseph Addison
+parson	656	97	Ralph Waldo Emerson; Gilbert White; Samuel Purchas
+orientalist	656	163	Müller, F. Max; Edwin Arnold; Georg Ebers
+classical scholar	653	151	Edward Gibbon; George Grote; Thomas Kerchever Arnold
+lyricist	649	67	Geoffrey Chaucer; William Wordsworth; Byron, George Gordon Byron
+surgeon	634	238	Tobias Smollett; Comstock, J. L.; Daniel Garrison Brinton
+traveler	609	108	Rudyard Kipling; Jack London; George Borrow
+astronomer	602	171	Denison Olmsted; Thomas Dick; Simon Newcomb
+physician writer	580	33	Oliver Goldsmith; Oliver Wendell Holmes; Friedrich Schiller
+ethnologist	571	125	Hubert Howe Bancroft; Jesse Walter Fewkes; Richard Francis Burton
+statesperson	564	50	Johann Wolfgang von Goethe; Theodore Roosevelt; Thomas Jefferson
+academic	557	113	John Lothrop Motley; George Bancroft; Arthur Penrhyn Stanley
+soldier	554	186	Mark Twain; Cervantes Saavedra, Miguel de; Charles Francis Adams Jr.
+artist	543	187	William Morris; Rabindranath Tagore; Edward FitzGerald
+governor	541	159	Theodore Roosevelt; Thomas Jefferson; Woodrow Wilson
+humorist	540	74	Mark Twain; Thomas Hood; Kate Douglas Wiggin
+statistician	519	105	William Wilson Hunter; John Lubbock, 1st Baron Avebury; Worcester, Joseph E.
+ichthyologist	516	95	Thomas Henry Huxley; David Starr Jordan; Edward Drinker Cope
+physiologist	514	122	Thomas Henry Huxley; Michael Foster; Thomas Hunt Morgan
+curator	501	148	Asa Gray; Edward S. Morse; Richard Owen
+social critic	490	7	Charles Dickens; Jane Addams; Bertrand Russell
+ambassador	484	49	Washington Irving; John Quincy Adams; Carl Schurz
+suffragist	484	140	John Stuart Mill; Harriet Martineau; Louisa May Alcott
+war correspondent	475	51	Rudyard Kipling; Richard Harding Davis; Jack London
+art collector	473	131	Johann Wolfgang von Goethe; Horace Walpole; Ward, Thomas Humphry
+preacher	473	105	Abbott, John S. C.; John Bunyan; Frederick William Robertson
+non-fiction writer	471	136	Charles Oman; Gertrude Atherton; John Franklin Genung
+naval officer	463	210	Frederick Marryat; Mahan, A. T.; Andrew Mcfarland Davis
+bishop	454	102	Phillips Brooks; Augustine of Hippo; Jeremy Taylor
+court reporter	450	4	Charles Dickens; Dickens, Mamie; Household words :
+Catholic priest	450	153	John Henry Newman; Augustine of Hippo; Robert Hugh Benson
+parliamentary stenographer	449	3	Charles Dickens; Dickens, Mamie; Household words :
+mycologist	444	111	Nathaniel Lord Britton; John Merle Coulter; John Lindley
+draftsperson	444	125	Johann Wolfgang von Goethe; Thomas Jefferson; Edward FitzGerald
+banker	438	112	George Grote; John Lubbock, 1st Baron Avebury; Edmund Clarence Stedman
+social reformer	427	58	John Stuart Mill; William Morris; Frederick Denison Maurice
+aesthetician	424	10	John Ruskin; Friedrich Schiller; Jonathan Edwards
+church historian	410	80	Arthur Penrhyn Stanley; Philip Schaff; August Neander
+satirical novelist	406	9	Edward Bulwer-Lytton; Jane Austen; Jonathan Swift
+scholar of English	403	93	Barrett Wendell; Walter William Skeat; Henry Morley
+Anglican theologian	391	76	Frederick William Robertson; Brooke Westcott; Farrar, F. W.
+clergyman	390	111	Lyman Abbott; Samuel Longfellow; Gardiner Spring
+orator	375	36	Ralph Waldo Emerson; Julius Caesar; Dole, Charles F.
+civil engineer	369	141	Francis Hopkinson Smith; Andrew Mcfarland Davis; Mansfield Merriman
+scientific illustrator	355	79	Samuel Hubbard Scudder; James Dwight Dana; John Obadiah Westwood
+anatomist	342	89	Thomas Henry Huxley; Edward Drinker Cope; Simon Henry Gage
+Protestant theologian	340	104	August Neander; Heinrich August Wilhelm Meyer; Otto Pfleiderer
+horticulturist	324	60	Francis Parkman; United States.; John Evelyn
+ecologist	316	49	Gilbert White; Henry David Thoreau; Howard, L. O.
+entrepreneur	306	106	Charles Francis Adams Jr.; Edward Atkinson; William Penn
+director	304	78	Arthur Wing Pinero; Henrik Ibsen; William Temple Hornaday
+daguerreotypist	300	1	John Ruskin
+biblical scholar	298	71	Heinrich August Wilhelm Meyer; Charles Foster Kent; Henry Alford
+civil servant	287	118	Le Moine, J. M.; Hanson, J. W.; Ewald, Alex. Charles
+lepidopterist	286	41	Alpheus Spring Packard; Samuel Hubbard Scudder; Augustus Radcliffe Grote
+satirist	284	30	Jonathan Swift; Alexander Pope; John Kendrick Bangs
+folklorist	280	55	Andrew Lang; Charles Godfrey Leland; Baring-Gould, S.
+women's rights activist	272	61	Harriet Martineau; Annie Besant; George Sand
+bookseller	272	65	Hubert Howe Bancroft; Samuel Johnson; John Henry Parker
+musician	269	108	Romain Rolland; Sidney Lanier; Omar Khayyam.
+meteorological observer	269	107	Charles Augustus Young; Elliott Coues; Alexander Winchell
+carcinologist	268	49	Thomas Henry Huxley; James Dwight Dana; Francis Hobart Herrick
+scholar	268	59	Andrew Lang; Brougham and Vaux, Henry Brougham; John Franklin Genung
+cartographer	264	92	Richard Francis Burton; George Washington; Alexander von Humboldt
+antiquarian	262	117	Planché, J. R.; Cumberland and Westmorland Antiquarian and Archaeological Society.; King, R. J.
+music critic	260	61	Johann Wolfgang von Goethe; Richard Wagner; Robert Smythe Hichens
+printmaker	260	58	Johann Wolfgang von Goethe; Winslow Homer; William Blake
+peace activist	258	48	David Starr Jordan; Dickinson, G. Lowes; Edward Atkinson
+theatre manager	256	46	Johann Wolfgang von Goethe; Percy MacKaye; Bjørnson, Bjørnstjerne
+astrologer	255	20	Geoffrey Chaucer; Francis Bacon; William Butler Yeats
+farmer	251	49	Robert Burns; Abraham Lincoln; George Washington
+mineralogist	250	71	Johann Wolfgang von Goethe; James Dwight Dana; Edward Salisbury Dana
+medical author	245	16	Oliver Wendell Holmes; Silas Weir Mitchell; Worthington Hooker
+political economist	242	49	John Stuart Mill; Francis Amasa Walker; George Holyoake
+army officer	238	63	Charles Francis Adams Jr.; Francis Amasa Walker; George Washington
+Bible translator	235	72	Philip Schaff; Martin Luther; Franz Delitzsch
+pathologist	231	90	Hrdlička, Aleš; Noorden, Carl von; John Abercrombie
+feminist	230	49	Harriet Martineau; Annie Besant; Jane Addams
+theatrical producer	230	11	Oliver Goldsmith; William Dunlap; Henry Irving
+film director	229	79	Rabindranath Tagore; Blasco Ibáñez, Vicente; George Ade
+printer	228	54	Mark Twain; William Chambers; Joel Munsell
+conductor	226	99	Arthur Sullivan; Richard Wagner; Victor Herbert
+lecturer	225	71	Lyman Abbott; Robert Green Ingersoll; Caroline Healey Dall
+military physician	225	57	Friedrich Schiller; John Lawrence LeConte; Green, Samuel A.
+visual artist	221	54	Johann Wolfgang von Goethe; Giorgio Vasari; Harry Johnston
+aristocrat	221	49	Byron, George Gordon Byron; Dunsany, Edward John Moreton Drax Plunkett; Sidney Webb
+philanthropist	220	73	Hannah More; Robert Charles Winthrop; Andrew Carnegie
+Indologist	218	61	Müller, F. Max; William Dwight Whitney; James Talboys Wheeler
+bibliographer	215	55	William Thomas Lowndes; Stirling Maxwell, William; Worthington Chauncey Ford
+aphorist	215	8	Mark Twain; Johann Wolfgang von Goethe; Ambrose Bierce
+genealogist	214	81	Edmund Lodge; Joseph Jackson Howard; James Grant Wilson
+consul	211	18	Nathaniel Hawthorne; Crowe, J. A.; Sarolea, Charles
+music educator	210	87	Arthur Sullivan; Daniel Gregory Mason; George Frederick Root
+Catholic theologian	208	81	Robert Hugh Benson; John Lingard; George Salmon
+malacologist	208	64	George Washington Tryon; Edward S. Morse; Addison Emery Verrill
+justice of the peace	207	12	Samuel Pepys; Henry Fielding; Freeman, Edward Augustus
+merchant	205	69	Heinrich Heine; John Galt; Marco Polo
+crime fiction writer	200	43	Arthur Conan Doyle; Chesterton, G. K.; Gaboriau, Emile
+Western author	200	3	James Fenimore Cooper; Owen Wister; Ridgwell Cullum
+archivist	197	69	John McClintock; John Cordy Jeaffreson; Jules Michelet
+numismatist	197	47	Theodor Mommsen; Charles Oman; William Cowper Prime
+polygraph	197	2	Oliver Goldsmith; Courtilz de Sandras, Gatien
+meteorologist	196	48	William Morris Davis; Alexander von Humboldt; Elias Loomis
+mountaineer	192	49	Leslie Stephen; John Tyndall; John Muir
+Catholic bishop	191	67	Augustine of Hippo; John England; John Young
+pteridologist	190	36	Nathaniel Lord Britton; John Lindley; William Jackson Hooker
+trade unionist	190	62	Thomas Hughes; California.; Scott Nearing
+cricketer	190	59	George Rawlinson; Thomas Hughes; Charles Greville
+Egyptologist	189	41	Georg Ebers; Archibald Sayce; E. A. Wallis Budge
+neurologist	188	70	Silas Weir Mitchell; Sigmund Freud; George Lincoln Walton
+theatre critic	187	40	William Winter; Heinrich Heine; George Henry Lewes
+military historian	186	36	Charles Oman; Mahan, A. T.; William Francis Patrick Napier
+polymath	183	11	Johann Wolfgang von Goethe; Benjamin Franklin; John Muir
+Esperantist	180	33	Leo Tolstoy; Jules Verne; Leo Wiener
+mystic	178	15	Swedenborg, Emanuel; Helena Blavatsky; William Butler Yeats
+pacifist	178	26	Leo Tolstoy; Nicholas Murray Butler; Bertrand Russell
+Unitarian pastor	178	3	Ralph Waldo Emerson; Fox, W. J.; József Ferencz
+head teacher	175	59	Farrar, F. W.; Edwin Abbott Abbott; Pasquale Villari
+hispanist	175	10	William Hickling Prescott; Richard Chenevix Trench; Knapp, William Ireland
+spy	173	14	Daniel Defoe; Richard Francis Burton; John Buchan
+landscape architect	173	42	United States.; Frederick Law Olmsted; Charles Mulford Robinson
+historian of Modern Age	170	21	George Bancroft; Henry Adams; Adolphus William Ward
+herpetologist	169	42	Edward Drinker Cope; Charles Conrad Abbott; Oliver Perry Hay
+romanist	169	54	Charles Hall Grandgent; George Ticknor; Velázquez de la Cadena, Mariano
+political theorist	167	8	Dante Alighieri; William Graham Sumner; Jane Addams
+organist	167	71	Arthur Sullivan; Sidney Lanier; George Frideric Handel
+pharmacist	167	52	Henry Morley; Ferdinand von Mueller; Richard Owen
+tragedy writer	166	6	Aeschylus; Euripides; Sophocles
+geneticist	163	28	Thomas Hunt Morgan; Charles Benedict Davenport; Castle, William E.
+collector	161	53	Halliwell-Phillipps, J. O.; Stirling Maxwell, William; Russell Sturgis
+newspaper editor	161	66	James Jackson Jarves; Eliza Lee Cabot Follen; Downing, A. J.
+foreign minister	160	28	Thomas Jefferson; Alphonse de Lamartine; Edward Everett
+logician	159	20	Richard Whately; William Stanley Jevons; Hermann Lotze
+theatre director	158	29	Arthur Wing Pinero; Richard Wagner; Molière
+deacon	158	15	James Anthony Froude; Geikie, Cunningham; John Chrysostom
+pamphleteer	158	5	Jonathan Swift; Elizabeth Barrett Browning; Goldwin Smith
+art theorist	157	7	Johann Wolfgang von Goethe; William Morris; Giorgio Vasari
+eugenicist	156	12	David Starr Jordan; Charles Benedict Davenport; Edward Alsworth Ross
+sculptor	156	58	Percy Hetherington Fitzgerald; William Wetmore Story; Benvenuto Cellini
+literary editor	156	22	William Smith; George William Curtis; John Austin Stevens
+bryologist	155	32	Nathaniel Lord Britton; John Lindley; Ferdinand von Mueller
+zoological collector	155	44	Alfred Russel Wallace; Daniel Giraud Elliot; Addison Emery Verrill
+magistrate	153	21	Henry Fielding; Plutarch; James Dyer Ball
+presbyter	153	34	Richard Hakluyt; Crockett, S. R.; John Colenso
+archbishop	153	24	Richard Chenevix Trench; Richard Whately; Nicholas Patrick Stephen Wiseman
+evolutionary biologist	152	13	Thomas Henry Huxley; Thomas Hunt Morgan; George John Romanes
+sailor	151	43	Frederick Marryat; George Henry Preble; Herman Melville
+human rights defender	150	17	Jonathan Swift; Jane Addams; Bourne, H. R. Fox
+psychiatrist	149	74	Henry Maudsley; Hamilton, Allan McLane; Charles Arthur Mercier
+suffragette	147	49	Jane Addams; Ellen Glasgow; Elizabeth Robins
+member of parliament	146	49	Samuel Warren; Theodor Mommsen; John Davis Long
+marine biologist	146	42	Alpheus Hyatt; William Beebe; John Arthur Thomson
+man of letters	145	27	Mahaffy, J. P.; Barrett Wendell; Manly, John Matthews
+correspondent	145	19	Joseph Addison; Voltaire; Jean-Jacques Rousseau
+collector of fairy tales	144	25	Andrew Lang; Halliwell-Phillipps, J. O.; Thomas Frederick Crane
+historian of classical antiquity	143	19	Ernst Curtius; Theodor Mommsen; William Watson Goodwin
+film screenwriter	142	28	Barrie, J. M.; Anton Chekhov; Rupert Hughes
+pianist	141	78	Richard Wagner; James Gibbons Huneker; Prout, Ebenezer
+mythographer	141	22	Müller, F. Max; Thomas Bulfinch; Skinner, Charles M.
+chess player	140	38	Howard Staunton; Dunsany, Edward John Moreton Drax Plunkett; George Salmon
+secretary	139	25	Henry Adams; John Hay; Charles Lanman
+gardener	136	26	Blackmore, R. D.; John Evelyn; Luther Burbank
+publicist	133	5	Daniel Defoe; Heinrich Heine; Vandam, Albert D.
+Theaterintendant	133	12	Johann Wolfgang von Goethe; Bjørnson, Bjørnstjerne; Molière
+antiquarian bookseller	133	36	John Henry Parker; Halliwell-Phillipps, J. O.; Edmund Lodge
+singer	131	54	Rabindranath Tagore; Eugenie Marlitt; Ira D. Sankey
+activist	131	44	Israel Zangwill; Adelaide Anne Procter; Stephen Pearl Andrews
+seaman	130	3	Cervantes Saavedra, Miguel de; Jack London; Herman Melville
+memoirist	129	23	Julius Caesar; Marco Polo; Abrantès, Laure Junot
+political writer	129	10	Albert Bushnell Hart; John Stuart Blackie; William Cobbett
+rabbi	128	55	Heinrich Graetz; Gotthard Deutsch; Joseph Krauskopf
+classical archaeologist	126	28	Ernst Curtius; Theodor Mommsen; Percy Gardner
+beamter	125	20	William Wilson Hunter; Louis Antoine Fauvelet de Bourrienne; Barthold Georg Niebuhr
+conservationist	125	14	Theodore Roosevelt; John Muir; James Oliver Curwood
+academic administrator	125	53	Thomas Fowler; Charles Kendall Adams; James, James Alton
+environmentalist	124	21	Henry David Thoreau; Joseph LeConte; James Oliver Curwood
+President of the Republic	123	13	Thomas Jefferson; John Quincy Adams; John Adams
+designer	121	38	William Morris; George Brinton McClellan; Day, Lewis Foreman
+military leader	120	23	Julius Caesar; Oliver Cromwell; Napoleon
+agronomist	120	51	John Claudius Loudon; Lawrence Bruner; King, F. H.
+engraver	119	41	Thomas Hood; William Blake; Linton, W. J.
+exlibrist	118	16	Johann Wolfgang von Goethe; William Blake; William Bell Scott
+intellectual	117	4	Dante Alighieri; Christian Charles Josias von Bunsen; Frederick Arthur Crisp
+philosopher of law	116	9	Plato; John Locke; Immanuel Kant
+historian of religion	116	12	Müller, F. Max; Charles Merivale; William Robertson Smith
+religious studies scholar	115	19	Müller, F. Max; Ernest Renan; Edward Burnett Tylor
+envoy	114	11	Bayard Taylor; Louis Antoine Fauvelet de Bourrienne; Union League Club (New York, N.Y.)
+medievalist	113	28	Charles Homer Haskins; William Stubbs; Pasquale Villari
+revolutionary	112	26	Carl Schurz; George Washington; Giuseppe Mazzini
+basketball player	110	62	Nathan Howard; John Jackson; Arthur Crump
+social activist	109	12	Harriet Beecher Stowe; Jane Addams; Julia Ward Howe
+maritime pilot	108	1	Mark Twain
+arachnologist	107	25	Thomas Harrison Montgomery, Jr.; John Henry Comstock; Nathan Banks
+film actor	106	49	Cobb, Irvin S.; L. Frank Baum; Robert Wilson
+chronicler	105	14	Samuel Pepys; Jean Froissart; Enguerrand de Monstrelet
+minister	104	31	Augustine Birrell; Barthold Georg Niebuhr; Henry Wheaton
+clerk	102	15	John Stuart Mill; George William Rusden; Bram Stoker
+nurse	102	40	Louisa May Alcott; Mary Roberts Rinehart; Gibbons, Abby Hopper
+discoverer	102	23	Richard Francis Burton; John Muir; Walter Raleigh
+theosophist	101	19	Helena Blavatsky; Annie Besant; Sinnett, A. P.
+public figure	99	8	Jonathan Swift; Simon Dubnow; Gorky, Maksim
+science writer	98	13	Grant Allen; Francis Hobart Herrick; John Arthur Thomson
+official	98	43	Harry Johnston; Benjamin Kidd; May, Thomas Erskine
+surveyor	98	42	John Tyndall; Julius Weisbach; Alexander, W. D.
+accountant	97	10	Cervantes Saavedra, Miguel de; Hugh Miller; Lewis, Charlton T.
+watercolorist	96	19	Johann Wolfgang von Goethe; William Blake; Joseph Pennell
+ethnographer	96	29	Franz Boas; James George Frazer; Francis Barton Gummere
+music teacher	94	33	Daniel Gregory Mason; George Frederick Root; Lowell Mason
+legal historian	94	17	Theodor Mommsen; William Stubbs; Henry James Sumner Maine
+historian of mathematics	94	15	Isaac Todhunter; David Eugene Smith; Isaac Barrow
+impresario	92	20	United States.; Frederick Law Olmsted; George Frideric Handel
+music theorist	91	37	Augustine of Hippo; Alexander John Ellis; Prout, Ebenezer
+print collector	91	5	Johann Wolfgang von Goethe; William Bell Scott; Ricketts, Charles S.
+sinologist	91	28	James Legge; Herbert Giles; Joseph Edkins
+bacteriologist	90	29	Herbert William Conn; William Henry Welch; Benjamin Minge Duggar
+biochemist	89	40	John Call Dalton; Olof Hammarsten; Halliburton, W. D.
+oceanographer	89	25	Alexander von Humboldt; William Beebe; Matthew Fontaine Maury
+film producer	88	35	Upton Sinclair; L. Frank Baum; William J. MacDonald
+hunter	88	18	Gilbert White; Frederick Selous; Davy Crockett
+dean	86	15	Arthur Penrhyn Stanley; Henry Edward Manning; Chadsey, Charles E.
+colonial administrator	86	35	Harry Johnston; Colquhoun, Archibald R.; William Crooke
+philhellene	85	2	Byron, George Gordon Byron; Le Bas, Charles Webb
+musicographer	84	40	George Grove; George Alexander Macfarren; Henry Chorley
+school inspector	84	5	Matthew Arnold; Alfred Perceval Graves; Robert Sullivan
+assyriologist	82	23	Archibald Sayce; Austen Henry Layard; Clay, Albert Tobias
+religious role	82	23	George Frederick Wright; John Haynes Holmes; Charles Reynolds Brown
+narrator	81	7	Friedrich Schiller; Samuel Lover; Leonid Andreyev
+seafarer	80	16	Frederick Marryat; Walter Raleigh; Christopher Columbus
+vicar	80	14	Henry Hart Milman; Goulburn, Edward Meyrick; Arthur James Mason
+grammarian	79	21	Archibald Sayce; Henry Liddell; Frederick James Furnivall
+Idist	79	5	H. G. Wells; Wilhelm Ostwald; Otto Jespersen
+ship captain	78	14	Frederick Marryat; Mahan, A. T.; Semenov, V. I.
+secretary of state	78	4	Samuel Pepys; James Vernon; Edward Livingston
+Hebraist	78	22	Franz Delitzsch; Driver, S. R.; Crawford Howell Toy
+caricaturist	77	28	Chesterton, G. K.; Gelett Burgess; Du Maurier, George
+mammalogist	76	14	Joseph Grinnell; Edward William Nelson; William Henry Flower
+freedom fighter	76	15	Rabindranath Tagore; Annie Besant; Giuseppe Mazzini
+salonnière	76	21	George Sand; Abrantès, Laure Junot; Rémusat
+epigrammatist	75	4	Plato; Anacreon; Ptolemy
+socialist	75	27	Annie Besant; Graham Wallas; Morel, E. D.
+egalitarianism	74	1	John Stuart Mill
+lithographer	74	39	William Blake; Arthur Gardiner Butler; Edward Ernest Green
+etcher	74	30	Franz Theodor Kugler; William Holman Hunt; Mortimer Menpes
+philosopher of religion	73	8	James Martineau; ʻAbduʾl-Bahá; Wuttke, Adolf
+anthologist	73	9	Quiller-Couch, Arthur Thomas; Rufus Wilmot Griswold; Quiller-Couch, Arthur
+fabulist	72	6	Oscar Wilde; Aesop; Fénelon, François de Salignac de La Mothe-
+Kammerdiener	70	3	Cervantes Saavedra, Miguel de; Louis Constant Wairy; Wairy, Louis Constant
+social worker	70	28	Devine, Edward T.; Du Bois, W. E. B.; Annie Adams Fields
+graphic artist	69	40	Franz Theodor Kugler; Robert Wilson; Joseph Pennell
+civil rights advocate	69	13	Annie Besant; Joel Elias Spingarn; Moorfield Storey
+rancher	69	3	"Theodore Roosevelt; Edgar Beecher Bronson; Charles ""Buffalo"" Jones"
+television writer	69	7	Barrie, J. M.; Arthur Schnitzler; Andrew Young
+planter class	67	6	Thomas Jefferson; Thomas Affleck; James Henry Hammond
+legal scholar	67	25	Joseph Story; James Bradley Thayer; Thomas Reed Powell
+school teacher	66	18	Edwin Abbott Abbott; Law, Frederick Houk; Lucia True Ames Mead
+violinist	66	30	George Frideric Handel; William Hunt; Phipson, T. L.
+young adult author	66	11	James Otis Kaler; De Amicis, Edmondo; Wägner, Wilhelm
+tax collector	65	1	Cervantes Saavedra, Miguel de
+world traveler	65	9	Alfred Russel Wallace; Alexander von Humboldt; Marco Polo
+secondary school teacher	65	33	Jean-Henri Fabre; Félix Bungener; James Morris Whiton
+ophthalmologist	65	36	Gould, George M.; Charles Henry May; Hugo Magnus
+fairy tale scholar	65	2	Andrew Lang; Sellar, W. Y.
+ethologist	63	10	William Morton Wheeler; George John Romanes; C. Lloyd Morgan
+microbiologist	63	27	Sedgwick, W. T.; Charles-Edward Amory Winslow; William Henry Welch
+geopolitical analyst	63	9	Mahan, A. T.; Ellsworth Huntington; Brooks Adams
+gynecologist	63	30	Kelly, Howard A.; James Young Simpson; Horatio Storer
+reporter	63	17	George Ade; Margaret Fuller; Algernon Blackwood
+book printer	62	12	Samuel Richardson; William Blades; De Vinne, Theodore Low
+glaciologist	62	5	John Tyndall; John Muir; Louis Agassiz
+botanical illustrator	61	23	William Jackson Hooker; Reginald Farrer; Delany
+paleoanthropologist	61	6	Henry Fairfield Osborn; Richard Owen; Hugh Falconer
+legal counselor	60	8	Bryce, James Bryce; Dicey, A. V.; Seaman, Ezra C.
+cryptographer	60	2	Thomas Jefferson; Charles Wheatstone
+beekeeper	60	14	Alfred Russel Wallace; Margaret Warner Morley; Cockerell, Theodore D. A.
+hellenist	59	19	William Watson Goodwin; Georges Perrot; William Ridgeway
+French moralist	59	6	Michel de Montaigne; Adam Smith; Blaise Pascal
+occultist	59	13	Helena Blavatsky; A. E. Waite; Rudolf Steiner
+science administrator	58	4	Henry Fairfield Osborn; Kellogg, Vernon L.; John Campbell Merriam
+volcanologist	58	12	Alexander von Humboldt; Archibald Geikie; Angelo Heilprin
+typesetter	57	2	Bret Harte; Albert Parsons
+nutritionist	57	13	Francis Gano Benedict; Horace Fletcher; Kellogg, John Harvey
+prehistorian	57	12	John Lubbock, 1st Baron Avebury; William Stukeley; Arthur Evans
+textbook writer	57	12	Sarah Louise Arnold; Georgia Alexander; Emma Willard
+ruler	56	2	Julius Caesar; Comstock, D. Y.
+ancient Roman priest	56	2	Julius Caesar; Comstock, D. Y.
+mechanical engineer	56	28	Robert Henry Thurston; Julius Weisbach; Morris Llewellyn Cooke
+head of government	56	13	William Ewart Gladstone; Arthur Wellesley, 1st Duke of Wellington; Arthur Balfour
+paleoentomologist	55	2	Samuel Hubbard Scudder; John D. Oswald
+bretteur	55	9	Ben Jonson; Ned Buntline; George Canning
+newspaper proprietor	55	21	Horace Greeley; Shoemaker, Henry W.; Alfred Harmsworth, 1st Viscount Northcliffe
+germanist	54	22	Theodor Mommsen; Georg Autenrieth; Ludwig Uhland
+bibliophile	54	22	William Blades; Duyckinck, Evert A.; Robert Hoe III
+architectural drafter	53	12	Giorgio Vasari; Benvenuto Cellini; William Holman Hunt
+governess	53	9	Brontë, Charlotte; Sydney, Lady Morgan; Brontë, Charlotte
+Q137178806	53	10	Heinrich August Wilhelm Meyer; Frederick William Faber; Félix Bungener
+New Testament scholar	52	13	August Tholuck; Frédéric Louis Godet; William Mitchell Ramsay
+mining engineer	52	23	Rickard, T. A.; Herbert Hoover; Marcus E. Jones
+association football player	52	28	Bain, F. W.; Fröbel, Friedrich; Julian Sturgis
+epigrapher	52	10	Theodor Mommsen; Georges Perrot; Müller, Karl Otfried
+compiler	51	9	Samuel Purchas; William Ralston Balch; Lewis R. Hamersly
+social scientist	51	14	William B. Munro; Thorstein Veblen; Friedrich Engels
+admiral	51	29	George Dewey; Henry Keppel; Winfield Scott
+pharmacologist	51	23	Samuel Hahnemann; Torald Hermann Sollmann; Henry Kraemer
+topographer	51	18	Edward Robinson; Sven Hedin; John Britton
+warrior	51	2	Aeschylus; Frank Hamilton Cushing
+criminologist	50	19	Arthur MacDonald; Enrico Ferri; Maurice Parmelee
+aircraft pilot	50	22	Hiram Bingham III; Gabriele D'Annunzio; James Norman Hall
+homeopath	50	21	Timothy Field Allen; John Henry Clarke; Samuel Hahnemann
+parasitologist	50	17	Henry Baldwin Ward; Charles Wardell Stiles; Joseph Leidy
+polar explorer	49	22	Robert Falcon Scott; Vilhjalmur Stefansson; Fridtjof Nansen
+prosecutor	49	17	William Howard Taft; Stephen A. Douglas; Thomas F. Bayard
+economic historian	49	12	Frederic Seebohm; Ashley, W. J.; Rogers, James E. Thorold
+mayor	49	25	Brand Whitlock; Grover Cleveland; Andrew Johnson
+architectural historian	49	12	James Fergusson; Arthur Kingsley Porter; Fiske Kimball
+internist	49	18	Noorden, Carl von; Felix von Niemeyer; Edmund von Neusser
+language teacher	49	11	Thomas Kerchever Arnold; Ploetz, Carl; Eliza Boardman Burnz
+financier	48	21	Henry Clews; J. P. Morgan; Jan Gotlib Bloch
+magazine writer	48	12	Nathaniel Parker Willis; Ella Higginson; Herrick, Christine Terhune
+postmaster	48	5	Abraham Lincoln; Louise Imogen Guiney; United States.
+Germanist	48	19	Theodor Mommsen; Kuno Francke; Bierwirth, H. C.
+docent	47	21	Edward Waldo Emerson; Thorstein Veblen; George Herbert Betts
+pedagogical writer	47	2	Abbott, John S. C.; Rasmus Larssen Alsaker
+rower	47	7	Charles Merivale; Joseph Jacobs; Walter D. Hubbell
+chaplain	47	11	James Legge; Henry Clay Trumbull; Edward Abbott
+taxonomist	46	9	Nathaniel Lord Britton; George Bentham; Theodore Nicholas Gill
+embryologist	46	14	Simon Henry Gage; Frank Rattray Lillie; John Beard
+graphic designer	46	6	William Morris; McMurtrie, Douglas C.; Sarah W. Whitman
+Indo-Europeanist	46	5	Müller, F. Max; Franz Bopp; Müller, F. Max
+philosophy historian	46	12	Eduard Zeller; Georg Wilhelm Friedrich Hegel; Victor Cousin
+calligrapher	45	6	William Morris; Li, Bai; Goudy, Frederic W.
+industrialist	45	16	Andrew Carnegie; Robert Hoe III; Henry Ford
+cultural historian	45	6	William Edward Hartpole Lecky; Maurice Parmelee; Wilhelm Wachsmuth
+Q17505902	45	17	Johann Wolfgang von Goethe; Cook, E. U.; Henry Wood Elliott
+solicitor	44	27	Shropshire Parish Register Society.; Walter Rye; William Davies
+American football player	44	27	Charles Marvin; Walter Camp; Frank Carr
+magazine editor	44	11	John Fox; Ella Higginson; Marion Harris Neil
+judge-rapporteur	44	1	John Keats
+religious writer	43	9	John White Chadwick; H. L. Sidney Lear; Dougall, L.
+general field marshal	43	11	Frederick Roberts, 1st Earl Roberts; Arthur Wellesley, 1st Duke of Wellington; Garnet Wolseley, 1st Viscount Wolseley
+copper engraver	43	18	William Blake; Jane Taylor; John Curtis
+mercenary	43	5	Xenophon; Giuseppe Garibaldi; Henningsen, C. F.
+obstetrician	43	23	James Young Simpson; William Thompson Lusk; Playfair, W. S.
+comedy writer	43	3	Aristophanes; Terence; Menander
+theatrologist	42	2	Brander Matthews; Karl Mantzius
+canon	42	7	Farrar, F. W.; Jean Froissart; Knowling, R. J.
+major general	42	18	George Brinton McClellan; Quincy Adams Gillmore; Charles Edward Callwell
+tinker	42	1	John Bunyan
+dietitian	42	9	Upton Sinclair; Sarah Tyson Rorer; Julius Friedenwald
+encyclopédistes	41	7	Voltaire; Jean-Jacques Rousseau; Jean-François Marmontel
+handicrafter	41	3	William Morris; Joseph William Zaehnsdorf; Marie Tussaud
+decorative artist	41	3	William Morris; William Pitt Preble Longfellow; Hermann Schmidt
+garden designer	41	6	John Evelyn; John Claudius Loudon; Gertrude Jekyll
+cartoonist	40	19	David Ross Locke; Worthington George Smith; Van Loon, Hendrik Willem
+Protestant reformer	40	9	Martin Luther; Jeremy Bentham; Ernest Howard Crosby
+Judaic scholar	40	13	Alfred Edersheim; Israel Abrahams; Louis Ginzberg
+anarchist	40	14	Stephen Pearl Andrews; Kropotkin, Petr Alekseevich; Reclus, Elisée
+historian of science	40	10	St. George Jackson Mivart; Anthony Wood; John Theodore Merz
+antiquarian seller	40	10	John Timbs; Thomas Percy; John Yonge Akerman
+heraldist	40	9	Jean Froissart; Edmund Lodge; William Camden
+law professor	40	9	Le Moine, J. M.; Henry James Sumner Maine; James Kent
+natural philosopher	39	3	Maurice Maeterlinck; Andrew Gray; Agrippa von Nettesheim, Heinrich Cornelius
+anti-vaccine activist	39	9	Alfred Russel Wallace; Bernarr Macfadden; James John Garth Wilkinson
+baseball player	39	14	Stephen Crane; George Derby; Zane Grey
+comedian	38	13	Israel Zangwill; Edward Lear; George Grossmith
+vice president	38	8	John C. Calhoun; World's Parliament of Religions; John Henry Barrows
+music historian	37	18	Philipp Spitta; Finck, Henry Theophilus; Lomax, John A.
+ethicist	37	7	Edward Caird; Felix Adler; Francis Greenwood Peabody
+cellist	37	8	Victor Herbert; Robert Haven Schauffler; William Hunt
+climatologist	37	9	Alexander von Humboldt; Louis Agassiz; Robert DeCourcy Ward
+columnist	37	15	St. John, James Augustus; Ella Higginson; Daly, Thomas Augustine
+Q137178813	37	8	Josiah Strong; Ingraham, J. H.; Rainsford, W. S.
+theatre designer	36	7	Giorgio Vasari; Robert Wilson; Claude Fayette Bragdon
+sports journalist	36	12	Clement Scott; Robert Smith Surtees; Walter Camp
+monarch	36	6	Marcus Aurelius; Victoria; Hammurabi
+electrical engineer	36	21	Hammond Vinton Hayes; Frank Koester; Charles Proteus Steinmetz
+stockbroker	36	16	Percy Gardner; Howard Taylor; David Ricardo
+cook	36	8	Sarah Tyson Rorer; Fannie Farmer; John Bickerdyke
+urban planner	36	15	Patrick Geddes; MacElwee, Roy S.; Sylvester Baxter
+exegete	35	13	Liddon, Henry Parry; Calmet, Augustin; De Wette, Wilhelm Martin Leberecht
+literary theorist	35	9	William Minto; Bullen, A. H.; Friedrich Schlegel
+governor-general	35	5	John Buchan; John Campbell, 9th Duke of Argyll; Leonard Wood
+Doctor of the Church	35	5	Augustine of Hippo; Athanasius of Alexandria; Bernard of Clairvaux
+art dealer	34	18	Arthur Morrison; Frederick Keppel; Michael Bryan
+phycologist	34	11	William H. Harvey; Merrifield, Mary P.; Maria Emma Gray
+school superintendent	33	9	Edwin Markham; Alexander Emanuel Agassiz; Calvin Noyes Kendall
+paleobotanist	33	13	Knowlton, Frank Hall; Edward Waller Claypole; Albert Charles Seward
+dictionary author	33	3	Worcester, Joseph E.; Walter Henry Medhurst; Campbell, Loomis J.
+dentist	33	21	Zane Grey; Roy Franklin Barton; Charles Spence Bate
+monk	33	22	Charles Augustine Bachofen; Prévost; Swami Vivekananda
+museologist	32	12	Francis Arthur Bather; Joseph S. Dixon; George Kruck Cherrie
+philosopher of science	32	7	Bertrand Russell; George Berkeley; Poincaré, Henri
+reformer	32	5	Martin Luther; Jeremy Bentham; Ernest Howard Crosby
+veterinarian	32	15	William Youatt; John Keast Lord; Theodore Wesley Koch
+Africanist	32	8	Harry Johnston; Lugard, Frederick John Dealtry; Hermann Wissmann
+evangelist	32	14	Dwight Lyman Moody; John Wilbur Chapman; Sherwood Eddy
+myrmecologist	32	3	William Morton Wheeler; Auguste Forel; Edward O. Wilson
+futurist	31	2	Jules Verne; Nikola Tesla
+count	31	5	Alexis de Tocqueville; Charles de Montalembert; Elim d'Avigdor
+myriapodologist	31	4	Cook, O. F.; Reginald Innes Pocock; Ralph Vary Chamberlin
+plantation owner	31	9	James Madison; William Beckford; Buckingham and Chandos, Richard Plantagenet Temple Nugent Brydges Chandos Grenville
+potter	30	7	De Morgan, William Frend; Bouck White; Howard Williams
+slavist	30	8	Leo Wiener; William Morfill; Morfill, W. R.
+political activist	30	13	Charles Bradlaugh; Max Nordau; Helen Keller
+aide-de-camp	30	2	Alexander Hamilton; Hamilton, John C.
+rugby league player	30	20	W Watson; Joseph Ritson; George Roberts
+editor-in-chief	30	10	Winston Churchill; Abbot, Willis J.; Robert Sellar
+religious leader	30	18	Russell, C. T.; ʻAbduʾl-Bahá; Thomas Lake Harris
+fruit grower	30	1	Blackmore, R. D.
+captain	29	10	Robert Falcon Scott; John Paul Jones; Daniel Henry Chamberlain
+union member	29	8	California.; Samuel Gompers; Industrial Safety Congress of New York State.
+athlete	29	6	Charles Greville; Walter Rye; Müller, J. P.
+scientific consultant	29	1	Richard Hakluyt
+actuary	29	15	Elizur Wright; Donald Francis Campbell; Nathaniel Bowditch
+Nobel Prize winner	29	6	Rabindranath Tagore; William Henry Bragg; James Watson
+forester	29	16	Schlich, William; Filibert Roth; Hutchins, D. E.
+orchidologist	29	3	John Lindley; Oakes Ames; Benjamin Samuel Williams
+preservationist	29	4	John Muir; George Sheldon; Ellen Call Long
+university president	29	12	Jacob Gould Schurman; James Davie Butler; Boynton, Charles Brandon
+opera singer	29	16	Clara Kathleen Rogers; Charles Dibdin; Balfe, M. W.
+forestry scientist	28	11	Sudworth, George Bishop; Gifford Pinchot; Henry S. Graves
+adventurer	28	11	Ridgwell Cullum; Hermann Wissmann; Mabel Sharman Crawford
+titular bishop	28	2	Augustine of Hippo; Shahan, Thomas J.
+political philosopher	28	3	John Adams; William Godwin; Emma Goldman
+choir director	27	14	Hollis Dann; Parker, Horatio W.; Harold Newton Clare
+Islamicist	27	7	Lane-Poole, Stanley; William Muir; Oscar Terry Crosby
+frontiersman	27	3	Joaquin Miller; Davy Crockett; Buffalo Bill
+military chaplain	27	6	Hanson, J. W.; John Albert Broadus; J. William Jones
+dermatologist	27	14	George Thomas Jackson; Duhring, Louis A.; Henry Granger Piffard
+Church Fathers	27	1	Augustine of Hippo
+Catholic deacon	27	6	Nicholas Patrick Stephen Wiseman; Henry Edward Manning; William Bernard Ullathorne
+Methodist pastor	27	2	John Wesley; Daniel Curry
+assistant professor	26	3	Thomas Harrison Montgomery, Jr.; Joseph Sweetman Ames; Alfred Croiset
+phytopathologist	26	6	Ward, H. Marshall; Benjamin Minge Duggar; Melville Thurston Cook
+executive	26	15	Reginald Aldworth Daly; Joseph Edwards; John Stephenson Rowntree
+epidemiologist	26	13	Frances Gulick Jewett; George Newman; King, A. F. A.
+mechanic	26	5	John Muir; Charles Holtzapffel; Eddy, Henry T.
+peddler	26	3	George Borrow; Linda Gilbert; Bernard G. Richards
+slave driver	26	4	Joseph Conrad; John P. Kennedy; Charles Waterton
+phrenologist	26	8	George Combe; Fowler, O. S.; Wells, Samuel R.
+choreographer	25	13	Robert Wilson; Rudolf Steiner; Daniel François Esprit Auber
+medical historian	25	12	Konkle, Burton Alva; Hugo Magnus; Garrison, Fielding H.
+typographer	25	6	Walt Whitman; Daniel Berkeley Updike; Orcutt, William Dana
+metaphysician	25	3	Bertrand Russell; George Berkeley; Thomas Whittaker
+ceramicist	25	5	De Morgan, William Frend; Mary Louise McLaughlin; Maria Longworth Nichols Storer
+socialite	25	17	Amy Lowell; Kate Field; Anne Lynch Botta
+military commander	25	8	William Francis Patrick Napier; Pliny the Elder; Halleck, H. W.
+founder	25	12	Rudolf Steiner; Caroline Clark Myers; Clifford Whittingham Beers
+schoolmaster	25	13	Reginald Bosworth Smith; Frank Cowper; George Lovett Bennett
+arabist	25	11	William Robertson Smith; Salomon Munk; Marmaduke Pickthall
+domestic worker	25	2	Louisa May Alcott; Ravaillac, Francis
+pediatrician	25	14	John Lovett Morse; Louis Starr; Theron Wendell Kilmer
+neuroscientist	25	15	Charles Bell; Büchner, Ludwig; Crichton-Browne, James
+producer	25	17	William L Snyder; George Pitt; George Griffin
+epistemologist	24	3	Bertrand Russell; George Berkeley; Ludwig Wittgenstein
+cookbook writer	24	11	Fannie Farmer; Marion Harris Neil; Janet McKenzie Hill
+pioneer	24	12	Frank Cowper; Rufus Putnam; George Draper
+factory owner	24	4	Andrew Carnegie; Richard Cobden; George Pullman
+military writer	24	13	Friedrich von Bernhardi; Mathieu Dumas; Colmar Freiherr von der Goltz
+fisher	24	5	Charles Frederick Holder; Richard Pryce; Halford, Frederic M.
+in-home tutor	23	6	Immanuel Kant; Craufurd Tait Ramage; Thomas Hobbes
+demographer	23	5	Edward Alsworth Ross; Russell, R. V.; William Petty
+seismologist	23	11	United States.; John Milne; Eduard Suess
+metallurgist	23	19	Joseph Wharton; Henry Louis; Wilhelm Borchers
+japanologist	23	7	Basil Hall Chamberlain; Samuel Wells Williams; Treat, Payson J.
+Hebrew Bible scholar	23	13	Carl Friedrich Keil; Oort, H.; Frederick Carl Eiselen
+hagiographer	23	7	Frederick William Faber; John Foxe; Athanasius of Alexandria
+manufacturer	23	10	Hazard, Thomas R.; Charles Rann Kennedy; Lawrence Langner
+patron of the arts	22	10	Henry Lee Higginson; J. P. Morgan; Thomas Hope
+zionist	22	7	Max Nordau; David Werner Amram; Sampter, Jessie E.
+etymologist	22	3	Walter William Skeat; Vizetelly, Frank H.; Hyman Hurwitz
+ethnomusicologist	22	8	Alexander John Ellis; Frances Theresa Densmore; Lomax, John A.
+computer scientist	22	7	Joseph A. Wright; Boole, George; James Duff Brown
+urologist	22	10	G. Frank Lydston; Otis, Fessenden N.; Charles Greene Cumston
+finance minister	22	9	Boutwell, George S.; John Adams Dix; Josef Redlich
+patristic scholar	22	6	Beveridge, William; Leighton Pullan; Forbes Robinson
+geometer	22	2	George Washington; Chasles, M.
+immunologist	21	11	George Nuttall; Robert Muir; Metchnikoff, Elie
+foreign correspondent	21	5	Herbert Adams Gibbons; William Bury Westall; A. Maurice Low
+superintendent	21	8	Gotthard Victor Lechler; Henry Carter Adams; Wilhelm Hey
+scholar of the Bible as literature	21	1	John Franklin Genung
+psychoanalyst	21	11	Sigmund Freud; Karin Stephen; Oskar Pfister
+semitologist	21	9	Morris Jastrow, Jr.; William Wright; Charles Cutler Torrey
+music journalist	21	10	Haweis, H. R.; Thomas Tapper; John Franklin Botume
+lady-in-waiting	21	8	Rémusat; Charlotte Bury; Dashkova, E. R.
+film editor	21	10	Frank Harris; Frederick Douglass; George Roy
+philatelist	21	10	Charles Lathrop Pack; Frederick John Melville; Crawford, James Ludovic Lindsay
+commander-in-chief	21	1	George Washington
+humanist	20	9	John Skelton; Petrarca, Francesco; Norman Foerster
+map maker	20	6	Henry Gannett; George Derby; Census of the United States (1900)
+friar	20	5	Martin Luther; Lacordaire, Henri-Dominique; Lewis Wager
+jockey	20	5	O'Brien; Edward D. Brown; Charles Hindley
+rugby union player	20	13	Charles Gibson; Henry Halcro Johnston; Edward Fraser
+racial theorist	20	6	Madison Grant; Louis Agassiz; Gliddon, George R.
+tutor	20	7	John Skelton; James Barr Ames; William Steadman Aldis
+Major	20	11	Charles William Wilson; Hermann Wissmann; Haldane MacFall
+classical composer	19	5	Jean-Jacques Rousseau; Charles Villiers Stanford; Anton Rubinstein
+athletics competitor	19	9	James Connolly; Eva Scott; Sullivan, James Edward
+independent publisher	19	5	William Cobbett; Hugo Grotius; Fabre d'Olivet, Antoine
+police officer	19	13	Basil Thomson; William Willshire; Arthur Woods
+chess composer	19	14	Alain Campbell White; Aleister Crowley; Alfred de Musset
+histologist	19	5	Charles Sedgwick Minot; William Stirling; Joseph Krafka
+consultant	19	4	Andrew Wilson; Walter Lippmann; Whiting Williams
+book collector	19	8	Willard Fiske; A. Edward Newton; James Hilton
+manager	19	9	Abbot, Willis J.; William Kent; Henry Gantt
+stonemason	19	1	Hugh Miller
+psychic	19	3	Andrew Jackson Davis; Boirac, Émile; William Crookes
+interpreter	19	10	Shiel, M. P.; Gützlaff, Karl Friedrich August; Harold François Saphir Amery
+chapelmaster	19	13	Jacques Offenbach; Müller, Adolf; Genée, Richard
+temperance worker	19	7	Bolton, Sarah Knowles; Auguste Forel; Willard, Frances E.
+flautist	18	4	Sidney Lanier; Böhm, Theobald; Böhm, Theobald
+functionary	18	4	Theodore Andrea Cook; Samuel Gompers; Selig Brodetsky
+Methodist minister	18	10	Withrow, W. H.; George Lansing Taylor; John Blacket
+Latin teacher	18	3	Castle, William E.; L'Homond, C. F.; Ivy Kellerman Reed
+business magnate	18	3	Andrew Carnegie; Henry Ford; Joseph Wharton
+paramedic	18	3	Henry Nevinson; Pigou, A. C.; George Newman
+sovereign	18	2	Napoleon; Mary
+amanuensis	18	1	Anne Isabella Thackeray Ritchie
+local government officer	18	9	Cochin, Augustin; Basil Thomson; Alexander Rogers
+theoretical physicist	18	6	James Clerk Maxwell; Josiah Willard Gibbs; William Rowan Hamilton
+railway executive	17	6	Benton, Josiah H.; Howard Elliott; Railroad Convention
+photojournalist	17	3	Jacob Riis; Alexander Black; Gilbert Hovey Grosvenor
+comparative literature academic	17	2	Joel Elias Spingarn; Guérard, Albert Léon
+chef	17	7	Fannie Farmer; Charles Elmé Francatelli; Alexis Soyer
+circus performer	17	7	P. T. Barnum; Buffalo Bill; Courtney Ryley Cooper
+investigative journalist	17	1	Tarbell, Ida M.
+editorial columnist	17	3	Sarah Josepha Hale; Alfred Henry Lewis; Arthur Brisbane
+jeweler	17	4	Benvenuto Cellini; Alonzo Rothschild; Joseph Mayer
+geodesist	17	9	Julius Weisbach; Robert Simpson Woodward; Ferdynand Antoni Ossendowski
+lobbyist	17	5	Benedict Crowell; James Moore Swank; Ezra Meeker
+phonetician	17	1	Henry Sweet
+newspaperperson	17	3	Margaret Fuller; Elizabeth Jordan; Eastman, Charles G.
+courtier	17	7	Saint-Simon, Louis de Rouvroy; John Hervey, 2nd Baron Hervey; Lucan
+baron	17	4	Thomas Brassey, 1st Earl Brassey; Beatrice Webb; Anne Robert Jacques Turgot
+Colonial proprietor	17	2	William Penn; Beitel, Calvin G.
+actor-manager	16	5	Henry Irving; Herbert Beerbohm Tree; Irving, H. B.
+television presenter	16	3	Cobb, Irvin S.; Fulton J. Sheen; John Riddell
+scribe	16	4	Martin Luther; De Robigne Mortimer Bennett; Matthew Paris
+drama teacher	16	4	George Pierce Baker; Ware, Thornton M.; Zachos, J. C.
+stenographer	16	5	Isaac Pitman; James Eugene Munson; Elias Longley
+goldsmith	16	5	Benvenuto Cellini; William Duthie; Joseph Mayer
+American football coach	16	10	Walter Camp; J. Lynn Barnard; Frank Bergen
+geophysicist	16	10	Henryk Arctowski; George Howard Darwin; Robert Simpson Woodward
+colonel	16	10	Arthur L. Wagner; Arthur Woods; Candler, Allen Daniel
+agrostologist	16	5	George Vasey; Lamson-Scribner, F.; John Leonard Knapp
+connoisseur	16	2	Bernard Berenson; Samuel Putnam Avery
+fencer	16	7	Egerton Castle; De Kay, Charles; Bangor and Aroostook Railroad Company.
+toxicologist	16	4	Alice Hamilton; Torald Hermann Sollmann; Rudolph August Witthaus
+fantasy author	16	4	Anstey, F.; Tudor Jenks; James Branch Cabell
+clairvoyant	16	1	Andrew Jackson Davis
+ship-owner	16	8	Charles Booth; Rowland Thomas; Robert H Jones
+English teacher	16	5	William Allan Neilson; Henry Hughes; William Malone Baskervill
+cabaret performer	15	2	W. S. Gilbert; Halévy, Ludovic
+educational theorist	15	6	George William Rusden; Chadsey, Charles E.; Foster Watson
+local historian	15	10	Joseph Horsfall Turner; Thomas Auden; Harry Speight
+costume designer	15	6	Planché, J. R.; Alfred Thompson; Alexandre Benois
+Indian Civil Service	15	4	William Crooke; James George Scott; Schlich, William
+astrophysicist	15	6	Edward Charles Pickering; Langley, S. P.; George Ellery Hale
+tennis player	15	8	Miles, Eustace; Eustace Miles; Heathcote, J. M.
+psychotherapist	15	9	Torald Hermann Sollmann; Jung, C. G.; Albert Moll
+music arranger	15	14	George Kingsley; Franz Kullak; Max Spicker
+oncologist	15	4	Stephen Paget; James Ewing; Henry Harrington Janeway
+militant	15	1	Napoleon
+emperor	15	1	Napoleon
+bookkeeper	15	5	Montgomery, Robert Hiester; Henry Rand Hatfield; Harvey Reid
+railway engineer	15	9	Packard, Frank L.; Herman Haupt; Alan Sullivan
+lieutenant governor	15	7	Robert Luce; William Edwin Safford; Daniel S. Dickinson
+restorer	15	3	William Blades; Viollet-le-Duc, Eugène-Emmanuel; Henry Merritt
+jurisprudence	15	8	Daniel Henry Chamberlain; Joseph Holt; Horace Maynard
+public health physician	15	2	George Crabbe; Grace Meigs Crowder
+scientific explorer	15	7	Sven Hedin; Latrobe, Charles Joseph; Charles Pomeroy Stone
+knight	14	4	Walter Raleigh; Paul Johann Anselm Ritter von Feuerbach; Paul Heinrich von Groth
+music director	14	8	Giacomo Meyerbeer; Gustav Luders; John Liptrot Hatton
+Sanskrit scholar	14	9	Pāṇini.; Ernst Windisch; Colebrooke, H. T.
+labor historian	14	2	Commons, John R.; Commons, John Rogers
+angler	14	2	Marston, E.; Marston, Robert Bright
+encyclopedist	14	3	Israel Abrahams; William Ralston Balch; John Francis Smith
+furniture designer	14	3	Patrick Geddes; Thomas Hope; Gustav Stickley
+golfer	14	5	Charles B. Cory; H. J. Whigham; Hutchinson, Horace G.
+conchologist	14	9	Maria Emma Gray; Charles Torrey Simpson; William Swainson
+journal editor	14	3	Stead, W. T.; Henry Harris Jessup; Martin Hartmann
+photography collector	14	1	Bernard Berenson
+parapsychologist	14	6	Thomson Jay Hudson; Zöllner, Johann Karl Friedrich; Boirac, Émile
+landscape painter	14	11	Robert Alan Mowbray Stevenson; William Collins; Rudolf Cronau
+science communicator	14	5	Proctor, Richard A.; Slosson, Edwin Emery; Slosson, Edwin E.
+magician	14	8	John Henry Anderson; W. W. Rouse Ball; Merton Clivette
+Lutheran pastor	14	5	Tegnér, Esaias; Wilhelm Meinhold; Mörike, Eduard Friedrich
+exhibition curator	14	5	Henry Ling Roth; William Henry James Weale; Middleton, John Henry
+sport cyclist	14	4	Elizabeth Robins Pennell; William Anderson; Glenn Curtiss
+folkeskole teacher	14	3	Lagerlöf, Selma; Matthias Erzberger; Lagerlöf, Selma
+comics artist	14	8	Harry Furniss; Bruce Bairnsfather; John McLenan
+otologist	14	3	James Hinton; Joseph Toynbee; Pomeroy, Oren D.
+animal rights advocate	14	4	Jeremy Bentham; Henry Stephens Salt; Salt, Henry S.
+opera composer	14	3	George Frideric Handel; Giacomo Puccini; Boieldieu, A.
+business consultant	14	4	Herbert Newton Casson; La Salle Extension University.; Harrington Emerson
+state political scientist	13	6	John Martin Vincent; Schäffle, A.; Farnam, Henry W.
+philosopher of language	13	2	Bertrand Russell; Ludwig Wittgenstein
+Christian missionary	13	5	Joseph Edkins; Robinson, Charles H.; Gilbert Reid
+detective	13	5	Allan Pinkerton; Hereward Carrington; Mary Hunter Austin
+army scout	13	2	William Somerset Maugham; Allan Pinkerton
+Inspector general of the Historical Monuments	13	2	Mérimée, Prosper; Mérimée, Prosper
+medalist	13	3	Benvenuto Cellini; Francis Davis Millet; Joseph Davis
+coach	13	6	Walter Camp; Reginald Heber Howe, Jr.; Smallwood, W. M.
+primary school teacher	13	2	Thomas Wright; Antoine Monastier
+founder of religion	13	4	Keshub Chunder Sen; Joseph Smith; Baháʾuʾlláh
+military scientist	13	3	Herbert Wrigley Wilson; Arthur L. Wagner; Spenser Wilkinson
+cardiologist	13	7	Thomas Lewis; James Mackenzie; John W. Moore
+thermodynamicist	13	3	James Clerk Maxwell; Josiah Willard Gibbs; Pierre Duhem
+museum professional	13	3	Alanson Skinner; William Henry James Weale; Jeffrey T. Williams
+pomologist	13	3	Downing, A. J.; William Alton Taylor; Charles Downing
+Americanist	13	5	Cyrus Thomas; Martin, Percy F.; Camillo Klenze
+analytic philosopher	12	1	Bertrand Russell
+spiritual leader	12	2	Felix Adler; Swami Vivekananda
+celticist	12	6	Alexander Macbain; Whitley Stokes; Ernst Windisch
+Q54755137	12	1	Cyrus Thomas
+repetitor	12	2	Auguste Comte; Jean-Louis Boucharlat
+lichenologist	12	9	Albert William Herre; Franz Meyen; Churchill Babington
+legal author	12	10	James Williams; Edward Stanley Roscoe; Courtenay Ilbert
+trustee	12	3	John Coleman Adams; Whiting Williams; Morrow, Dwight W.
+Lutheran theologian	12	3	Johann Albrecht Bengel; Sylvanus Stall; Christian Gotthilf Salzmann
+cultural critic	12	1	H. L. Mencken
+customs officer	12	3	Herman Melville; Hosea Ballou Morse; Evan MacColl
+Q119164222	12	2	George Henry Preble; Silas Bent
+stained-glass artist	12	1	La Farge, John
+jewelry designer	12	7	Rudolf Steiner; James Walker; Ricketts, Charles S.
+hydrogeologist	12	2	Wyoming Historical and Geological Society.; Geological Survey (U.S.)
+stratigrapher	12	2	Edward Hull; Buckman, S. S.
+harpsichordist	12	3	George Frideric Handel; Johann Sebastian Bach; Arnold Dolmetsch
+mathematics	12	1	Franz Delitzsch
+dancer	12	10	Adah Isaacs Menken; Lola Montez; Alex MacDonald
+Shakespearean scholar	12	5	George William Rusden; Josiah Symon; Hermann Ulrici
+storyteller	11	3	Leonid Andreyev; Shedlock, Marie L.; Honoré Beaugrand
+bridge player	11	3	Elwell, J. B.; Milton Work; Edwin C. Howell
+surveying engineer	11	6	Galen Clark; Edward Frome; Legendre, A. M.
+showman	11	2	P. T. Barnum; Buffalo Bill
+consul general	11	3	David McDowall Hannay; Evelyn Baring, 1st Earl of Cromer; August von Kotzebue
+xylographer	11	5	Linton, W. J.; Timothy Cole; Thomas Bewick
+silversmith	11	2	Benvenuto Cellini; James Franklin Collins
+home economist	11	4	Caroline Louisa Hunt; Mary Lockwood Matthews; Mabel Hyde Kittredge
+miniature painter	11	3	William Blake; Samuel Palmer; Thomas Flatman
+administrator	11	5	Wheatley, Henry Benjamin; Henry B. Wheatley; Lee-Warner, William
+medieval historian	11	5	Thatcher, Oliver J.; James Tait; Clarence Ward
+sexologist	11	4	Gallichan, Walter Matthew; Robinson, William J.; Albert Moll
+sport shooter	11	3	Charles Waldstein; John Philip Sousa; William Libbey
+chairperson	11	2	Abbot, Willis J.; Isaac Mayer Wise
+white supremacist	11	2	Thomas Dixon Jr.; Katherine Mayo
+rhetorician	11	5	Quintilian; Apuleius; Agostino Mascardi
+latinist	11	7	L'Homond, C. F.; George Lovett Bennett; Lindsay, W. M.
+neurosurgeon	11	6	Keen, William W.; Harvey Williams Cushing; Victor Horsley
+Lutheran archdeacon	11	1	Henry Edward Manning
+academic staff	11	2	John Edwin Sandys; William Fearnley
+local politician	11	3	George William Rusden; Thomas Nash; Hollick, Charles Arthur
+treasurer	11	2	William H. Harvey; William Fearnley
+miner	11	5	Galen Clark; Flora Loughead; John Harris
+horror writer	11	2	Ambrose Bierce; Hoffmann, E. T. A.
+hydrographer	11	6	Smyth, W. H.; Vitus Bering; John Thornton
+television actor	11	9	Andrew Young; Robert Anderson; William Gibson
+carpenter	11	3	Henry Harbaugh; Asaph Hall; Jesus Christ
+court chaplain	11	6	Wilhelm Hey; Krummacher, F. W.; Franz Theremin
+scenographer	10	5	Robert Wilson; Alexandre Benois; Nicholas Roerich
+Russian studies scholar	10	2	William Morfill; Morfill, W. R.
+performing artist	10	3	Le Sage, Alain René; Le Sage, Alain René; Harry Paulton
+military engineer	10	7	Peter Smith Michie; Eugene Griffin; Daniel Phineas Woodbury
+cultural anthropologist	10	3	Cyrus Thomas; Drower, E. S.; Walter William Skeat
+indexer	10	5	Wheatley, Henry Benjamin; Henry B. Wheatley; Frederick Howard Collins
+naval historian	10	3	David McDowall Hannay; John Knox Laughton; Thursfield, James R.
+draper	10	3	Robert Owen; Malcolm Guthrie; George Tate
+conservator	10	6	Charles John Andersson; Finsch, O.; Gaston Migeon
+ombudsman	10	1	Charles Eastman
+business executive	10	7	Bunau-Varilla, Philippe; William Skarstrom; Frank Seymour Hastings
+secondary-school professor	10	2	Jean-Henri Fabre; Fabre, Jean-Henri
+racing automobile driver	10	7	Henry Ford; Eddie Rickenbacker; John Jacob Astor IV
+historian of technology	10	3	Abbott Payson Usher; Johann Beckmann; Lewis Mumford
+theorist	10	4	George Alexander Macfarren; Salomon Jadassohn; David Samuel Snedden
+teacher of literature	10	2	Edwin Markham; Edward Hirsch
+weapon historian	10	1	Bashford Dean
+paleoichthyologist	10	1	Bashford Dean
+Scandinavian studies scholar	10	3	Willard Fiske; Leach, Henry Goddard; Sophus Bugge
+surgeon's assistant	10	2	Timothy Field Allen; George Miller Beard
+general practitioner	10	7	Douglas Archibald; Tredgold, A. F.; John Harley
+gymnast	10	2	Francis Lieber; Müller, J. P.
+curate	10	6	Edward Garbett; Legh Richmond; Rowland Hill
+cinematographer	10	7	F. Percy Smith; Marguerite Harrison; William Held
+costume historian	9	2	Planché, J. R.; Planché, J. R.
+horse breeder	9	1	Anne Blunt
+cataloger	9	5	Harry Lyman Koopman; Brown University.; International Union for the Protection of Literary and Artistic Works.
+medical officer	9	6	Longmore, T.; Adolf Schmidt; William Seaman Bainbridge
+comparative anatomist	9	2	William Henry Flower; Gilbert Charles Bourne
+land owner	9	8	George Musgrave; Finniss, B. T.; Albert Canning
+comics writer	9	3	Sax Rohmer; Richard Ashley Hamilton; William Moulton Marston
+voice actor	9	3	William Gillette; Pritt Timothy; Carrie Fisher
+reviewer	9	2	Lindsay Swift; John Reay Watson
+communist	9	3	Leon Trotsky; John Reed; Parsons, Lucy E.
+sports pedagogue	9	3	Hartvig Nissen; William Gilbert Anderson; Nils Posse
+polyglot	9	1	Heinrich Schliemann
+freshwater biologist	9	1	Georg Ossian Sars
+opera director	9	4	Kahn, Otto Hermann; Otto Hermann Kahn; Benjamin Lumley
+balloonist	9	5	Camille Flammarion; Gertrude Bacon; Thomas  Baldwin
+Housekeeper	9	2	Eliza Acton; Caroline Louisa Hunt
+patent attorney	9	5	Park Benjamin; Charles Mason; Pope, Franklin Leonard
+television producer	9	3	William J. MacDonald; Miriam Fletcher; James Cameron
+thinker	9	3	Keshub Chunder Sen; Mori Arinori; Haldeman-Julius, E.
+bank manager	9	3	Edward Streeter; James William Gilbart; Alfred Marks
+pietist	9	4	Johann Albrecht Bengel; Georg Christian Knapp; Christian Scriver
+college head	9	7	Hadow, Grace E.; M. Carey Thomas; Helen Wodehouse
+Reverend	9	3	Sebastian Streeter; William Henry Simcox; John Richardson Major
+communard	9	3	Reclus, Elisée; Paschal Grousset; Gustave Paul Cluseret
+research fellow	8	4	John Neville Keynes; Henry Youle Hind; Harry Schmidt
+music publicist	8	2	Frederick James Crowest; Henry Hiles
+biogerontologist	8	1	Raymond Pearl
+head of department	8	2	Barker, George F.; Arthur Bridgman Clark
+nematologist	8	1	Nathan Cobb
+prelate	8	5	John Gray; Röggl, Alois Anton; Péter Vay
+Seventh-day Adventist minister	8	5	Joseph Bates; Uriah Smith; J. N. Andrews
+religious	8	6	Bernard of Clairvaux; Constant Fouard; Benjamin Fay Mills
+radio personality	8	8	Deems Taylor; E. Kay Robinson; Fulton J. Sheen
+prophet	8	4	Joseph Smith; Aleister Crowley; Jesus Christ
+artillerist	8	2	Vitruvius Pollio; Vitruvius Pollio.
+skald	8	2	Snorri Sturluson; Sturla Þórðoarson
+media proprietor	8	5	Eugene Meyer; James Watson Webb; Booth, George G.
+peace movement	8	1	Stead, W. T.
+fencing master	8	2	Egerton Castle; Edward Sellon
+fossil collector	8	1	Cockerell, Theodore D. A.
+geographical engineer (military cartographer)	8	1	Saint-Pierre, Bernardin de
+Buddhist monk	8	6	Śāntideva; Ouyi Zhixu; Faxian
+managing editor	8	1	Abbot, Willis J.
+marine architect	8	4	Dixon Kemp; Reed, Edward J.; Albert Edward Seaton
+professional hunter	8	1	Frederick Selous
+hermit	8	2	Richard Rolle; Bouck White
+ethnobotanist	8	3	Harshberger, John W.; Henry Hurd Rusby; Wilfred William Robbins
+political candidate	8	5	James Richardson; Charles Mayer; Lendy Arifin
+technician	8	4	Philip Magnus; Al Thayer; Max Maria von Weber
+Christian theologian	8	3	David Strauss; Nathaniel Micklem; Maclear, G. F.
+emigrant	8	3	Antonio Carlo Napoleone Gallenga; Gallenga, Antonio Carlo Napoleone; Daniel Denton
+physical education teacher	8	3	William Gilbert Anderson; Müller, J. P.; Ethel Perrin
+stated supply	8	1	Joseph Alden
+historical linguist	8	4	Franz Bopp; Rasmus Rask; Karl Brugmann
+filmmaker	8	3	Russell, C. T.; F. Percy Smith; John Maclean
+singer-songwriter	8	5	Charles Dibdin; Frank Lebby Stanton; Botrel, Théodore
+Tibetologist	8	3	Graham Sandberg; Jäschke, H. A.; Sarat Chandra Das
+lord of the manor	8	3	Otto von Bismarck; Henry John Elwes; Montesquieu, Charles de Secondat
+bookbinder	8	4	Cyril James Humphries Davenport; Joseph William Zaehnsdorf; Frederick Rogers
+proofreader	8	2	Alexander Cruden; William Hogarth
+film critic	8	3	George Jean Nathan; Van Doren, Mark; Charles Higham
+structural engineer	8	2	William Fairbairn; Joseph Gibbs
+boxer	8	5	Harry Harris; James Wharton; Albert Young
+trapper	8	3	Davy Crockett; James Huntington; Hamilton, W. T.
+crystallographer	7	5	Edward H. Kraus; Paul Heinrich von Groth; William Henry Bragg
+hymnologist	7	4	Thomas Vincent Fosbery; Neale, J. M.; Hatfield, Edwin F.
+slave trader	7	4	Rogers, Woodes; John Newton; Charles McMicken
+privateer	7	4	Rogers, Woodes; Charles Harris; Andrews, Samuel M.
+acting professor	7	1	Barker, George F.
+chair	7	1	Barker, George F.
+guitarist	7	3	John Reid; Carl Maria von Weber; Darr, A.
+gerontologist	7	1	Arnold Lorand
+geriatrician	7	1	Arnold Lorand
+fairy tales writer	7	2	Wilhelm Hauff; Hoffmann, E. T. A.
+microscopist	7	4	Jacob Whitman Bailey; Hugo Bilgram; William Mountier Bale
+palaeographer	7	5	Edward Maunde Thompson; Lindsay, W. M.; Boise, James Robinson
+creator	7	2	Frank Cowper; Stuart Sherman
+political analyst	7	1	Walter Lippmann
+sex educator	7	3	Sylvanus Stall; Bigelow, Maurice A.; Bigelow, Maurice Alpheus
+talmudist	7	3	Louis Ginzberg; University of Pennsylvania.; Marcus Jastrow
+big game hunter	7	3	Schillings, C. G.; Rainsford, W. S.; Paul Niedieck
+bird illustrator	7	2	John James Audubon; Allan Brooks
+sheriff	7	3	Grover Cleveland; Alfred Nixon; George E. J. Powell
+physical geographer	7	1	Louis Agassiz
+book packaging	7	1	Edward Stratemeyer
+cell biologist	7	3	Francis Ernest Lloyd; Harry H. Laughlin; United States.
+piano teacher	7	6	Louis Ehlert; Carl Czerny; Angela Diller
+basketball coach	7	7	Joseph Raycroft; William Roper; John Corbett
+taxidermist	7	6	Reed, Chester A.; Charles Kirk; Edwin Leonard Gill
+long jumper	7	1	James Connolly
+high jumper	7	1	James Connolly
+triple jumper	7	1	James Connolly
+Olympic champion	7	1	James Connolly
+chansonnier	7	4	Béranger, Pierre Jean de; Adrien Decourcelle; Botrel, Théodore
+bank teller	7	3	Henry Abbey; John Reay Watson; T. S. Eliot
+instructional staff	7	1	James Barr Ames
+hazzan	7	1	Isaac Leeser
+constitutional lawyer	7	2	John Burgess; Gumplowicz, Ludwig
+illuminator	7	5	George Ashdown Audsley; Stein, Evaleen; Audsley, W.
+alchemist	7	5	Roger Bacon; Arnaldus de Villa Nova; Antoine-Joseph Pernety
+bandleader	7	4	John Philip Sousa; Genée, Richard; Karel Weis
+Brigadegeneral	7	4	Silas Wright; Benjamin Harrison; Walter Harriman
+Taoist	7	1	Laozi
+chocolatier	7	1	Joseph Rowntree
+regular priest	7	5	James Kent Stone; Augustin Knoflach; Anghiera, Pietro Martire d'
+settler	7	6	Edward Gibbon Wakefield; Henry Angel; Le Guat, François
+mayanist	7	2	Sylvanus Morley; Paul Schellhas
+military flight engineer	7	5	Langley, S. P.; Nevil Shute; Glenn Curtiss
+animal welfare worker	7	1	Bolton, Sarah Knowles
+musical instrument maker	7	6	William Batchelder Bradbury; Böhm, Theobald; Böhm, Theobald
+music publisher	7	4	Charles Dibdin; William Chappell; Adam Geibel
+chancellor	7	3	Otto von Bismarck; Charles Nicholson; MacMaster, E. D.
+photochemist	7	2	John William Draper; Hermann Wilhelm Vogel
+Foreign correspondent	7	3	Herbert Adams Gibbons; A. Maurice Low; Richard Washburn Child
+performance artist	6	2	Robert Wilson; Tristan Tzara
+lighting designer	6	2	Robert Wilson; Fuller, Loie
+speaker	6	2	Robert Wilson; Ilsley Boone
+presbyterian polity	6	2	Crafts, Wilbur F.; Kellogg, S. H.
+lacrosse player	6	4	Thomas Hunter; William Henry Bragg; Rodney Cockburn
+water polo player	6	1	Rex Beach
+company secretary	6	2	John Henry Norman; Hubert Dynes Ellis
+court counsel	6	2	Samuel Hahnemann; Max Maria von Weber
+Q105085644	6	2	Athanasius of Alexandria; Tertullian
+chess theoretician	6	2	Paul Morphy; Freeborough, Edward
+nun	6	4	Cusack, Mary Francis; Augusta Theodosia Drane; Mary Loyola
+electrotechnician	6	5	Ayrton, W. E.; Hugo Gernsback; Carl Michalke
+insurance broker	6	2	Benjamin Franklin Stevens; Whiting Williams
+marine engineer	6	3	William Armstrong Fairburn; Edward Burgess; Melville, George W.
+intelligence officer	6	2	Allan Pinkerton; William Harry Evans
+market researcher	6	1	Daniel Starch
+philosopher of culture	6	1	Arnold J. Toynbee
+rector	6	5	Arthur Wollaston Hutton; William Clement Ley; Daniel Dulany Addison
+canon law jurist	6	3	Charles Augustine Bachofen; Benedict XIV; Thomas Cranmer
+castellologist	6	3	Viollet-le-Duc, Eugène-Emmanuel; Armitage, Ella S.; George Thomas Clark
+otolaryngologist	6	4	William Lincoln Ballenger; Politzer, Adam; Beaman Douglass
+church musician	6	3	Parker, Horatio W.; Frederick Ouseley; Louis Niedermeyer
+investment banker	6	3	Willard Dickerman Straight; John Crosby Brown; Gade, John A.
+moral theologian	6	2	George Croly; Louis Eugène Marie Bautain
+provost	6	1	Johann Albrecht Bengel
+helminthologist	6	4	William McMichael Woodworth; Linton, Edwin; Otto Fuhrmann
+business journalist	6	2	John Henry Norman; Edward Pulsford
+lieutenant general	6	6	Friedrich Wilhelm Graf von Bismark; Friedrich Maximilian Klinger; Miles, Nelson Appleton
+resistance fighter	6	3	Giuseppe Garibaldi; Pierre Denis; Hermann Hesse
+postal worker	6	2	Frank Podmore; Harry Buxton Forman
+Clerical Officer	6	2	James George Scott; Richard Carnac Temple
+horse trainer	6	3	Edward D. Brown; William Day; Walter Carter
+propagandist	6	1	Kropotkin, Petr Alekseevich
+legislator	6	3	Albert Day; John Minto IV; Timothy Edward Howard
+prison warden	6	2	Thomas Mott Osborne; Kirchwey, George W.
+racing driver	6	2	Harry Jones; Edward Howell
+mythologist	6	3	Jacob Grimm; Asbjørnsen, Peter Christen; Antoine-Joseph Pernety
+Q96251726	6	1	Enrico Ferri
+law librarian	6	3	Jacob Grimm; Kohl, J. G.; Harris Harding Bligh
+Baptist minister	6	4	John Howard Hinton; Samuel Green; Henry Fish Waring
+Rabbinic literature scholar	6	2	Solomon Schechter; R. Travers Herford
+glass artist	6	4	James Ballantine; Antonio Salviati; Christopher Whall
+portrait painter	6	5	Charles Robert Leslie; Louis Pasteur; Oscar Ameringer
+fairy tale teller	6	1	Andersen, H. C.
+papercut artist	6	1	Andersen, H. C.
+organ builder	6	4	George Ashdown Audsley; Audsley, W.; Thomas Casson
+cricket writer	6	1	James Pycroft
+Christian reformer	6	2	William Tyndale; Jan Hus
+virologist	5	3	Natural Ice Association of America.; Albert Calmette; Kenneth F. Maxcy
+installation artist	5	1	Robert Wilson
+video artist	5	1	Robert Wilson
+theatre maker	5	1	Robert Wilson
+criminal	5	3	Stephen Arnold Douglas Puter; William Burke; Vidocq, Eugène François
+Catholic clergyman	5	1	Petrarca, Francesco
+deputy head teacher	5	4	Sweeting, W. D.; Walter Debenham Sweeting; Skinner, Eleanor L.
+speed skater	5	2	Fridtjof Nansen; Guldberg, G. A.
+forestry worker	5	1	Gifford Pinchot
+conveyancer	5	2	Alfred Barnard Basset; Walter Arthur Copinger
+film score composer	5	4	Coward, Noel; Deems Taylor; Rudolf Friml
+medical examiner	5	4	Krafft-Ebing, R. von; Cesare Lombroso; Johann Ludwig Casper
+cnidariologist	5	1	T. Wayland Vaughan
+trader	5	2	Charles Larpenteur; Bernard Mannes Baruch
+business undergraduate	5	1	Maurice Parmelee
+optician	5	2	Benedictus de Spinoza; William Jones
+history teacher	5	2	West, Willis M.; Richard Taylor Stevenson
+social democrat	5	2	Vandervelde, Emile; Robert Seidel
+illusionist	5	1	John Henry Anderson
+leader	5	2	Hammurabi; Bernard G. Richards
+founder of Catholic religious community	5	2	Cusack, Mary Francis; Isaac Thomas Hecker
+executioner	5	1	Grover Cleveland
+voice teacher	5	3	Lilli Lehmann; Frank Hunter Potter; Albert Visetti
+electrician	5	3	Oliver Heaviside; Magnus MacLean; Nikola Tesla
+Flieger	5	1	Gabriele D'Annunzio
+croquet player	5	1	Compton Mackenzie
+pastellist	5	3	Théophile Gautier; Charles Chapman; Rosa Mayreder
+cooper	5	1	Allan Pinkerton
+spymaster	5	1	Allan Pinkerton
+watchmaker	5	3	James Walker; Edward John Dent; Robert-Houdin, Jean-Eugène
+statistical physicist	5	1	Josiah Willard Gibbs
+italianist	5	2	Ernest Hatch Wilkins; Francesco Flamini
+administrator of the government	5	4	Albert Fytche; Aitchison, C. U.; Harcourt Butler
+deputy	5	1	Thomas Gibson Bowles
+limnologist	5	2	John Murray; Chancey Juday
+topologist	5	2	Poincaré, Henri; Oswald Veblen
+theatre entrepreneur	5	1	Jacques Offenbach
+radiologist	5	5	Francis Shillington Scales; Henry Harrington Janeway; David Lisle
+railway worker	5	3	James Octavius Fagan; Northern Securities Company.; Sam Fay
+nuclear physicist	5	1	Ernest Rutherford
+general contractor	5	2	Michelangelo Buonarroti; John Vanbrugh
+coleopterist	5	3	George Robert Crotch; Burke, H. E.; Charles Owen Waterhouse
+shoe salesman	5	1	Dwight Lyman Moody
+economic geologist	5	3	Crosby, William Otis; William Otis Crosby; Waldemar Lindgren
+printseller	5	3	John Savage; Joseph Smith; William Frederick Rock
+iranologist	5	2	A. V. Williams Jackson; Martin Haug
+economics teacher	5	3	Packard, S. S.; Bryant, Henry B.; Eugene E. Agger
+porcelain painter	5	2	Church, A. H.; König, Gustav Ferdinand Leopold
+Huissier de justice	5	2	Henry Reeve; Carl Franz van der Velde
+architecture critic	5	2	Tuthill, Louisa C.; Charles Harris Whitaker
+Dewan	5	2	Romesh Chunder Dutt; Vālmīki.
+campaign manager	5	1	Ella Higginson
+war photographer	5	2	Arthur Radclyffe Dugmore; William Dinwiddie
+Q115793173	5	2	Beriah Green; Albrecht Ritschl
+advocate	5	3	James Lorimer; John McLennan; John Skene
+humanitarian	5	3	Mahatma Gandhi; Clara Barton; Nathan Straus
+methodist bishop	5	1	Gilbert Haven
+Q3245309	5	2	Louis Constant Wairy; Wairy, Louis Constant
+graphologist	5	1	Cyrus Brooks
+miller	5	3	John Brent; Archibald Campbell; Breut, John
+hofmeister	5	3	Reginald Johnston; Anacreon; George Buchanan
+opera vocal coach	5	2	Lilli Lehmann; Baker, B. F.
+pageant master	5	1	Louis N. Parker
+nuncio	5	2	Bartolomeo Pacca; Leo XIII
+interior designer	5	5	Candace Wheeler; Thomas Lennox Watson; Helen Churchill Candee
+papyrologist	5	5	William Linn Westermann; John de Monins Johnson; Bernard Pyne Grenfell
+Officer of the French Navy	5	2	François d'Orléans, Prince of Joinville; Joinville, François-Ferdinand-Philippe-Louis-Marie d'Orléans
+adviser	5	3	William Kent; David Ross; Tugwell, Rexford G.
+business theorist	5	5	Sterrett, J. E.; G. Charter Harrison; Arthur Lowes Dickinson
+military theorist	5	5	Carl von Clausewitz; Antoine-Henri Jomini; Wolf Graf von Baudissin
+volunteer serving one year	5	1	Otto von Bismarck
+tailor	5	2	Andrew Johnson; George Temple
+naval surgeon	5	2	Elisha Kent Kane; Franz Meyen
+proprietor	5	2	Mary Wollstonecraft; Friedrich Umlauft
+equerry	5	1	Enguerrand de Monstrelet
+bailiff	5	1	Enguerrand de Monstrelet
+political adviser	4	1	Millard, Thomas F.
+medical researcher	4	2	John Lewis Bremer; Hugh S. Taylor
+anthroposophist	4	1	Mabel Collins
+Theosophy	4	1	Sepharial
+map engraver	4	3	John Bartholomew Junior; Ward, Charles Slegg.; George Frederick Cruchley
+real tennis player	4	1	Grey of Fallodon, Edward Grey
+parent	4	1	Rebecca Harding Davis
+art educator	4	3	John Lockwood Kipling; Frédéric Bettex; Irene Weir
+Baháʼí	4	2	ʻAbduʾl-Bahá; Baháʾuʾlláh
+grinder of lenses	4	1	Benedictus de Spinoza
+oologist	4	1	Henry Seebohm
+sociolinguist	4	1	Edward Sapir
+king	4	1	Hammurabi
+patriarch	4	1	Athanasius of Alexandria
+ancient Near Eastern scholar	4	2	O'Conor, J. F. X.; Eduard Meyer
+editorial cartoonist	4	3	Louis Raemaekers; Charles L. Bartholomew; Anthony Henderson Euwer
+educational psychologist	4	1	Leta Stetter Hollingworth
+professor of economics	4	1	John H. Gray
+plant physiologist	4	2	Julius von Sachs; Candolle, Casimir de
+copepodologist	4	1	George Stewardson Brady
+sociobiologist	4	1	Edward O. Wilson
+instructor	4	2	Shiukichi Shigemi; Vivian Dering Majendie
+literary agent	4	2	William Morris Colles; William Aspenwall Bradley
+lady's maid	4	1	Campan
+Posek	4	2	Saʻadia ben Joseph; Joseph ben Ephraim Karo
+Oberlehrer	4	4	Friedrich Blass; Paul Knuth; Oskar Seyffert
+skilled forestry worker	4	2	Charles Howard Shinn; Dietrich Brandis
+railway pioneer	4	1	Jan Gotlib Bloch
+horologist	4	2	Edmund Beckett, 1st Baron Grimthorpe; John Henry Belville
+museum founder	4	1	Isabella Stewart Gardner
+preface author	4	1	Viollet-le-Duc, Eugène-Emmanuel
+historic preservationist	4	1	Viollet-le-Duc, Eugène-Emmanuel
+literary translator	4	4	Charles Cestre; Thomas Kyd; Brachet, A.
+hydrobiologist	4	1	John Murray
+koreanologist	4	1	Alleyne Ireland
+real estate developer	4	2	George Dawson; John Rowe
+library curator	4	3	Pierre de Nolhac; Müntz, Eugène; Théodore Licquet
+head coach	4	4	Tom Kelly; Ellison Adger Smyth Jr.; James Halligan
+information scientist	4	2	James Duff Brown; Hilary Mason
+textile manufacturer	4	2	Moore, A. W.; James Lee Love
+annelidologist	4	2	Akira Izuka; Arnold Graf
+senior civil servant	4	1	William Lyon Mackenzie King
+gentleman	4	1	William Lyon Mackenzie King
+petrographer	4	2	Frank Rutley; Albert Johannsen
+clubwoman	4	4	Margaret M. Barbour Stone; Lindsey Barbee; Mary Tarver Carroll
+engineering geologist	4	2	Crosby, William Otis; William Otis Crosby
+hygienist	4	3	Jäger, Gustav; Abbott, A. C.; William Henry Drummond
+amateur draftsperson	4	1	Louis Couperus
+serial killer	4	3	William Burke; Jean-Baptiste Troppmann; Jesse Pomeroy
+murderer	4	3	William Burke; Boris Savinkov; Jean-Baptiste Troppmann
+representative	4	2	William Henry James Weale; Bulstrode Whitelocke
+bank officer	4	3	Fisk, Harvey Edward; Ottomar Haupt; Morrow, Dwight W.
+portraitist	4	4	George Romney; Jeremiah Davison; Thomas Lawrence
+Turkologist	4	1	Vámbéry, Ármin
+grocer	4	2	John Stephenson Rowntree; James Norton
+plant taxonomist	4	1	Per Axel Rydberg
+industrial engineer	4	2	Henry Gantt; Lillian Moller Gilbreth
+textile designer	4	1	Charles Voysey
+herald	4	3	Robert Treswell; George Nayler; Marshall, George W.
+pet breeder	4	1	Theodore Wesley Koch
+virtuoso	4	3	Hector Berlioz; Johann Sebastian Bach; Franz Liszt
+alderman	4	3	John Brent; Thomas Kirwan; Breut, John
+race	4	2	Arthur de Gobineau; Alfred Holt Stone
+sociology	4	1	Walter Augustus Wyckoff
+serjeant-at-law	4	2	Henry John Stephen; Alexander Pulling
+poster artist	4	2	Aubrey Beardsley; Witt
+music dealer	4	1	Charles Dibdin
+master builder	4	3	Hackländer, F. W.; James Shaw; Barbon, Nicholas
+Staatsrat	4	2	Carl Friedrich Glasenapp; August von Kotzebue
+hurler	4	1	William Hickey
+cartomancer	4	2	Le Normand, M. A.; Lenormand, Marie-Anne Adélaïde
+fortune teller	4	2	Le Normand, M. A.; Lenormand, Marie-Anne Adélaïde
+metallurgical engineer	4	1	Richards, Joseph W.
+Q118891840	4	1	Joshua Slocum
+baker	4	2	Pío Baroja; Robert Wells
+Latin Catholic priest	4	4	John Morgan; Anselm of Canterbury; Leo XIII
+political reporter	4	2	Émile Zola; Joseph Barker
+management engineer	4	1	La Salle Extension University.
+cathedral provost	4	2	Alphons Bellesheim; Franz Theremin
+pastoralist	4	4	Edward Combes; Charles Nicholson; James Macarthur
+jurist-consultant	4	3	Jean Domat; Gumplowicz, Ludwig; Du Ponceau, Peter Stephen
+psychophysiologist	3	1	Gustav Fechner
+neuropsychiatrist	3	1	George Van Ness Dearborn
+congregationalist polity	3	1	Chadsey, Charles E.
+sedimentologist	3	1	William J. Foster
+artisan	3	1	Joseph Knight
+jazz musician	3	3	William Cochran; Arthur Phillips; Harry Gibson
+international law scholar	3	1	Hugo Grotius
+classical guitarist	3	2	Carl Maria von Weber; Darr, A.
+career soldier	3	2	William Smith Culbertson; Albert von Margutti
+liturgist	3	2	Karl Young; Christopher Wordsworth
+stomatologist	3	3	Hermann Prinz; Joseph Head; Rodrigues Ottolengui
+physical chemist	3	1	Wolfgang Ostwald
+gallerist	3	2	Charles Sedelmeyer; Oliver Baker
+union organizer	3	2	Hannah Parker Kimball; Henry Winslow
+announcer	3	1	Pritt Timothy
+speleologist	3	2	Launay, L. de; Henry Russell
+fur trader	3	1	Charles Larpenteur
+animal protectionist	3	1	Schillings, C. G.
+social anthropologist	3	2	John Ferguson McLennan; Gunnar Landtman
+political science teacher	3	1	Gaillard Hunt
+motivational speaker	3	2	Lewis Freeman Mott; Mott, Lewis Freeman
+graduate educationalist	3	1	Windle, Bertram Coghill Alan
+adjunct professor	3	1	David Murray
+geomorphologist	3	1	Douglas Wilson Johnson
+agricultural engineer	3	2	Emile Michel; Duncan George Forbes Macdonald
+anti-communist	3	1	John F. Kennedy
+silviculturist	3	2	W. W. Ashe; Brown, J. E.
+militia officer	3	1	Cruikshank, E. A.
+Dantist	3	1	William Warren Vernon
+terrorist	3	2	Stepniak, S.; Boris Savinkov
+human geneticist	3	1	Paul Popenoe
+therapist	3	2	Ludolf von Krehl; Christoph Wilhelm Hufeland
+garden writer	3	3	Frances Duncan; Hugh Coleman Davidson; Charles Downing
+restaurateur	3	3	Hallie Eustace Miles; Oscar Tschirky; Francisco Asenjo Barbieri
+criminal investigator	3	3	Alphonse Bertillon; Bernaldo de Quirós, Constancio; Vidocq, Eugène François
+Presbyterian minister	3	3	David Honeyman; William Henry Foote; Caspar Wistar Hodge, Sr.
+mechanical automaton engineer	3	1	Descartes, René
+pediatric surgeon	3	3	Burnham, G. Herbert.; Samuel Walter Kelley; John Parsons
+text editor	3	3	David McNeely Stauffer; Warre B. Wells; Robert Carruthers
+general music director	3	3	Louis Spohr; Eduard Lassen; Max von Schillings
+royal mistress	3	1	Mary Darby Robinson
+hotel manager	3	2	David Scott; Oscar Tschirky
+colonialist	3	1	Hermann Wissmann
+Dean of women	3	2	Alice Freeman Palmer; Lois Carter Kimball Mathews Rosenberry
+Sufi	3	2	Jāmī; Jāmī
+brewer	3	2	Matthew Vassar; Henry Perkins
+policy advisor	3	1	Gottfried Wilhelm Leibniz
+diplomatician	3	1	Gottfried Wilhelm Leibniz
+assistant	3	1	Whiting Williams
+navvy	3	1	Patrick MacGill
+postcard publisher	3	2	Arthur Capper; Arthur Livingston
+gymnastics instructor	3	1	Müller, J. P.
+dogsled musher	3	1	John Stewart
+history painter	3	2	Vereshchagin, Vasiliĭ Vasilʹevich; John Martin
+tax inspector	3	1	Louis A. Coolidge
+Q116995719	3	1	Theodor Zahn
+architectural acoustician	3	2	Wallace Clement Sabine; Hope Bagenal
+alienist	3	2	William Bevan Lewis; Henry Monro
+Islamic jurist	3	3	Avicenna; Damīrī, Muḥammad ibn Mūsá; Jalāl al-Dīn Rūmī
+driver	3	1	Woodruff, Hiram Washington
+academic musician	3	1	Henry Johnson
+conquistador	3	2	Díaz del Castillo, Bernal; Cortés, Hernán
+carver	3	2	Fairholt, F. W.; Charles Elliott
+personal physician	3	2	Axel Munthe; Christoph Wilhelm Hufeland
+slave	3	2	Frederick Douglass; Josiah Henson
+independence activist	3	1	Sarojini Naidu
+park ranger	3	1	Galen Clark
+large estate owner	3	3	William Owen Stanley; John Malcolm of Poltalloch; William Blundell
+stage painter	3	1	William Hogarth
+heraldic artist	3	1	William Hogarth
+religion	3	1	Woodbridge Riley
+runologist	3	2	George Stephens; Sophus Bugge
+miniaturist	3	3	George Nayler; Richard Newton; John Robinson
+gold miner	3	3	Henry Angel; Jefferson Stow; John Reeves
+queen regnant	3	1	Mary
+queen consort	3	1	Mary
+clown	3	2	Courtney Ryley Cooper; Joseph Grimaldi
+architectural theoretician	3	3	Ludwig Wittgenstein; Barbon, Nicholas; Lewis Mumford
+labor leader	3	2	Foster, William Z.; Haywood, Big Bill
+malariologist	3	1	Ronald Ross
+pirate	3	2	Charles Harris; William Dampier
+party leader	3	1	Morris Hillquit
+business manager	3	2	C. Bertrand Thompson; Tugwell, Rexford G.
+whaler	3	2	William Scoresby; William Rotch Sr.
+shipbuilder	3	3	Owen Griffith; Albert Edward Seaton; Russell, J. Scott
+surgeon general	3	1	David Sinclair
+promoter	3	2	Eliza Boardman Burnz; Robert Cushman
+teacher educator	3	1	Junius L. Meriam
+farmworker	3	2	John Clare; George Alsop
+floriculturist	3	1	Rexford, Eben E.
+glass painter	3	1	Walter Crane
+German–English translator	3	1	Mary Shelley
+wood engraver	3	3	United States.; Thomas Bewick; Dürer, Albrecht
+ministry official	3	1	Charles Blanc
+chemical technologist	3	2	Friedrich Ludwig Knapp; Jerome Alexander
+Dayan	3	1	Maimonides, Moses
+pseudoscientist	3	2	Francis Tumblety; Emil Sutro
+recording artist	3	3	Will Holt; Ferruccio Busoni; Kate Bush
+lord	3	1	John Dalberg-Acton, 1st Baron Acton
+LGBTQ rights activist	3	2	John Henry Mackay; Arthur Evans
+mineral collector	3	1	Jane Anthony Eames
+biophysicist	3	2	Hermann von Helmholtz; James Watson
+secretary of legation	3	1	Jacob Grimm
+diploma	3	1	Carnota, John Smith Athelstane
+protozoologist	3	1	Metcalf, Maynard M.
+interior architect	3	3	De Wolfe, Elsie; Rhoda Garrett; John Dickinson
+biology teacher	3	1	Aveling, Edward B.
+television director	3	2	Coward, Noel; John Madden
+geochemist	3	2	Eugene Smith; Thomas Pape
+importer	3	1	William Henry James Weale
+sanitary engineer	3	2	Azel Ames; Grand Army of the Republic.
+stationer	3	3	William Frederick Rock; William Grainge; Henry Austen Driver
+copyist	3	2	Norman de Garis Davies; James Ward
+Privatdozent	3	2	Jäger, Gustav; Chatterton-Hill, Georges
+aerospace engineer	3	1	Langley, S. P.
+soil scientist	3	3	Curtis F. Marbut; Greenwood, James M.; Petzholdt, Alexander
+adjutant	3	3	Hohenlohe-Ingelfingen, Kraft Karl August Eduard Friedrich; Ségur, Philippe-Paul; Charles Tristan, marquis de Montholon
+Biblical commentator	3	1	John Mayer
+duke	2	1	Fouché, Joseph
+sex columnist	2	1	Margaret Sanger
+popular science author	2	1	John Ellor Taylor
+blacksmith	2	2	Walker, Albert Henry; Charles Francis Hall
+conspiracy theorist	2	1	Nesta Helen Webster
+swimmer	2	2	Paul Boyton; Edgar Adams
+stunt performer	2	2	Paul Boyton; Douglas Fairbanks
+collembologist	2	1	Justus Watson Folsom
+hypnotist	2	2	Charles Baudouin; Coué, Emile
+design engineer	2	2	Lanchester, F. W.; Ernest Kilburn Scott
+Legationsrat	2	1	Vitzthum von Eckstädt, Karl
+elegist	2	1	Tibullus
+double agent	2	1	Armgaard Karl Graves
+postilion	2	1	Edward Sellon
+logographer	2	1	Lysias
+forensic pathologist	2	2	John Glaister; Johann Ludwig Casper
+undersecretary	2	1	Ernst Brandenburg
+hotel owner	2	2	Oscar Laighton; John Jacob Astor IV
+academy rector	2	2	Brédif, L.; Donné, Alfred
+Barris	2	1	Kenelm Edward Digby
+healer	2	2	Louis Kuhne; Jesus Christ
+looter	2	2	Richard Rivington Holmes; Holmes, Richard R.
+food chemist	2	1	Bitting, A. W.
+food technologist	2	1	Bitting, A. W.
+auctioneer	2	2	S. V. Henkels; Samuel Paterson
+dilettante	2	1	Joseph Priestley
+scout leader	2	1	Baden-Powell of Gilwell, Robert Stephenson Smyth Baden-Powell
+scouting	2	1	Baden-Powell of Gilwell, Robert Stephenson Smyth Baden-Powell
+dyer	2	1	Albert Frederick Mummery
+Catholic	2	1	Matthias Erzberger
+national hero	2	2	Eddie Rickenbacker; Roger Casement
+fighter pilot	2	2	Eddie Rickenbacker; Quentin Roosevelt
+social psychologist	2	1	Gabriel Tarde
+event producer	2	2	Ella Reeve Bloor; Robert Cushman
+Geonim	2	1	Saʻadia ben Joseph
+labor economist	2	1	David Aloysius McCabe
+orchestral musician	2	1	Louis Ehlert
+Traditional musicians	2	1	Francis O'Neill
+Q135936338	2	1	Darányi, Ignác
+iconographer	2	1	Luke the Evangelist
+coal miner	2	2	Jenkyn, Thomas W.; Thomas Richards
+telegraphist	2	1	Oliver Heaviside
+engineering officer	2	2	Politovskīĭ, Evgenīĭ Sigizmundovich; Max Heindel
+music professor	2	1	Frederick Bridge
+anesthesiologist	2	2	Franklin Dexter; Hewitt, Frederic William
+orthodontist	2	2	Noyes, Frederick Bogue; Kingsley, Norman W.
+Hostess	2	1	Bunsen, Frances Waddington
+stock market speculator	2	1	Bernard Mannes Baruch
+stock trader	2	1	Bernard Mannes Baruch
+ventriloquist	2	1	Alexandre Vattemare
+Q56249301	2	1	Seth Green
+district court director	2	1	Aschrott, P. F.
+voice coach	2	1	F. Townsend Southwick
+marine surveyor	2	1	Blunt, G. W.
+advertising person	2	2	Angelo Mariani; William B. Laughead
+factor	2	2	George Rose; James Haughton
+timber merchant	2	1	John Waldie
+talent agent	2	1	Henry Wikoff
+programmer	2	1	Thomas Nield
+stamp dealer	2	2	John Nicholas Luff; John Murray Bartels
+ballerina	2	1	Adah Isaacs Menken
+education activist	2	1	Clara Kern Bayliss
+lutenist	2	1	Wilhelmine of Prussia, Margravine of Brandenburg-Bayreuth
+globe maker	2	1	Cleveland Abbe
+genre painter	2	1	Vereshchagin, Vasiliĭ Vasilʹevich
+professeur des universités	2	2	Albert Demangeon; Albert Geouffre de Lapradelle
+archdeacon	2	1	Giraldus
+plant cell biologist	2	1	Eduard Strasburger
+Q131821805	2	2	Beard, Sidney Hartnoll; Moore, J. Howard
+type designer	2	2	Goudy, Frederic W.; Ricketts, Charles S.
+medical missionary	2	1	Masterman, Ernest W. Gurney
+folklore collector	2	1	Sarah Emilia Olden
+public prosecutor general	2	1	Edmund Randolph
+children's book illustrator	2	1	Johnny Gruelle
+presenter	2	2	David Dale; Frank Key
+marksman	2	1	Jehan Georges Vibert
+viceroy	2	1	Dufferin and Ava, Frederick Temple Blackwood
+Parsi	2	1	Jivanji Jamshedji Modi
+postage stamp designer	2	1	Sandford Fleming
+chief physician	2	2	Christoph Wilhelm Hufeland; Joseph Adams
+caulker	2	1	Frederick Douglass
+museum registrar	2	2	International Union for the Protection of Literary and Artistic Works.; Thorvald Solberg
+arms trafficker	2	1	Henningsen, C. F.
+osteopath	2	1	R. Swinburne Clymer
+wood carver	2	2	Ricketts, Charles S.; Thomas Bewick
+infectious disease physician	2	1	Hans Zinsser
+assistant master	2	1	Seaton, R. C.
+record producer	2	2	Tim Daly; Kate Bush
+mail carrier	2	1	Edward Capern
+historian of cartography	2	1	Kohl, J. G.
+curler	2	2	George Bryan; Alexander Mitchell
+anglican monk	2	1	Richard Meux Benson
+concertmaster	2	2	Johann Sebastian Bach; Charles Martin Loeffler
+publican	2	1	James Wharton
+gangster	2	1	Frank James
+obstetrician-gynecologist	2	2	William Beattie; Charles Nicholson
+general secretary	2	1	Foster, William Z.
+theatre historian	2	2	Johnson Briscoe; Joseph Norton Ireland
+court clerk	2	1	William Theobald
+Byzantinist	2	2	Van Millingen, Alexander; Lampros, Spyridōn Paulou
+neuropathologist	2	2	Gustave Roussy; Johann Hoffmann
+cactus grower	2	1	Alwin Berger
+gastroenterologist	2	2	John Morse; Walter Arthur Bastedo
+acarologist	2	2	James Nathaniel Halbert; Albert Davidson Michael
+trouvère	2	1	Jocelin
+mountain man	2	2	Zenas Leonard; Hamilton, W. T.
+independent scholar	2	2	Ginsburg, Christian D.; Hermann Klencke
+folk song collector	2	1	N. Howard Thorp
+attorney general	2	1	Josiah Symon
+muralist	2	2	Nicholas Roerich; Hildegard Woodward
+national revival activist	2	1	Józef Ignacy Kraszewski
+pubblicista journalist	2	2	Perez, Bernard; Edmond Plauchut
+French resistance fighter	2	2	Pierre Denis; Tristan Tzara
+liveryman	2	1	Joseph John Murphy
+catechist	2	1	Joseph Deharbe
+private investigator	2	2	Siringo, Charles A.; Vidocq, Eugène François
+environmental health officer	2	1	Bowditch, Henry I.
+policy analyst	2	1	Aviva Stein
+scout	2	1	Daniel Carter Beard
+adventist	2	2	Alonzo T. Jones; Czechowski, Michael B.
+mathematics teacher	2	2	Martin Andrew Nordgaard; Grund, Francis J.
+examiner	2	2	George Lovell Gulland; Hulke, J. W.
+mezzotinter	2	2	William Dickinson; Thomas Flatman
+machinist	2	1	Hugo Bilgram
+delegate	2	2	Stephen Adams; Bernard G. Richards
+Christian monk	2	2	Paul; Evagrius Ponticus
+campanologist	2	2	John James Raven; Woolmore Wigram
+animal rights	2	2	Mona Caird; Caird, Mrs. Mona Alison.
+bricklayer	2	1	William Buckley
+publication manager	2	1	Victor Charbonnel
+spongiologist	2	1	Eduard Oscar Schmidt
+Missouri Attorney General	2	1	North Todd Gentry
+building contractor	2	1	Macpherson, D. L.
+role-playing game designer	2	2	John Harper; Timothy Brown
+midwife	2	2	Ayrton, M. C.; Matilda Chaplin Ayrton
+herbalist	2	2	Scudder, John M.; De Robigne Mortimer Bennett
+hairdresser	2	2	Edward Harding; Abraham Wivell
+patriot	2	2	Cramb, J.A.; José Rizal
+German teacher	2	1	John William Scholl
+foster father	2	1	Charles Stewart
+youth advocate	2	1	Charles Stewart
+canoeist	2	1	John MacGregor
+pool player	2	1	Michael Phelan
+laryngologist	2	2	William Scheppegrell; Ephraim Fletcher Ingals
+video game developer	2	1	John Turner
+castaway	2	1	Joseph Heco
+endocrinologist	2	2	James M. Wells; John Jacob Abel
+regional historian	2	2	Herzog August Bibliothek.; Christian Gottlob Barth
+counterfeiter	2	1	Harry Buxton Forman
+child psychologist	2	1	Garry Cleveland Myers
+gunsmith	2	2	James McKenzie; James Dalziel Dougall
+medical administrator	2	1	John Henry Bridges
+regular cleric	2	2	Donnelly, Francis P.; Bonaventure
+board game designer	2	1	Milton Bradley
+decorator	2	1	Alexandre Benois
+preparator	2	2	Robert Stein; Rowland Ward
+war artist	2	1	Louis Raemaekers
+beauty pageant contestant	2	1	Frances Powell
+particle physicist	2	2	Patricia Mcbride; Wolfgang Adam
+film scholar	2	2	Rudolf Kersting; Frances Taylor Patterson
+Gaelic football player	2	1	Luke Howard
+SOE agent	2	1	Coward, Noel
+coaching	2	1	Elizabeth Stone
+chief executive officer	2	1	Elizabeth Stone
+community leader	2	2	Helen Gordon; Jeannie Blackburn Moran
+parliamentarian	2	1	Clarence Andrew Cannon
+Parliamentarian of the United States House of Representatives	2	1	Clarence Andrew Cannon
+materials scientist	2	1	John Kennedy
+waka poet	2	2	Fujiwara, Sadaie; Fujiwara no Teika
+dance teacher	2	2	Jaques-Dalcroze, Émile; Christian Gotthilf Salzmann
+patent examiner	2	1	Albert Einstein
+cantor	2	2	Crusius, G. Ch.; John Sheppard
+Bayesian statistician	2	1	Paul Brown
+creationism	2	1	Adam Sedgwick
+English–German translator	2	1	August Wilhelm Schlegel
+translator of William Shakespeare	2	1	August Wilhelm Schlegel
+mime artist	2	2	Joseph Grimaldi; Kate Bush
+commandant	2	2	Charles Morris; Ducoudray Holstein, H. L. V.
+Keeper of Mineralogy, Natural History Museum	2	1	George Robert Waterhouse
+Hittitologist	2	1	Sturtevant, Edgar Howard
+zookeeper	1	1	Matthew Scott
+spiritual medium	1	1	Patience Worth
+Minnesänger	1	1	Wolfram
+cosmographer	1	1	Waldseemüller, Martin
+church organist	1	1	Anice Terhune
+interviewer	1	1	Jesse W. Weik
+apologist	1	1	Frédéric Bettex
+nursery grower	1	1	Charles Lawson
+chief of police	1	1	Finniss, B. T.
+customs inspector	1	1	William Mountier Bale
+slavophile	1	1	Kiri︠e︡ev, A. A.
+photoengraver	1	1	André, R.
+gymnastics teacher	1	1	Nils Posse
+Christian activist	1	1	Robert Plant
+peace officer	1	1	Alexander Hill
+Professor of Greek	1	1	William Edward Hearn
+fashion editor	1	1	Corinne Lowe
+German Minister of State	1	1	Sigurd Ibsen
+certified public accountant	1	1	James O. McKinsey
+teaching assistant	1	1	William Durham
+tinsmith	1	1	Thomas Cowherd
+music video director	1	1	David White
+historian of chemistry	1	1	Williams Haynes
+translator of Adam Mickiewicz	1	1	Pushkin, Aleksandr Sergeevich
+translator of William Wordsworth	1	1	Pushkin, Aleksandr Sergeevich
+Landvogt	1	1	Christoph von Graffenried, 1st Baron of Bernberg
+youth worker	1	1	Maude Stanley
+entertainer	1	1	George Thatcher
+blackface minstrel performer	1	1	George Thatcher
+humanitarian reformer	1	1	Carita Spencer
+oral and maxillofacial surgeon	1	1	Tomes, Charles S.
+cattle rancher	1	1	Samuel Cooke
+agricultural biologist	1	1	Boussingault, Jean Baptiste
+highway engineer	1	1	Arturo de Marcoartu
+assayer	1	1	George Frederick Ansell
+passenger	1	1	John Jacob Astor IV
+firefighter	1	1	Eyre Massey Shaw
+Q2145963	1	1	Oscar Tschirky
+forestry engineer	1	1	Arthur Harold Unwin
+Curator of Vertebrate Paleontology	1	1	Olof August Peterson
+data scientist	1	1	Hilary Mason
+woman of letters	1	1	Aulnoy
+chemical engineer	1	1	Redwood, Boverton
+map publisher	1	1	George Frederick Cruchley
+trader of naturalia	1	1	University of Rochester.
+claims adjuster	1	1	Dempster Ostrander
+estate agent	1	1	George William Potter
+pharmacy technician	1	1	Angelo Mariani
+old master	1	1	Rembrandt Harmenszoon van Rijn
+student	1	1	Louis Jackson
+competitive diver	1	1	Edgar Adams
+kabbalist	1	1	Harry Waton
+conferencier	1	1	Annie Chambers Ketchum
+micropaleontologist	1	1	Barry M. O'Connor
+brothel owner	1	1	Fernand Bernard
+expedition medicine	1	1	Frederick Cook
+rose breeder	1	1	Joseph Pemberton
+yoga instructor	1	1	Paul Fox
+Konteradmiral	1	1	John Franklin
+independent politician	1	1	Robert Moses
+confectioner	1	1	Nicolas Appert
+documentary filmmaker	1	1	James Cameron
+vizeadmiral	1	1	Savoia, Luigi Amedeo di
+cheesemaker	1	1	Orchard, Harry
+philatelic author	1	1	John Murray Bartels
+Dravidologist	1	1	Robert Caldwell
+squash player	1	1	George H. Brooke
+organic chemist	1	1	Henry Edward Armstrong
+chemistry teacher	1	1	John Alexander Reina Newlands
+Conqueror	1	1	Cortés, Hernán
+life scientist	1	1	August Gremli
+sawmiller	1	1	Henry Reeves
+lumberjack	1	1	Henry Reeves
+salesperson	1	1	King Camp Gillette
+purser	1	1	William Meikle
+Q11569980	1	1	Bunshichi Kobayashi
+health educator	1	1	Susanna Cocroft Russell
+political officer	1	1	Mowbray Thomson
+book artist	1	1	Ricketts, Charles S.
+prior	1	1	Anghiera, Pietro Martire d'
+executive producer	1	1	William Gibson
+furniture maker	1	1	Otto Stechhan
+upholsterer	1	1	Otto Stechhan
+audio engineer	1	1	Tim Daly
+re-recording mixer	1	1	Tim Daly
+unit still photographer	1	1	James Raymond
+humanities scholar	1	1	Lorenzo Michelangelo Billia
+staff writer	1	1	Edward Burcham Lent
+literary executor	1	1	Förster-Nietzsche, Elisabeth
+military surgeon	1	1	Patrick Hehir
+registrar	1	1	William Miles Maskell
+smuggler	1	1	John Rowe
+quarryman	1	1	David Davies
+ironmonger	1	1	Thomas Storrow Brown
+city council	1	1	Alexander Buttmann
+casting director	1	1	Johnson Briscoe
+stage manager	1	1	Johnson Briscoe
+mufti	1	1	Damīrī, Muḥammad ibn Mūsá
+Schöffe	1	1	Alexander Jude
+laborer	1	1	Nancy Gardner Prince
+health activist	1	1	Wood, Edith Elmer
+maestro	1	1	Franco Leoni
+notary	1	1	Tommaso Grossi
+dialect writer	1	1	Fritz Reuter
+intelligence agent	1	1	Abel, Rudolf Valentin Ludwig
+radio technician	1	1	Abel, Rudolf Valentin Ludwig
+false messiah	1	1	Koresh
+silhouette artist	1	1	Edouart, Augustin-Amant-Constant-Fidèle
+earth scientist	1	1	Briggs, Lyman J.
+lens designer	1	1	Thomas Rudolphus Dallmeyer
+executive officer	1	1	Charles Hardy
+ironworker	1	1	John Allister Currie
+Wikimedian	1	1	John Broughton
+silent film actor	1	1	Francis Ford
+population geneticist	1	1	Robert Verity
+dressage rider	1	1	James Fillis
+riding coach	1	1	James Fillis
+music executive	1	1	Jack Emerson
+chief financial officer	1	1	James Henry
+animator	1	1	Sidney Smith
+aircraft designer	1	1	Glenn Curtiss
+thermophysicist	1	1	Rumford, Benjamin
+inspector	1	1	Owen Owen
+choir singer	1	1	Joseph Barnby
+cowboy	1	1	Siringo, Charles A.
+stereochemist	1	1	Jacobus Henricus van 't Hoff
+ambulance driver	1	1	Grace McDougall
+senior lieutenant	1	1	Paul Kollmann
+variety artist	1	1	Mark Melford
+retail manager	1	1	Royden Page Whitcomb
+redactor	1	1	Heinrich Rattermann
+worker	1	1	Heinrich Rattermann
+Indian agent	1	1	United States.
+philosopher of history	1	1	Friedrich Meinecke
+trainer	1	1	Guggisberg, Frederick Gordon
+education	1	1	Alva Walker Stamper
+guide	1	1	Bryant, H. C.
+art model	1	1	Mary Lloyd
+professor of mathematics	1	1	James Robert Buchanan
+lumberman	1	1	Henry H. Gibson
+train driver	1	1	Hill, John A.
+wine trader	1	1	Alexander Walker
+pugilist	1	1	Cleanthes
+talent manager	1	1	John Sinclair
+association football coach	1	1	Arthur Johnson
+diocesan bishop	1	1	Mühlbach, L.
+neurophysiologist	1	1	Laycock, Thomas
+communication scholar	1	1	Donald Matheson
+hospital administrator	1	1	George Lovell Gulland
+radio pioneer	1	1	Robert Newman
+gossip columnist	1	1	Joanna Molloy
+prison officer	1	1	Walter Crofton
+ice hockey player	1	1	Low, A. P.
+bioinorganic chemist	1	1	David Foster
+nurse scientist	1	1	Jane Delano
+court chapel master	1	1	Eduard Lassen
+life coach	1	1	Simon Louis Katzoff
+camera operator	1	1	Dickson, W. K.-L.
+critic of religions	1	1	Ludwig Feuerbach
+molecular biologist	1	1	James Watson
+drill instructor	1	1	Clarence Ludlow Brownell
+fashion designer	1	1	Mercedes de Acosta
+business broker	1	1	Mario Uchard
+lector	1	1	Arthur Robert Reade
+arctic explorer	1	1	Charles Francis Hall
+répétiteur	1	1	Kurt Schindler
+real estate agent	1	1	David Morison
+fascist	1	1	Fuller, J. F. C.
+Landrat	1	1	Jón Thoroddsen the elder
+academic librarian	1	1	Wilhelm Brambach
+ulema	1	1	Jalāl al-Dīn Rūmī
+health inspector	1	1	Robert Awde
+violin teacher	1	1	Martin Jacoby
+anarcho-communism	1	1	Jean Grave
+dendrologist	1	1	Alice Lounsberry
+culinary writer	1	1	Pierre Blot
+naval aviator	1	1	Roald Amundsen
+sound designer	1	1	James Callaghan
+weaver	1	1	Kabir
+computer engineer	1	1	Joseph Palmer
+queen	1	1	England and Wales.
+mechanical technician	1	1	Max Heindel
+ballet dancer	1	1	De Selincourt, Beryl D.
+angelologist	1	1	Gustav Davidson
+officer of arms	1	1	John de Havilland
+social historian	1	1	Michael Rostovtzeff
+city founder	1	1	Sanford, Henry Shelton
+agricultural economist	1	1	Benjamin H. Hibbard
+innovator	1	1	Emily Huntington
+teacher of the deaf	1	1	Bell, Alexander Graham
+operator	1	1	Edward Knight Collins
+badminton player	1	1	O'Connor
+animal trader	1	1	Carl Hagenbeck
+animal trainer	1	1	Carl Hagenbeck
+master mariner	1	1	Thomas Chalkley
+thaumaturge	1	1	Jesus Christ
+Messiah	1	1	Jesus Christ
+tektōn	1	1	Jesus Christ
+sports physician	1	1	Adolphe Abrahams
+plant morphologist	1	1	Agnes Arber
+winemaker	1	1	Harley Matthews
+sniper	1	1	Carver, William F.
+clockmaker	1	1	Robert-Houdin, Jean-Eugène
+esperantologist	1	1	L. L. Zamenhof
+Monsignor	1	1	Leo XIII
+architectural photographer	1	1	J. W. Taylor
+commander	1	1	John Hamilton
+game designer	1	1	Timothy Brown
+clarinetist	1	1	Saint-Saëns, Camille
+vlogger	1	1	Robert Wright
+railway entrepreneur	1	1	Watkin, E. W.
+agricultural chemist	1	1	Sydney Hoare Collins
+apothecary	1	1	Benedict Arnold
+optometrist	1	1	Henry Drury Noyes
+Q117224627	1	1	Oscar Frithiof Nordqvist
+international lawyer	1	1	Baty, T.
+rigger	1	1	James MacAlister
+instrumentalist	1	1	Darr, A.
+zitherist	1	1	Darr, A.
+quaternary geologist	1	1	Ernst Valdemar Antevs
+metropolitan	1	1	Fan S. Noli
+chancery manager	1	1	Gottfried Keller
+diabetologist	1	1	Henry Jerry John
+hymenopterist	1	1	Jean-Jacques Kieffer
+convict	1	1	Robert Wells
+lighthouse keeper	1	1	Thomas Musgrave
+navy sailor	1	1	Henry Williams
+physical scientist	1	1	Frederic Delos Barber
+Near Eastern archaeologist	1	1	Hetty Goldman
+dithyrambic poet	1	1	Bacchylides
+neuropsychologist	1	1	Karl Lashley
+antiquities collector	1	1	Hans Meyer
+radio editor	1	1	Gleason Archer, Sr.
+broadcaster	1	1	Gleason Archer, Sr.
+director of studies	1	1	Bémont, Charles
+joiner	1	1	Oscar Ameringer
+public health scientist	1	1	Charles Bolduan
+bodybuilder	1	1	William Hope Hodgson
+goguettier	1	1	La Bédollière, Emile de
+Christian nun	1	1	Mary Loyola
+parochus	1	1	Joseph Roux
+mintmaster	1	1	Ignaz von Born
+physiotherapist	1	1	Edgar Ferdinand Cyriax
+assistant pastor	1	1	Louis Wuarin
+female colonizer	1	1	Ellen Clacy
+painting collector	1	1	Charles Stewart Smith
+amateur artist	1	1	Jasper Danckaerts
+public relations consultant	1	1	Lee, Ivy L.
+soap maker	1	1	William Lever, 1st Viscount Leverhulme
+vagrant	1	1	Alexander Hunter
+broadcasting executive	1	1	Waldo Abbot
+petroleum geologist	1	1	Carlotta Joaquina Maury
+magnetizer	1	1	Justinus Kerner
+lawspeaker	1	1	Sturla Þórðoarson
+rugby union match official	1	1	Hely Hutchinson Almond
+urban activist	1	1	Clinton Rogers Woodruff
+ukiyo-e artist	1	1	Katsushika Hokusai
+model	1	1	Fuller, Loie
+cobbler	1	1	De Robigne Mortimer Bennett
+caregiver	1	1	De Robigne Mortimer Bennett
+Anglican cleric	1	1	William Whitaker
+motorist	1	1	Hilda Ward
+navigator	1	1	Wingfield, Edward-Maria
+subdeacon	1	1	Ordericus Vitalis
+oblate	1	1	Ordericus Vitalis
+crime historian	1	1	Hargrave Lee Adam
+physician-scientist	1	1	James Lee
+Emergency Fleet Corporation	1	1	Paul Douglas
+amateur photographer	1	1	John Wentworth Sanborn
+pisciculturist	1	1	Seth Green
+embroiderer	1	1	Phoebe Anna Traquair
+enameler	1	1	Phoebe Anna Traquair
+cultural studies scholar	1	1	Johannes Scherr
+livestock farmer	1	1	John Wetherspoon
+broker	1	1	Bernard Tindal Bosanquet
+ostracodologist	1	1	Cushman, Joseph A.
+aviculturist	1	1	Tegetmeier, W. B.
+Catholic monk	1	1	Columba Edmonds
+luthier	1	1	Arnold Dolmetsch
+philosopher of mathematics	1	1	David Hilbert
+city engineer	1	1	John Ericson
+headmaster in France	1	1	Geraldine Hodgson
+map librarian	1	1	Richard Henry Major
+volunteer	1	1	Caroline Rogers Hill
+spokesperson	1	1	Carrie Fisher
+script doctor	1	1	Carrie Fisher
+expert witness	1	1	Rudolf Benedikt
+spree killer	1	1	Jean-Baptiste Troppmann
+text writer	1	1	David Mitchell
+animalier	1	1	James Ward
+stevedore	1	1	John Morrison
+marine painter	1	1	Gätke, Heinrich
+book editor	1	1	Joseph Andrew Chisholm
+collagist	1	1	Theodore Harris
+weapons manufacturer	1	1	J. Meade Falkner
+hydrologist	1	1	William Willcocks
+Baurat	1	1	Theodor Fischer
+tanner	1	1	John Brown
+golf course designer	1	1	John Darby
+study of history	1	1	Katsurō Hara
+medieval studies	1	1	Katsurō Hara
+military advisor	1	1	Erich von Falkenhayn
+military attaché	1	1	Erich von Falkenhayn
+World War I	1	1	Erich von Falkenhayn
+coin collecting	1	1	Francesco Gnecchi
+rhapsode	1	1	Hesiod
+wine critic	1	1	André Simon
+stage carpenter	1	1	Charles Bailey
+language inventor	1	1	William James Sidis
+commercial lawyer	1	1	Frederick Keating Beutel
+president	1	1	Plutarco Elías Calles
+Secretary of Government	1	1	Plutarco Elías Calles
+mysticism	1	1	Evelyn Underhill
+bobsledder	1	1	Gerard Fairlie
+aquarist	1	1	Innes, William T.
+master of novices	1	1	Thérèse
+Mistress of the Robes	1	1	Marlborough, Sarah Jennings Churchill
+dealer	1	1	Rich, O.
+dipterologist	1	1	Vincenz Kollar
+bohemicist	1	1	Jan Hus
+preceptor	1	1	George Buchanan
+Squatter	1	1	James Macarthur
+animal breeder	1	1	James Macarthur
+wigmaker	1	1	Abraham Wivell
+oboist	1	1	William Parke
+child actor	1	1	Peter Hall
+medic	1	1	Mary Nichols
+vegetarianism	1	1	Mary Nichols
+ascetic	1	1	Evagrius Ponticus
+agricultural scientist	1	1	Petzholdt, Alexander
+equestrian	1	1	Thomas Worsley
+mime	1	1	Joseph Grimaldi
+blogger	1	1	James Barclay
+professor of practice	1	1	David Jardine
+chamberlain	1	1	Geramb, Marie Joseph
+food scientist	1	1	John Ingram
+officer of the court	1	1	Thomas Hogg
+neonatologist	1	1	Henry C Lee
+winegrower	1	1	James Busby
+privatier	1	1	William Kitchiner
+optical engineer	1	1	William Kitchiner
+figure skater	1	1	Amanda Miller
+ice dancer	1	1	Amanda Miller
+triathlete	1	1	John Reed
+muhaddith	1	1	Ibn Khallikān
+qadi	1	1	Ibn Khallikān
+katib	1	1	Ibn Khallikān
+Hand	1	1	Richard Ball
+anti-Catholic activist	1	1	Katherine Mayo
+economic journalist	1	1	Michael Lewis
+bullfighting critic	1	1	Pérez Lugin, Alejandro
+coptologist	1	1	Henry Tattam
+fiddler	1	1	Robert Bremner
+donor	1	1	Osmond de Beauvoir Priaulx
+Washington County Commissioner	1	1	James Booth
+research associate	1	1	Emily S. Nelson
+bassist	1	1	Joseph Hughes
+kinesiologist	1	1	John C. Spence
+measuring instrument maker	1	1	William Jones
+organisational sociologist	1	1	James G. March
+town physician	1	1	Arnold Wienholt
+debater	1	1	Roger Williams
+cross-dresser	1	1	Charlotte Charke
+district attorney	1	1	Andrew Dunlap

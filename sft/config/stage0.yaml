@@ -1,0 +1,81 @@
+# Stage 0 thresholds. Plan: sft/stage0-1a-plan.md, Part 2 (decisions D1-D5 by the user, 2026-12-07).
+
+seed: 20261208
+
+# Authors below this author_prob get no Wikidata-derived facts (occupation,
+# nationality, Wikidata birth/death). Same rule as wikimeta/assign_gender.py.
+min_author_prob: 0.5
+
+dates:
+  year_min: 1831           # D1: fpub_final (after death substitution) must lie in [year_min, year_max]
+  year_max: 1930
+  p_fpub_min: 0.8          # below this the date is not trusted; volume dropped
+  posthumous_max_gap: 10   # D2: fpub within death+10 -> use the death year; beyond -> drop
+  min_age_at_writing: 14   # date earlier than birth+14 -> drop as implausible
+  prefer_hathi_death: true # LC heading dates on the record itself beat Wikidata
+  # Serial volumes carry the serial's start year, not the volume's. "hathifile": take
+  # the volume year from the Hathifile enumeration / rights date; "drop": exclude them.
+  serial_dates: hathifile
+  hathifile: hathifiles/hathi_corpus_20261201.tsv   # relative to situate/
+
+ocr_min: 90.0              # drop volumes with ocr_score_gen <= this (STATUS.md sampling notes)
+
+benchmark_roots: [IDI_sample_1875-25, edgebooks]   # as in getET/select_barcodes.py
+
+genre:
+  assert_min_conf: 1       # D4 revised 2026-12-10 (user): 2 left only 19% of volumes
+  display_overrides:       # data label -> label shown in prompts (keep identical in the codebook)
+    holy: holy text
+
+nationality:
+  # Distinct codes are ambiguous, except these pairs, which resolve to the value.
+  resolve_pairs:
+    "GB+IE": IE
+
+occupation:
+  max_terms: 2
+  # A second term is shown only for authors whose mapped, non-generic profile has at
+  # most this many distinct terms. Long Wikidata profiles are noisy (Dickens: botanist).
+  secondary_max_profile: 3
+  secondary_max_rank: 2
+  # For these genres, a term listed for a *different* one of them ("poet" on a novel)
+  # cannot be the primary occupation.
+  exclusive_genres: [fiction, poetry, drama]
+  # Genre agreement. A term listed under the volume's genre scores 2; a term whose class
+  # is listed scores 1. The highest score wins, then rank, then corpus frequency.
+  genre_terms:
+    fiction: [novelist, writer of tales, writer for children, humorist, satirist]
+    poetry: [poet, hymn-writer, songwriter]
+    drama: [dramatist, librettist, actor, actress, theatrical manager]
+    essays: [essayist, critic, humorist]
+    biography: [biographer]
+    diary: [diarist]
+    travel: [travel writer, explorer, traveller]
+    history: [historian, church historian, military historian, literary historian, antiquary]
+    lectures: [professor, lecturer]
+    religion: [theologian, hymn-writer]
+  genre_classes:
+    religion: [CLERGY]
+    law: [LAW]
+    politics: [POLITICS, REFORM]
+    speeches: [POLITICS, REFORM, CLERGY]
+    government: [POLITICS]
+    history: [ACADEMIC]
+    travel: [EXPLORATION, MILITARY]
+    textbook: [TEACHER, ACADEMIC, SCIENCE]
+    treatise: [SCIENCE, PHYSICIAN, ENGINEERING, LAW, ACADEMIC]
+    guide: [PHYSICIAN, ENGINEERING, SCIENCE, BUSINESS]
+    reference: [ACADEMIC, SCIENCE]
+    periodical: [JOURNALISM]
+    lectures: [ACADEMIC, SCIENCE, CLERGY]
+    essays: [LITERARY]
+    biography: [LITERARY]
+    letters: [LITERARY]
+    fiction: [LITERARY]
+    poetry: [LITERARY]
+    drama: [LITERARY]
+
+eval:
+  n_volumes: 500           # D5: steerability eval split, reserved here
+
+tokens_per_word: 1.3

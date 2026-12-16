@@ -1,0 +1,38 @@
+# Stratified targets over genre x decade x audience (plan 2.6). Shares are relative
+# weights; the allocator normalizes them, so they need not sum to 100.
+
+# Decades: flat, which upweights the 1830s-60s relative to the corpus.
+decades: {1830: 1, 1840: 1, 1850: 1, 1860: 1, 1870: 1, 1880: 1, 1890: 1, 1900: 1, 1910: 1, 1920: 1}
+
+# Genres (genre_top). "unlabeled" collects none + tie.
+# 2026-12-11 (user): weights start from actual prevalence among kept dev volumes
+# (floor 1, unlabeled capped at 5), then 5 points moved from fiction, law and
+# government to travel, essays, lectures and letters. "sample" is the weight's share
+# of the total (the allocator normalizes; total now 104); "corpus" is the genre's
+# share of kept dev volumes. Supply limits can move the realized sample slightly.
+genres:
+  treatise:    13  # sample 12.5%   corpus 10.6%
+  fiction:     8   # sample  7.7%   corpus  9.2%
+  law:         8   # sample  7.7%   corpus  7.4%
+  government:  8   # sample  7.7%   corpus  7.3%
+  politics:    8   # sample  7.7%   corpus  6.5%
+  history:     7   # sample  6.7%   corpus  6.3%
+  religion:    7   # sample  6.7%   corpus  6.0%
+  periodical:  6   # sample  5.8%   corpus  5.3%
+  poetry:      6   # sample  5.8%   corpus  5.2%
+  unlabeled:   5   # sample  4.8%   corpus 19.5%
+  biography:   4   # sample  3.8%   corpus  3.3%
+  textbook:    4   # sample  3.8%   corpus  3.2%
+  guide:       3   # sample  2.9%   corpus  2.6%
+  drama:       2   # sample  1.9%   corpus  1.6%
+  speeches:    2   # sample  1.9%   corpus  1.5%
+  reference:   2   # sample  1.9%   corpus  1.4%
+  travel:      2   # sample  1.9%   corpus  1.2%
+  essays:      3   # sample  2.9%   corpus  0.7%
+  lectures:    2   # sample  1.9%   corpus  0.6%
+  letters:     2   # sample  1.9%   corpus  0.4%
+  miscellany:  1   # sample  1.0%   corpus  0.2%
+  diary:       1   # sample  1.0%   corpus  0.1%
+
+# Share of each (genre, decade) cell drawn from juvenile volumes, where available.
+juvenile_share: 0.06

@@ -1,0 +1,46 @@
+﻿answer_type,fit,manual_judgment,ID,problem_if_any
+procedure,partial,1,32044103130043_1,
+causal explanation,strong,1,32044103130043_1,
+rule,partial,1,32044103130043_1,
+comparison,strong,1,32044106195712_1,
+definition,strong,1,32044106195712_1,
+judgment,strong,1,32044106195712_1,question about de Vries is poorly formed; should be a why-question
+causal explanation,partial,1,32044106195712_1,question is poorly formed
+argument,strong,1,32044106511363_0,
+judgment,partial,1,32044106511363_0,
+argument,partial,1,32044106511363_0,
+procedure,strong,1,32044107227282_0,
+causal explanation,strong,1,32044107227282_0,
+recommendation,strong,0.5,32044107227282_0,might be better characterized as procedure? But ok
+description,strong,0,32044107227282_0,"""description"" is a diffuse category, and this is a diffuse list of the uses of raspberries"
+short fact,strong,1,32044109460253_1,
+judgment,strong,1,32044109460253_1,"question is too broad; instead of ""how did a Republican congressman judge,"" it should be ""What punishment did a Republican congressman think appropriate …"""
+definition,partial,0,32044109460253_1,not actually a definition
+description,partial,0,,"should be narrative, actually"
+argument,strong,1,AH3AJK_1,good example of question informed by implicit context
+judgment,strong,1,AH3AJK_1,
+comparison,strong,1,AH51JJ_0,"need a reference date: this is Xenophon, not an e20c author!"
+causal explanation,strong,1,AH51JJ_0,"need a reference date: this is Xenophon, not an e20c author!"
+argument,strong,1,AH51JJ_0,"need a reference date: this is Xenophon, not an e20c author!"
+causal explanation,strong,1,AH51JJ_0,"need a reference date: this is Xenophon, not an e20c author!"
+argument,partial,1,AH52PH_1,
+description,partial,0,AH52PH_1,"subject is diffuse; starting to think  ""description"" should be limited to physical cases"
+narration,strong,1,AH5CSS_1,
+causal explanation,partial,0,AH5CSS_1,"exactly the same passage that was tagged as ""narration"" in previous example; the first was correct, this is not"
+narration,strong,1,AH5E5P_1,
+description,strong,1,AH5E5P_1,"character description: this works, although not strictly physical"
+judgment,strong,1,AH5E5P_1,
+rule,strong,1,HB4COT_0,
+recommendation,strong,0,HB4COT_0,"these are all rules, actually"
+recommendation,strong,0,HB4COT_0,"my instruction to prefer diversity is having the perverse consequence of forcing rules, in a book whose title begins ""Rules,"" to be reclassified as other types"
+causal explanation,strong,0,HB4COT_0,not regularizing the 'rule' type may also foster this response
+narration,strong,1,HN1EFM_1,
+narration,strong,1,HN1EFM_1,
+narration,strong,1,HN1IQ7_0,
+description,partial,0,HN1IQ7_0,"is really not description; rather, musing about the pitilessness of the universe via third-person omniscient narration, which perhaps discourages the model from using the better label, 'argument'"
+narration,strong,1,HN1PU1_1,
+causal explanation,strong,0,HN1PU1_1,not causal explanation; it's rather a character's 'rationale' for doing something
+reply,partial,1,HN1PU1_1,
+argument,partial,1,HN31YC_1,"the model is not confident this mathematical inference counts as argument, but it should"
+verse,strong,1,32044069833770_0,"definitely verse, and the question is well formed, but reconstructing the line breaks is going to be tricky?"
+verse,strong,1,32044069833770_0,

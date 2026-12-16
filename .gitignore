@@ -1,0 +1,24 @@
+# Python and OS
+__pycache__/
+*.pyc
+.DS_Store
+
+# Claude Code local settings, credentials
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+credentials.txt
+.env
+
+# Large or regenerable data (add deliberately with -f, or use Git LFS)
+*.gz
+*.zip
+*.parquet
+*.pdf
+*.tsv.ckpt
+*.tsv.done
+editions_pre1930.tsv
+Victorian_workset-trip.csv
+pubdate/
+hathifiles/
+sft/work/
+sft/codebook/rendered/

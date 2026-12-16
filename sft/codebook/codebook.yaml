@@ -1,0 +1,37 @@
+# Registry of answer types. The prose definitions and worked examples live in
+# sft/discovery-codebook.md (1a) and sft/production-codebook.md (1d); render.py includes the
+# right one verbatim. Entries marked production_only exist only in the production codebook.
+# Types approved during discovery are added here with full fields and rendered as an
+# appendix after the codebook text.
+#
+# mode: answer | performance   (performance = (P) in the codebook: verbatim, standalone yes)
+# status: approved | proposed | rejected
+types:
+  - {name: definition,            mode: answer,      status: approved, added_in_batch: 0}
+  - {name: description,           mode: answer,      status: approved, added_in_batch: 0}
+  - {name: classification scheme, mode: answer,      status: approved, added_in_batch: 0}
+  - {name: comparison,            mode: answer,      status: approved, added_in_batch: 0}
+  - {name: causal explanation,    mode: answer,      status: approved, added_in_batch: 0}
+  - {name: procedure,             mode: answer,      status: approved, added_in_batch: 0}
+  - {name: short fact,            mode: answer,      status: approved, added_in_batch: 0}
+  - {name: recommendation,        mode: answer,      status: approved, added_in_batch: 0}
+  - {name: judgment,              mode: answer,      status: approved, added_in_batch: 0}
+  - {name: argument,              mode: answer,      status: approved, added_in_batch: 0}
+  - {name: exhortation,           mode: performance, status: approved, added_in_batch: 0}
+  - {name: reply,                 mode: performance, status: approved, added_in_batch: 0}
+  - {name: narration,             mode: performance, status: approved, added_in_batch: 0}
+  - {name: verse,                 mode: performance, status: approved, added_in_batch: 0}
+  - {name: letter,                mode: performance, status: approved, added_in_batch: 0}
+  # Regularized in 1c (sft/stage1b-2-plan.md, 2.1); defined in production-codebook.md only.
+  - {name: rule,                  mode: answer,      status: approved, added_in_batch: 0, production_only: true}
+
+# Template for an entry added in review (all fields required for status: approved):
+#  - name: ...
+#    mode: answer
+#    status: proposed
+#    definition: ...
+#    include: [...]
+#    exclude: [...]
+#    examples: [{passage: "...", span: [1, 3], anchor: "...", question: "..."}]
+#    performance_reason: null     # required when mode == performance
+#    added_in_batch: 3

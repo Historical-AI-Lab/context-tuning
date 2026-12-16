@@ -1,0 +1,332 @@
+wd_label	period_term	female_term	class	rank	generic	drop	note
+writer	writer		LITERARY	9	y		too general to show unless nothing else
+author	writer		LITERARY	9	y		
+prose writer	writer		LITERARY	9	y		
+non-fiction writer	writer		LITERARY	9	y		
+man of letters	man of letters	woman of letters	LITERARY	9	y		
+polygraph	writer		LITERARY	9	y		
+intellectual				9		y	modern category
+public figure				9		y	
+researcher				9		y	modern Wikidata catch-all
+scientist	man of science	woman of science	SCIENCE	9	y		"scientist" was rare before 1900
+scholar	scholar		ACADEMIC	9	y		
+academic	scholar		ACADEMIC	9	y		
+polymath				9		y	
+narrator				9		y	
+official	official		POLITICS	9	y		
+beamter	official		POLITICS	9	y		German civil-servant label
+religious role				9		y	
+poet	poet		LITERARY	2			
+novelist	novelist		LITERARY	2			
+satirical novelist	novelist		LITERARY	2			
+crime fiction writer	novelist		LITERARY	2			
+Western author	novelist		LITERARY	2			
+science fiction writer	novelist		LITERARY	3			"science fiction" is post-1926; fold into novelist
+short story writer	writer of tales		LITERARY	3			
+children's writer	writer for children		LITERARY	2			
+collector of fairy tales	collector of fairy tales		LITERARY	2			
+playwright	dramatist		LITERARY	2			
+tragedy writer	dramatist		LITERARY	2			
+dramaturge				9		y	German theatre office; mostly noise
+librettist	librettist		LITERARY	3			
+lyricist	songwriter		MUSIC	3			
+songwriter	songwriter		MUSIC	3			
+hymnwriter	hymn-writer		CLERGY	2			
+essayist	essayist		LITERARY	2			
+humorist	humorist		LITERARY	2			
+satirist	satirist		LITERARY	2			
+aphorist				9		y	
+travel writer	travel writer		EXPLORATION	2			
+diarist	diarist		LITERARY	3			
+autobiographer				9		y	Wikidata adds this to anyone with memoirs
+memoirist				9		y	
+biographer	biographer		LITERARY	3			
+literary critic	critic		LITERARY	3			
+critic	critic		LITERARY	3			
+art critic	art critic		ARTS	2			
+music critic	music critic		MUSIC	2			
+theatre critic	dramatic critic		LITERARY	3			
+social critic	social critic		REFORM	3			
+pamphleteer	pamphleteer		POLITICS	3			
+translator	translator		LITERARY	3			
+Bible translator	translator of the Bible		CLERGY	2			
+editor	editor		JOURNALISM	3			
+literary editor	editor		JOURNALISM	3			
+newspaper editor	newspaper editor		JOURNALISM	2			
+editing staff	editor		JOURNALISM	3			
+journalist	journalist		JOURNALISM	2			
+opinion journalist	journalist		JOURNALISM	2			
+war correspondent	war correspondent		JOURNALISM	2			
+correspondent	correspondent		JOURNALISM	3			
+publicist	publicist		POLITICS	3			period sense: writer on public affairs
+political writer	political writer		POLITICS	2			
+publisher	publisher		BUSINESS	2			
+bookseller	bookseller		BUSINESS	2			
+antiquarian bookseller	bookseller		BUSINESS	2			
+printer	printer		BUSINESS	2			
+court reporter				9		y	Dickens noise
+parliamentary stenographer				9		y	Dickens noise
+secretary	secretary		POLITICS	3			
+historian	historian		ACADEMIC	2			
+literary historian	literary historian		ACADEMIC	2			
+art historian	historian of art		ARTS	2			
+church historian	church historian		CLERGY	2			
+military historian	military historian		MILITARY	2			
+legal historian	legal historian		LAW	2			
+historian of Modern Age	historian		ACADEMIC	2			
+historian of classical antiquity	historian		ACADEMIC	2			
+historian of religion	historian		ACADEMIC	2			
+historian of mathematics	mathematician		SCIENCE	2			
+medievalist	historian		ACADEMIC	2			
+chronicler	chronicler		ACADEMIC	3			
+antiquarian	antiquary		ACADEMIC	2			
+genealogist	genealogist		ACADEMIC	2			
+numismatist	numismatist		ACADEMIC	2			
+archaeologist	archaeologist		ACADEMIC	2			
+classical archaeologist	archaeologist		ACADEMIC	2			
+Egyptologist	Egyptologist		ACADEMIC	2			
+assyriologist	Assyriologist		ACADEMIC	2			
+philosopher	philosopher		ACADEMIC	2			
+logician	logician		ACADEMIC	2			
+aesthetician	writer on aesthetics		ARTS	3			
+art theorist	writer on art		ARTS	3			
+mystic	mystic		CLERGY	3			
+theosophist	theosophist		CLERGY	3			
+philologist	philologist		ACADEMIC	2			
+classical philologist	classical scholar		ACADEMIC	2			
+classical scholar	classical scholar		ACADEMIC	2			
+linguist	philologist		ACADEMIC	2			"linguist" in period meant polyglot
+grammarian	grammarian		ACADEMIC	2			
+lexicographer	lexicographer		ACADEMIC	2			
+orientalist	orientalist		ACADEMIC	2			
+Indologist	Sanskrit scholar		ACADEMIC	2			
+sinologist	sinologist		ACADEMIC	2			
+Hebraist	Hebraist		ACADEMIC	2			
+hispanist	scholar of Spanish		ACADEMIC	3			
+romanist	scholar of Romance languages		ACADEMIC	3			
+scholar of English	scholar of English literature		ACADEMIC	3			
+literary scholar	literary scholar		ACADEMIC	3			
+mythographer	mythologist		ACADEMIC	3			
+folklorist	folklorist		ACADEMIC	2			"folk-lore" coined 1846
+bibliographer	bibliographer		ACADEMIC	2			
+librarian	librarian		ACADEMIC	2			
+archivist	archivist		ACADEMIC	2			
+curator	curator		ACADEMIC	2			
+university teacher	professor		ACADEMIC	3			Wikidata adds to most academics
+professor	professor		ACADEMIC	3			
+lecturer	lecturer		ACADEMIC	3			
+academic administrator	college president		ACADEMIC	3			
+dean	dean		ACADEMIC	3			ambiguous (cathedral or college)
+teacher	teacher		TEACHER	2			
+educator	educator		TEACHER	2			
+pedagogue	educationist		TEACHER	2			
+head teacher	headmaster	headmistress	TEACHER	2			
+school inspector	inspector of schools		TEACHER	2			
+music educator	music teacher		MUSIC	2			
+music teacher	music teacher		MUSIC	2			
+theologian	theologian		CLERGY	2			
+Anglican theologian	theologian		CLERGY	2			
+Protestant theologian	theologian		CLERGY	2			
+Catholic theologian	theologian		CLERGY	2			
+biblical scholar	biblical scholar		CLERGY	2			
+religious studies scholar	scholar of religion		ACADEMIC	3			
+Christian minister	minister		CLERGY	1			
+minister	minister		CLERGY	1			
+pastor	minister		CLERGY	1			
+Unitarian pastor	Unitarian minister		CLERGY	1			
+Anglican priest	clergyman		CLERGY	1			
+cleric	clergyman		CLERGY	1			
+clergyman	clergyman		CLERGY	1			
+parson	clergyman		CLERGY	1			
+vicar	vicar		CLERGY	1			
+presbyter	clergyman		CLERGY	1			
+deacon	deacon		CLERGY	1			
+priest	priest		CLERGY	1			
+Catholic priest	Catholic priest		CLERGY	1			
+bishop	bishop		CLERGY	1			
+Catholic bishop	Catholic bishop		CLERGY	1			
+archbishop	archbishop		CLERGY	1			
+preacher	preacher		CLERGY	1			
+missionary	missionary		CLERGY	1			
+rabbi	rabbi		CLERGY	1			
+physician	physician		PHYSICIAN	1			
+physician writer	physician		PHYSICIAN	1			
+military physician	army surgeon		PHYSICIAN	1			
+surgeon	surgeon		PHYSICIAN	1			
+medical author	physician		PHYSICIAN	3	y		
+anatomist	anatomist		PHYSICIAN	1			
+physiologist	physiologist		PHYSICIAN	1			
+pathologist	pathologist		PHYSICIAN	1			
+neurologist	physician		PHYSICIAN	1			
+psychiatrist	alienist		PHYSICIAN	1			period term until ~1920
+bacteriologist	bacteriologist		PHYSICIAN	1			
+pharmacist	chemist and druggist		PHYSICIAN	2			
+nurse	nurse		PHYSICIAN	2			
+lawyer	lawyer		LAW	1			
+barrister	barrister		LAW	1			
+jurist	jurist		LAW	1			
+judge	judge		LAW	1			
+magistrate	magistrate		LAW	1			
+justice of the peace	justice of the peace		LAW	2			
+philosopher of law	jurist		LAW	1			
+poet lawyer				9		y	Wikidata artifact
+politician	politician		POLITICS	2			
+statesperson	statesman	stateswoman	POLITICS	1			
+member of parliament	member of Parliament		POLITICS	1			
+governor	governor		POLITICS	1			
+President of the Republic	president		POLITICS	1			
+foreign minister	foreign minister		POLITICS	1			
+secretary of state	secretary of state		POLITICS	1			
+diplomat	diplomatist		POLITICS	1			
+ambassador	ambassador		POLITICS	1			
+envoy	envoy		POLITICS	1			
+consul	consul		POLITICS	1			
+civil servant	civil servant		POLITICS	2			
+colonial administrator	colonial administrator		POLITICS	1			
+orator	orator		POLITICS	2			
+political economist	political economist		POLITICS	2			
+economist	political economist		POLITICS	2			
+statistician	statistician		SCIENCE	2			
+political scientist	political writer		POLITICS	3			
+political theorist	political philosopher		POLITICS	2			
+revolutionary	revolutionist		POLITICS	2			
+trade unionist	trade unionist		REFORM	2			
+abolitionist	abolitionist		REFORM	2			
+suffragist	suffragist		REFORM	2			
+suffragette	suffragette		REFORM	2			
+women's rights activist	advocate of women's rights		REFORM	2			
+feminist	advocate of women's rights		REFORM	3			"feminist" rare before 1910s
+social reformer	social reformer		REFORM	2			
+peace activist	advocate of peace		REFORM	2			
+pacifist	advocate of peace		REFORM	2			
+philanthropist	philanthropist		REFORM	2			
+human rights defender				9		y	modern category
+activist				9		y	
+social activist				9		y	
+eugenicist	eugenist		SCIENCE	3			
+sociologist	sociologist		ACADEMIC	2			
+psychologist	psychologist		SCIENCE	2			
+anthropologist	anthropologist		SCIENCE	2			
+ethnologist	ethnologist		SCIENCE	2			
+ethnographer	ethnologist		SCIENCE	2			
+geographer	geographer		SCIENCE	2			
+cartographer	map-maker		SCIENCE	2			
+naturalist	naturalist		SCIENCE	2			
+scientific collector	naturalist		SCIENCE	9	y		Wikidata collector artifacts
+botanical collector	naturalist		SCIENCE	9	y		
+zoological collector	naturalist		SCIENCE	9	y		
+collector				9		y	
+botanist	botanist		SCIENCE	1			
+zoologist	zoologist		SCIENCE	1			
+biologist	biologist		SCIENCE	1			
+evolutionary biologist	naturalist		SCIENCE	1			
+marine biologist	naturalist		SCIENCE	1			
+geneticist	biologist		SCIENCE	1			
+ecologist				9		y	modern label
+entomologist	entomologist		SCIENCE	1			
+lepidopterist	entomologist		SCIENCE	1			
+ornithologist	ornithologist		SCIENCE	1			
+ichthyologist	ichthyologist		SCIENCE	1			
+herpetologist	naturalist		SCIENCE	1			
+mammalogist	naturalist		SCIENCE	1			
+malacologist	conchologist		SCIENCE	1			
+carcinologist	naturalist		SCIENCE	1			
+arachnologist	naturalist		SCIENCE	1			
+mycologist	botanist		SCIENCE	1			
+bryologist	botanist		SCIENCE	1			
+pteridologist	botanist		SCIENCE	1			
+horticulturist	horticulturist		SCIENCE	2			
+gardener	gardener		SCIENCE	2			
+agronomist	agriculturist		SCIENCE	2			
+farmer	farmer		BUSINESS	2			
+conservationist				9		y	modern label
+environmentalist				9		y	
+geologist	geologist		SCIENCE	1			
+paleontologist	palaeontologist		SCIENCE	1			
+mineralogist	mineralogist		SCIENCE	1			
+chemist	chemist		SCIENCE	1			
+biochemist	chemist		SCIENCE	1			
+physicist	physicist		SCIENCE	1			natural philosopher before ~1850
+astronomer	astronomer		SCIENCE	1			
+meteorologist	meteorologist		SCIENCE	1			
+meteorological observer				9		y	Wikidata artifact
+oceanographer	naturalist		SCIENCE	1			
+mathematician	mathematician		SCIENCE	1			
+astrologer				9		y	Wikidata noise on early-modern authors
+inventor	inventor		ENGINEERING	1			
+engineer	engineer		ENGINEERING	1			
+civil engineer	civil engineer		ENGINEERING	1			
+surveyor	surveyor		ENGINEERING	1			
+architect	architect		ARTS	1			
+landscape architect	landscape gardener		ARTS	1			
+draftsperson	draughtsman	draughtswoman	ARTS	3			
+designer	designer		ARTS	3			
+painter	painter		ARTS	1			
+watercolorist	painter		ARTS	1			
+illustrator	illustrator		ARTS	2			
+scientific illustrator	illustrator		ARTS	2			
+caricaturist	caricaturist		ARTS	2			
+engraver	engraver		ARTS	1			
+printmaker	engraver		ARTS	2			
+sculptor	sculptor		ARTS	1			
+artist	artist		ARTS	3	y		
+visual artist	artist		ARTS	3	y		
+photographer	photographer		ARTS	2			
+daguerreotypist	photographer		ARTS	2			
+art collector	collector		ARTS	3			
+print collector	collector		ARTS	3			
+exlibrist				9		y	
+composer	composer		MUSIC	1			
+musician	musician		MUSIC	2			
+organist	organist		MUSIC	1			
+pianist	pianist		MUSIC	1			
+singer	singer		MUSIC	2			
+conductor	conductor		MUSIC	1			
+musicologist	writer on music		MUSIC	2			
+musicographer	writer on music		MUSIC	2			
+music theorist	music theorist		MUSIC	2			
+actor	actor	actress	ARTS	2			
+stage actor	actor	actress	ARTS	2			
+theatre manager	theatrical manager		ARTS	1			
+theatrical producer	theatrical manager		ARTS	2			
+theatre director	theatrical manager		ARTS	2			
+impresario	impresario		ARTS	2			
+Theaterintendant	theatrical manager		ARTS	2			German theatre office
+director				9		y	usually film
+film director				9		y	
+film actor				9		y	
+film producer				9		y	
+film screenwriter				9		y	
+screenwriter				9		y	
+military officer	army officer		MILITARY	1			
+army officer	army officer		MILITARY	1			
+military personnel	soldier		MILITARY	2			
+soldier	soldier		MILITARY	2			
+military leader	general		MILITARY	1			
+naval officer	naval officer		MILITARY	1			
+sailor	sailor		EXPLORATION	2			
+seaman	sailor		EXPLORATION	2			
+seafarer	sailor		EXPLORATION	2			
+ship captain	sea-captain		EXPLORATION	1			
+maritime pilot				9		y	Wikidata noise
+explorer	explorer		EXPLORATION	1			
+traveler	traveller		EXPLORATION	2			
+discoverer	explorer		EXPLORATION	2			
+mountaineer	mountaineer		EXPLORATION	2			
+hunter	sportsman	sportswoman	EXPLORATION	2			
+spy				9		y	
+businessperson	man of business	woman of business	BUSINESS	2			
+entrepreneur	man of business	woman of business	BUSINESS	2			
+merchant	merchant		BUSINESS	1			
+banker	banker		BUSINESS	1			
+accountant	accountant		BUSINESS	2			
+clerk	clerk		BUSINESS	2			
+philhellene				9		y	
+Esperantist				9		y	
+Idist				9		y	
+chess player				9		y	
+cricketer				9		y	mostly namesake noise
+basketball player				9		y	mismatch noise
+badminton player				9		y	mismatch noise
+jockey				9		y	mismatch noise
+aristocrat	nobleman	noblewoman	POLITICS	3			rank, used when nothing more specific is known

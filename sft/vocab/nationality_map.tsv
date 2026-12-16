@@ -1,0 +1,129 @@
+wd_label	code	demonym	note
+United States	US	American	
+Confederate States of America	US	American	
+Republic of Texas	US	American	
+United Kingdom of Great Britain and Ireland	GB	British	includes Scots, Welsh, and Irish before 1922
+United Kingdom	GB	British	
+Kingdom of Great Britain	GB	British	1707-1800
+Kingdom of England	GB	British	mostly pre-1707 authors; usually gated out by date
+England	GB	British	
+English people	GB	British	
+Commonwealth of England	GB	British	
+Scotland	GB	British	D3: British for all UK subjects
+Kingdom of Scotland	GB	British	
+Wales	GB	British	
+British Empire	GB	British	
+British Raj			colonial residence, not nationality; ignored
+Company rule in India			ignored
+British Ceylon			ignored
+Ireland	IE	Irish	
+Kingdom of Ireland	IE	Irish	
+Irish Free State	IE	Irish	
+Irish Republic	IE	Irish	
+Canada	CA	Canadian	
+Province of Canada	CA	Canadian	
+Lower Canada	CA	Canadian	
+Canada East	CA	Canadian	
+British North America	CA	Canadian	
+Australia	AU	Australian	
+New Zealand	NZ	New Zealander	
+Colony of New Zealand	NZ	New Zealander	
+South Africa	ZA	South African	
+Union of South Africa	ZA	South African	
+Cape Colony	ZA	South African	
+France	FR	French	
+Kingdom of France	FR	French	
+French constitutional monarchy	FR	French	
+Germany	DE	German	
+German Reich	DE	German	
+German Empire	DE	German	
+Weimar Republic	DE	German	
+German Confederation	DE	German	
+North German Confederation	DE	German	
+Confederation of the Rhine	DE	German	
+Kingdom of Prussia	DE	German	
+Brandenburg-Prussia	DE	German	
+Kingdom of Saxony	DE	German	
+Electorate of Saxony	DE	German	
+Kingdom of Bavaria	DE	German	
+Kingdom of Württemberg	DE	German	
+Duchy of Württemberg	DE	German	
+Württemberg	DE	German	
+Kingdom of Hanover	DE	German	
+Electorate of Hanover	DE	German	
+Saxe-Weimar-Eisenach	DE	German	
+Saxe-Weimar	DE	German	
+Saxe-Coburg and Gotha	DE	German	
+Anhalt-Dessau	DE	German	
+Grand Duchy of Hesse	DE	German	
+Electorate of Hesse	DE	German	
+Grand Duchy of Baden	DE	German	
+Grand Duchy of Mecklenburg-Schwerin	DE	German	
+Grand Duchy of Oldenburg	DE	German	
+Schwarzburg-Sondershausen	DE	German	
+Schwarzburg-Rudolstadt	DE	German	
+Duchy of Brunswick	DE	German	
+Free City of Frankfurt	DE	German	
+Hamburg	DE	German	
+Lübeck	DE	German	
+Duchy of Holstein	DE	German	
+Duchy of Schleswig	DE	German	
+County of Lippe	DE	German	
+Nazi Germany	DE	German	
+Holy Roman Empire			pre-1806; ignored
+Austria	AT	Austrian	
+Austrian Empire	AT	Austrian	
+Cisleithania	AT	Austrian	
+Austria–Hungary	AT	Austrian	
+Habsburg monarchy	AT	Austrian	
+Hungary	HU	Hungarian	
+Kingdom of Hungary	HU	Hungarian	
+Switzerland	CH	Swiss	
+Republic of Geneva	CH	Swiss	
+Russian Empire	RU	Russian	
+Soviet Union	RU	Russian	
+Russian Socialist Federative Soviet Republic	RU	Russian	
+Russian Soviet Federative Socialist Republic	RU	Russian	
+Italy	IT	Italian	
+Kingdom of Italy	IT	Italian	
+Kingdom of Sardinia	IT	Italian	
+Kingdom of Lombardy–Venetia	IT	Italian	
+Grand Duchy of Tuscany	IT	Italian	
+Papal States	IT	Italian	
+Kingdom of the Two Sicilies	IT	Italian	
+Republic of Florence			Renaissance authors; ignored
+Republic of Venice			ignored
+Spain	ES	Spanish	
+Crown of Castile			ignored
+Kingdom of Portugal	PT	Portuguese	
+Portugal	PT	Portuguese	
+Kingdom of the Netherlands	NL	Dutch	
+Netherlands	NL	Dutch	
+Dutch Republic			pre-1795; ignored
+Belgium	BE	Belgian	
+Sweden	SE	Swedish	
+Norway	NO	Norwegian	
+Kingdom of Denmark	DK	Danish	
+Denmark–Norway	DK	Danish	
+Finland	FI	Finnish	
+Grand Duchy of Finland	FI	Finnish	
+Poland	PL	Polish	
+Second Polish Republic	PL	Polish	
+Congress Poland	PL	Polish	
+Japan	JP	Japanese	
+Empire of Japan	JP	Japanese	
+India	IN	Indian	
+Dominion of India	IN	Indian	
+Qing dynasty	CN	Chinese	
+Republic of China	CN	Chinese	
+China	CN	Chinese	
+Ottoman Empire	TR	Turkish	
+Greece	GR	Greek	
+Brazil	BR	Brazilian	
+Mexico	MX	Mexican	
+Argentina	AR	Argentine	
+Chile	CL	Chilean	
+Romania	RO	Romanian	
+Kingdom of Romania	RO	Romanian	
+Czechoslovakia	CZ	Czech	
+Iceland	IS	Icelandic	

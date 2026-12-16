@@ -1,0 +1,26 @@
+# Stage 1c pilot and Stage 1d tagging. Plan: sft/stage1b-2-plan.md, Parts 2-3.
+seed: 20261214
+
+chunks:
+  size: 500                # first chunk alone, then check cost and replies (plan 3.1)
+
+pilot:
+  # Batch 4 of discovery (the most recent discovery prompt), plus passages chosen to
+  # exercise referent_date: Xenophon readings, a journal written decades before printing,
+  # an 18th-century author's treatise, old legends, and three translations.
+  batch: 4
+  extra: ["AH51JJ_0", "32044072016405_0", "32044024293110_0", "32044089059489_0",
+          "HNU1JU_0", "32044097024335_0", "HWG13M_0"]   # quoted: YAML reads 1_0 as a number
+
+filter:
+  referent_min: 1831
+  referent_max: 1930
+  drop_partial: [description]
+
+api:
+  model: claude-opus-5-5
+  effort: medium
+  max_tokens: 16000
+  cache_ttl: 1h
+  price: {input: 4.00, output: 20.00, cache_write_1h: 8.00, cache_read: 0.20}
+  batch_discount: 0.5

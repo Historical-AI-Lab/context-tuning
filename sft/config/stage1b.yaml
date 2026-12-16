@@ -1,0 +1,39 @@
+# Stage 1b: production passages. Plan: sft/stage1b-2-plan.md, Part 1.
+seed: 20261214
+
+sample:
+  n_volumes: 4400          # D6 (user, 2026-12-14): 4,400 volumes, one passage each
+  split: dev
+  exclude_discovery: false # D4 (user, 2026-12-14): discovery books may be drawn again
+
+passages:
+  idi_root: /Volumes/PRO-G40/IDI-enriched
+  per_book: 1
+  edge_skip: 0.05          # D1 (user, 2026-12-14): 5% buffer at each end
+  target_sentences: 16
+  min_words: 250
+  max_sentences: 24
+  max_words: 900
+  min_sentences: 12
+  para_snap: 3             # plan 1.3: snap the cut to a paragraph break within 3 sentences
+  candidates_per_book: 12
+  languages: [eng, ""]
+  flags:                   # all features are recorded; only `reject_on` rejects
+    max_digit_density: 0.05
+    max_caps_share: 0.20   # D7 (user, 2026-12-14): kept as a guard
+    min_dict_rate: 0.80
+    max_shortpara_share: 0.5
+    bpb_above_volume_p90: true
+  reject_on: [digits, caps]
+
+heads:
+  enabled: true
+  rules: [A, B, C]
+  min_recur: 3             # rule A: a run must recur this often in the volume
+  min_letters: 6           # a capitals run needs this many letters
+
+minhash:
+  shingle_words: 5
+  num_perm: 128
+  bands: 32                # 32 bands x 4 rows: candidate pairs from Jaccard ~0.4 up
+  threshold: 0.5           # estimated Jaccard at or above this counts as a duplicate

@@ -1,0 +1,23 @@
+# Stage 3c: writing the questions. Plan: sft/stage3-plan.md, Part 3.
+seed: 20261216
+
+chunks:
+  pilot: 100        # chunk 0: one spec from each template x type cell, plus no-metadata specs
+  first: 900        # chunk 1: with the pilot, the first 1,000; then a cost check
+  size: 2000        # chunks 2+
+
+fewshot:
+  per_type: 3
+  per_template: 3
+
+checks:
+  max_words: 80     # except reply, which quotes its context
+  near_years: 3     # a year this close to the voice year counts as dating the source (warning)
+
+api:
+  model: claude-opus-5-5
+  effort: medium    # D4: the pilot is also run at low, for comparison
+  max_tokens: 16000
+  cache_ttl: 1h
+  price: {input: 4.00, output: 20.00, cache_write_1h: 8.00, cache_read: 0.20}
+  batch_discount: 0.5
