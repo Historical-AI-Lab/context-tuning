@@ -1,0 +1,61 @@
+grid: v1 (grid_genre_v1 x period by voice_year)
+seeds:
+  eval: 4
+  design: 20261220
+  curve: 1831
+eval_fraction: 0.15
+eval_max_cell_deviation_pairs: 0.7
+valid_designs_sampled: 500
+grid_mean_train_pairs_per_cell: 124.0
+class_mean_train_pairs:
+  joint: 120.5
+  sft_only: 125.7
+  cpt_only: 124.3
+S_held_out_of_sft:
+- essays & oratory | 1891-1910
+- fiction | 1851-1870
+- government | 1911-1930
+- history | 1911-1930
+- instruction | 1831-1850
+- law | 1871-1890
+- life writing & travel | 1851-1870
+- periodical | 1871-1890
+- poetry & drama | 1911-1930
+- politics | 1831-1850
+- religion | 1831-1850
+- scientific & technical treatise | 1891-1910
+C_held_out_of_cpt:
+- essays & oratory | 1851-1870
+- fiction | 1891-1910
+- government | 1831-1850
+- history | 1891-1910
+- instruction | 1871-1890
+- law | 1871-1890
+- life writing & travel | 1851-1870
+- periodical | 1871-1890
+- poetry & drama | 1911-1930
+- politics | 1831-1850
+- religion | 1831-1850
+- scientific & technical treatise | 1911-1930
+classes:
+  joint:
+  - law | 1871-1890
+  - life writing & travel | 1851-1870
+  - periodical | 1871-1890
+  - poetry & drama | 1911-1930
+  - politics | 1831-1850
+  - religion | 1831-1850
+  sft_only:
+  - essays & oratory | 1891-1910
+  - fiction | 1851-1870
+  - government | 1911-1930
+  - history | 1911-1930
+  - instruction | 1831-1850
+  - scientific & technical treatise | 1891-1910
+  cpt_only:
+  - essays & oratory | 1851-1870
+  - fiction | 1891-1910
+  - government | 1831-1850
+  - history | 1891-1910
+  - instruction | 1871-1890
+  - scientific & technical treatise | 1911-1930
