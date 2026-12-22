@@ -217,3 +217,151 @@ coverage from quantity: the two differ only in *which* grid pairs are missing.
 - **Not yet done:** the C side for continued pretraining (applying the treatise rule to the
   CPT corpus without the hand lists) waits for CPT planning. Phase 2 (SFT code for
   Talkie-base) is next.
+
+---
+
+## 2026-12-20: phase 2 planned (SFT code for Talkie-base); decisions pending
+
+Source task: `preparing-for-sft.md` §2. The plan is in `phase2-plan.md`. No training code yet;
+the user is answering decisions D1–D8 (§11 there).
+
+### Findings that shape the plan
+
+**Talkie** (local clone at 5b65cfe; upstream adds only `max_seq_len` 2048 → 4096):
+- The repo is inference-only. It has no training code, and its `forward` returns logits for
+  the last position only.
+- Attention is causal SDPA with no mask, so examples must not be packed without a
+  block-diagonal mask. Right padding is safe.
+- The base checkpoint is fp32 (53 GB, already in the local HF cache).
+- The base vocabulary lacks the 4 IT chat tokens, so Talkie's chat template would need new,
+  trained token rows.
+
+**Precedent:** `ricdomolm/talkie-1930-coder` ran SFT on the base model with TRL, 8×A100,
+completion-only loss.
+
+**Data size** (Talkie tokenizer):
+- SFT full is 1.33M tokens, 0.99M of them in answers;
+- restricted and matched are about 1.09M each;
+- eval is 238k;
+- the median example is 147 tokens and the longest is 790.
+
+**Run cost:** about 15–30 min on one H100 per 3-epoch LoRA run.
+
+**Provenance:** the answer is a verbatim substring of `source_text` for 45% of pairs. No
+column records edits, so a provenance flag will be derived.
+
+### Recommended defaults put to the user
+
+| Decision | Recommended default |
+|---|---|
+| D1 format | plain-text `Question:/Answer:` with `<|endoftext|>`, no new tokens |
+| D2 method | LoRA r=64 on all linears |
+| D3 hardware | rented H100 for the pilot, institutional GPUs for the matrix |
+| D4 tuning | author-disjoint dev slice of about 5% of training authors |
+| D5 curve | q ∈ {1/8, 1/4, 1/2, 1}, separate runs, fixed epochs |
+| D6 seeds | 3 seeds at q=1, 1 below |
+| D7 evaluation | date counterfactuals now, genre later |
+| D8 baselines | Talkie-base and Talkie-IT |
+
+### Revision, same day: Skipjack B200s (D2, D3)
+
+The user will train on **Skipjack** (B200s, about 180 GB usable per GPU). That settles D3. Its
+node layout, scheduler and storage are still to be confirmed (`phase2-plan.md` §5).
+
+**Why D2 changed.** Cheap compute removes the cost argument for LoRA. What remains cuts both
+ways:
+- LoRA's limited capacity could bias the "does SFT overwrite CPT-instilled conditioning?"
+  result;
+- CPT will be a full fine-tune;
+- full fine-tuning makes checkpoints about 50× larger.
+
+**New D2 default:** build both paths. Run LoRA and full fine-tuning once each in the pilot,
+judged on the dev slice. Use LoRA for the matrix only if the two agree.
+
+**Full-fine-tuning path:** FSDP on `xiaoningwang/talkie-1930-13b-base-hf` (fp32, padding-mask
+attention, `labels` loss). It needs gradient checkpointing patched in and parity tests
+against `talkie` (tests 12–13). The user's link was the web port; its 1930 sibling is the one
+we train. The web port serves the D8 baseline.
+
+## 2026-12-21: phase 2 decisions made; Skipjack confirmed
+
+**Skipjack, confirmed** (user's probes, 2026-12-20/21; details in `phase2-plan.md` §5):
+- Slurm, 3-day limit; account `ssci-tunder`;
+- `b200` partition: 16 nodes × 8 B200, 179 GiB per GPU, driver 595.71 (CUDA ≤ 13.2);
+- `b300` restricted to account `schmidt`, assumed unavailable;
+- shared 19 TB Weka scratch at `~/scratch_ssci-tunder`, purge policy assumed lax;
+- about 343 GB of node-local NVMe at `$TMPDIR=/tmp`; compute nodes reach Hugging Face;
+- queue wait, not GPU time, is the constraint, so LoRA runs are packed into shared jobs;
+- NVLink unchecked (speed only).
+
+**Decisions** (user's in-line answers in `phase2-plan.md` §11): every recommendation
+accepted except D8.
+
+| Decision | Outcome |
+|---|---|
+| D1 format | plain-text `Question:/Answer:` with `<\|endoftext\|>`, no new tokens |
+| D2 method | build LoRA and full fine-tuning; pilot both on the dev slice; LoRA for the matrix only if they agree |
+| D3 hardware | Skipjack B200s for everything |
+| D4 tuning | author-disjoint dev slice, about 5% of training authors, new derived file |
+| D5 curve | q ∈ {1/8, 1/4, 1/2, 1}, separate runs, fixed epochs |
+| D6 seeds | 1 for the pilot; 3 at q = 1, 1 below; 18 matrix runs |
+| D7 evaluation | date counterfactuals (E2) now, genre (E3) in phase 3 |
+| D8 baselines | **all three:** Talkie-1930-base and Talkie-web-base in format D1, Talkie-IT in its own template |
+
+Talkie-web-base must share the 1930 model's tokenizer for token NLLs to be comparable; check
+the `vocab.txt` hashes before scoring, and fall back to per-character NLL if they differ.
+
+Next: implementation, in the order of `phase2-plan.md` §9.
+
+## 2026-12-21: phase 2 implementation, steps 1–4 (LoRA path)
+
+Code in `sfttrain/`; tests in `tests/test_sfttrain.py` (21 pass on the Mac; GPU tests
+10–11 and the IT-format test skip). Nothing has run on Skipjack yet.
+
+**Built:**
+- `data.py`: loading, with invariants asserted (no hold rows; eval and train
+  author-disjoint); format D1; answer-only loss mask; batching by length. Also a provenance
+  flag (verbatim 4,399 / near-verbatim 1,936 / edited 3,458 of all non-hold pairs).
+- `subsets.py`: `select(set, q)` per the curve rules. Sizes are full 1,013 / 2,053 / 4,145 /
+  8,324, and restricted = matched at 824 / 1,685 / 3,406 / 6,847. Also the dev slice (D4).
+- `model_ext.py`: a full-sequence forward (equal to Talkie's last-position logits), log-probs
+  at scored positions only, per-block gradient checkpointing, a self-contained LoRA in place
+  of `peft`, a meta-device loader, and fp32 → bf16 safetensors conversion.
+- `score.py`: E1 and E2, per answer and per character; Δ, the ridge table, and an
+  author-group bootstrap. Also a CLI for the three baselines.
+- `variants.py`: E2 date variants.
+- `train.py`: the LoRA trainer, with manifest, per-epoch adapters, atomic `state.pt`,
+  bit-for-bit resume (tested), and per-epoch evaluation (dev slice in `--pilot`).
+- `configs/sft_lora_v1.yaml`; `jobs/` (environment setup, weight staging, GPU tests,
+  baselines, packed LoRA runs, pilot and matrix run lists).
+
+**New derived files** (frozen; rebuilding needs `--force`):
+- `data/dev_slice_v1.csv`: 418 pairs, 164 whole author groups, 58 cells, seed 20261221.
+  The pilot trains on 7,906 pairs.
+- `data/eval_variants_date_v1.parquet` (+ `_skipped.csv`, `_audit.md`): 1,136 of 1,469
+  eval items varied, 5,641 rows. 332 have no date mention; 1 uses "early nineteenth
+  century", which has no alternative phrase.
+  - Years and decades shift by 20 years per period, keeping their position in the period.
+  - "The first decade of the twentieth century" (153 rows over all splits) becomes a numeric
+    decade, flagged `rephrased`.
+  - Century phrases have only three values (mid-19th, late-19th, early-20th), so those rows
+    swap phrase for phrase and stay out of the period ridge.
+  - An `undated` variant exists for 251 items with `{date: …}` headers.
+
+**Decisions taken in building:**
+- No `peft`, for the reasons noted under `model_ext.py`.
+- Talkie-web has a different vocabulary (user), so baselines are compared per character.
+- The pilot run list sweeps LR at 5e-5, 1e-4 and 2e-4 for LoRA.
+
+**Still to do:**
+- The full-fine-tuning path: `hf_port.py` and `train_fsdp.py` (plan §9, step 4).
+- Skipjack bring-up.
+
+### E2 date variants approved (user, after the 50-item audit)
+
+`data/eval_variants_date_v1.parquet` is now final; don't rebuild it. SHA256
+`ece2e663cd7a62611e339ff76e9a103f871b3407ff1140208400ecb9f8e62879`.
+
+During the audit, header-form questions (`{date: …}`, 251 of 1,136 items) looked unchanged,
+probably because the Markdown viewer hid the braces. The data was right: none of the 4,505
+altered questions equals its original. The audit sheet now shows questions in fenced blocks.
