@@ -1,0 +1,21 @@
+# Full fine-tuning defaults (phase2-plan.md §4; D2). Override set/q/seed on the command line.
+# Data, batches, schedule shape and epochs match sft_lora_v1.yaml. Starts from the fp32 weights.
+format: plain                 # D1
+lr: 1.0e-5
+warmup_frac: 0.05
+betas: [0.9, 0.95]
+weight_decay: 0.1             # matrices only, not the gains
+grad_clip: 1.0
+batch_size: 32                # examples per optimizer step, over all GPUs
+micro_batch_size: 8           # examples per GPU per pass
+epochs: 3
+grad_checkpoint: true
+compute_dtype: bfloat16
+max_seq_len: 1024
+save_models: final            # 26.5 GB per saved model
+save_state: true              # ~160 GB per run, overwritten each epoch
+eval_every_epoch: true
+eval_e2: true
+checkpoint: ~/scratch_ssci-tunder/tunder/talkie-weights/talkie-1930-13b-base/final.ckpt
+vocab: ~/scratch_ssci-tunder/tunder/talkie-weights/vocab.txt
+out_root: ~/scratch_ssci-tunder/tunder/sft-runs

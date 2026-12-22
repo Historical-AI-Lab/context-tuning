@@ -378,3 +378,104 @@ altered questions equals its original. The audit sheet now shows questions in fe
   node-local disk.
 - **Uploads from the Mac** froze twice at full speed and worked at 200 KB/s, now the default
   in `jobs/sync_to_skipjack.sh`. Cause unknown.
+- **GPU tests rerun** (job 3060817, gb213): all 25 passed in 4:38. The real bf16 conversion
+  matches Talkie's own forward, and the 20-step LoRA smoke run on the real 13B model
+  completed. Peak memory was 57 GB on one GPU. NVLink is still unchecked (one-GPU job).
+- **Baselines** (job 3060526), on all 1,469 eval items for E1 and 1,136 varied items for E2.
+  Point estimates only; no confidence intervals or per-period breakdown yet.
+
+| Model | Format | NLL/token | NLL/char | bits/char | E2 mean Δ/char |
+|---|---|---|---|---|---|
+| Talkie-1930 base | plain | 2.276 | 0.4849 | 0.700 | 0.00280 |
+| Talkie-1930 IT | its own chat template | 2.984 | 0.6360 | 0.918 | 0.00343 |
+| Talkie-web base | plain | 2.508 | 0.5430 | 0.783 | 0.00257 |
+
+  - NLL is in nats. NLL/token is not comparable for Talkie-web (different vocabulary).
+  - Δ is positive for all three: on average the true date makes the answer more likely than an
+    altered one. The effect is about 0.6% of base's NLL/char, or very roughly 1.6 nats over a
+    typical 570-character answer.
+  - The mean pools year, decade, century-phrase and undated variants, and items with more
+    variants count more. Break it down before quoting it.
+  - IT differs from base in both weights and template, so its gap can't be assigned to either.
+  - Base's lead over web on E1 may partly be memorized passages (plan §10).
+
+### Full fine-tuning path built (`sfttrain/train_fsdp.py`)
+
+- **Change from the plan:** no Hugging Face port. The trainer shards Talkie's own model code
+  with PyTorch's FSDP2. Our forward is already checked against Talkie on the real weights and
+  the port is not, and this way LoRA and full fine-tuning share one forward pass. `hf_port.py`,
+  `transformers`, `accelerate` and test 12 are dropped.
+- **Same as LoRA:** rows, order, optimizer steps, micro-batches, schedule shape, loss, scoring.
+- **Different:** all 13.3B weights train, from the fp32 checkpoint, with fp32 master weights and
+  bf16 compute; LR 1e-5; weight decay 0.1, on the matrices but not on the gains (decay would
+  pull those toward 0, and a neutral gain is 1).
+- **Pilot list** (`jobs/runs_full_pilot.txt`): LR 5e-6, 1e-5, 2e-5, matching LoRA's three-point
+  sweep, so each method is judged at its own best LR on the dev slice.
+- **Tests** (`tests/test_fsdp.py`), on the tiny model with real multi-process launches: sharded
+  training equals a plain one-process loop; resume is bit-for-bit; the saved bf16 model scores
+  as it did in training; the first loss equals LoRA's. Not yet run on the real model or on GPUs.
+  - With 3 processes, 24 of 8.5M weights differ by up to 3e-4. This is rounding from averaging
+    over 3, magnified by Adam where gradients are near zero; a plain loop with the same rounding
+    differs in the same number. Use 2, 4 or 8 GPUs.
+- **Storage:** about 190 GB per finished run, of which ~160 GB is resume state. Nothing is
+  deleted automatically. Decide on this before any full-fine-tuning matrix (18 runs = 3.4 TB).
+- **Manifest gap fixed:** `checkpoint_sha256` was always null in LoRA manifests. It is now read
+  from `SHA256.json`. LoRA pilot runs started from the earlier sync still have null; their
+  `config.checkpoint` path identifies the file.
+
+## 2026-12-22: Date dose-response in the baselines; LoRA pilot results
+
+Script: `analysis/date_effect.py` (reads `runs/`). Date effect = log-prob of the answer given the
+true date minus given an altered date, in **nats per 100 characters**; 95% bootstrap intervals
+over authors; year and decade swaps only.
+
+**Dose-response** (all shifts are multiples of 20 years):
+
+| Shift | 1930 base (eval, 991 answers) | Talkie-IT | Talkie-web | LoRA 1e-4, epoch 1 (dev, 281 answers) |
+|---|---|---|---|---|
+| 20 yr | 0.13 [0.10, 0.15] | 0.07 [-0.01, 0.14] | 0.08 [0.06, 0.09] | 0.29 [0.25, 0.33] |
+| 40 yr | 0.33 [0.29, 0.38] | 0.37 [0.28, 0.46] | 0.23 [0.20, 0.26] | 0.79 [0.70, 0.90] |
+| 60 yr | 0.51 [0.45, 0.59] | 0.67 [0.54, 0.81] | 0.45 [0.40, 0.50] | 1.25 [1.09, 1.41] |
+| 80 yr | 0.62 [0.51, 0.75] | 0.85 [0.66, 1.04] | 0.67 [0.58, 0.76] | 1.70 [1.44, 1.98] |
+| Slope per 20 yr, within answer | 0.17 [0.15, 0.20] | 0.17 [0.13, 0.20] | 0.19 [0.17, 0.21] | 0.43 [0.37, 0.50] |
+
+- Only end-period answers reach 80 years. The slope compares each answer with itself, so it is
+  free of that; end-period answers alone give the same rise for base, web and LoRA, but not IT.
+- **Base is lopsided:** dates too late cost 0.49, too early 0.12. A 1911-1930 answer loses only
+  0.24 when dated 1831-1850; the reverse swap costs 0.91. After LoRA the first is 2.13.
+- **IT is irregular:** it favors 1911-1930 dates (1891-1910 answers score *better* with them,
+  by 0.63).
+- Web's mean effect is slightly below base's (paired -0.06 [-0.10, -0.02]); slopes don't differ.
+- Not explained by dates inside answers (dropping those: base 0.32, LoRA 0.82), nor by the dev
+  slice's mix of periods (base reweighted to it: 0.32).
+
+**LoRA pilot** (job 3079191; dev slice, 418 answers; one seed; ~30 min of training per run):
+
+| LR | NLL/char, epoch 1 / 2 / 3 | Date effect, epoch 1 / 2 / 3 |
+|---|---|---|
+| 5e-5 | 0.4681 / 0.4726 / 0.4805 | 0.75 / 0.81 / 0.85 |
+| 1e-4 | 0.4678 / 0.4778 / 0.4975 | 0.78 / 0.85 / 0.93 |
+| 2e-4 | 0.4685 / 0.4896 / 0.5371 | 0.84 / 0.89 / 0.99 |
+
+- **Overfitting after epoch 1** at every LR (all intervals for the rise exclude zero), while
+  training loss keeps falling (1e-4: 2.15, 1.91, 1.66 per token). Three epochs is too many.
+- The three LRs are practically tied at epoch 1.
+- The date effect keeps growing as held-out prediction worsens, so a bigger date effect alone
+  can't be the criterion for choosing a run: later epochs may just be more extreme.
+- **Limits:** the untouched base has not been scored on the dev slice, so base vs LoRA compares
+  different questions, and the NLLs (0.485 vs 0.468) shouldn't be compared at all. Epoch 1 here
+  is a third of a 3-epoch LR schedule, not a real 1-epoch run.
+
+## 2026-12-22: Dev-slice baseline and one-epoch LoRA pilot (prepared, not yet run)
+
+- **Gap:** baselines were scored only on the eval set and the pilot only on the dev slice, so
+  LoRA had no matched "before". This was an oversight in the plan. The eval set stays reserved
+  for final results; the base is scored on the dev slice instead.
+- **Job** `jobs/pilot_1epoch.sbatch`, 4 GPUs: (1) untouched 1930 base on the dev slice, E1 + E2;
+  (2-4) LoRA for exactly one epoch at LR 5e-5, 1e-4, 2e-4 (`jobs/runs_pilot_1epoch.txt`), so
+  the learning rate decays to zero within the epoch. Ted approved all three rates.
+- **Code:** `sfttrain.score --on dev`, using the same rows and date variants as the trainer's
+  pilot evaluation. A test checks that the two give identical score tables on the tiny model.
+  The base is read from the same bf16 file that LoRA starts from.
+- **Will answer:** did LoRA improve held-out prediction, how much did it add to the date effect
+  on the same questions, and does a full one-epoch schedule beat epoch 1 of three?

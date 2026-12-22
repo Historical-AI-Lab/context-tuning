@@ -22,12 +22,20 @@ Everything on Skipjack lives under `~/scratch_ssci-tunder/tunder/`.
 - `sbatch jobs/gpu_tests.sbatch`: tests 10–11, the CPU suite, and `nvidia-smi topo -m`
 - `sbatch jobs/score_baselines.sbatch`: E1 and E2 for Talkie-1930-base, Talkie-IT and
   Talkie-web
+- `sbatch jobs/full_ft_test.sbatch`: test 13, full fine-tuning on 2 GPUs, and the topology
 
 ## Runs
 
 - `sbatch jobs/lora_pack.sbatch jobs/runs_pilot.txt`
+- `sbatch jobs/pilot_1epoch.sbatch`: the untouched base scored on the dev slice, beside
+  one-epoch LoRA at three learning rates (4 GPUs, one task each)
+- `sbatch jobs/full_ft.sbatch jobs/runs_full_pilot.txt`, after `full_ft_test` passes: one run
+  after another, each over all the job's GPUs (4 by default, 2 is enough)
 - `sbatch jobs/lora_pack.sbatch jobs/runs_matrix.txt`, after the pilot fixes epochs and LR
 
 Re-submitting a list resumes unfinished runs. Outputs go to `~/scratch_ssci-tunder/tunder/sft-runs/`.
+Each full fine-tuning run leaves about 190 GB there: a 26.5 GB model (`ckpt/`) and ~160 GB of
+resume state (`state/`), which is useless once the run has finished. Nothing deletes it for you.
+Don't sync code changes while runs are queued: they read the code when they start.
 Copy `manifest.json`, `train_log.jsonl` and `eval/` back into the repo; leave the adapters in
 scratch.

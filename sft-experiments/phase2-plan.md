@@ -49,7 +49,7 @@ upstream main adds one commit raising the default `max_seq_len` from 2048 to 409
 | Base checkpoint `final.ckpt` is **fp32, 53 GB**, and is already in the local HF cache. The IT checkpoint `rl-refined.pt` is bf16, 26.5 GB. | Convert once to bf16 safetensors (26.5 GB) for LoRA. Full fine-tuning could start from the true fp32 master weights. |
 | Base vocab is 65,536, with `<|endoftext|>` = 65535. The IT format adds 4 tokens (`<|end|>`, `<|user|>`, `<|assistant|>`, `<|system|>` = 65536–65539) that **don't exist in the base model**. `resize_model_embeddings` gives them random embeddings. | Using Talkie's chat template on the base model means training 4 new embedding and `lm_head` rows. The untrained base model, and any CPT-only model, can't be scored fairly in that format. See D1. |
 | IT template: `<|system|>…<|end|><|user|>…<|end|><|assistant|>…<|end|>`. Base stop token is `<|endoftext|>`. | Either format can be built with `talkie.chat` / `talkie.tokenizer` directly. |
-| Third-party HF ports exist (e.g. `lewtun/talkie-1930-13b-it-hf`, `niklassheth/talkie-1930-13b-base-hf`, and `ricdomolm`'s training-capable `modeling_talkie.py` with FlashAttention varlen). The user points to `xiaoningwang/talkie-{1930,web}-13b-base-hf`: fp32 sharded safetensors (~53 GB). Its attention takes a padding mask (causal ∧ padding), and its `forward` computes a loss from `labels`. It has **no gradient-checkpointing support** and states **no parity check** against `talkie`. | For full fine-tuning, use the xiaoningwang 1930 port with HF/accelerate FSDP. First patch in gradient checkpointing and add a parity test (§8, test 12). Its web port gives the Talkie-web baseline (D8) for free. Not needed for the LoRA path. |
+| Third-party HF ports exist (e.g. `lewtun/talkie-1930-13b-it-hf`, `niklassheth/talkie-1930-13b-base-hf`, and `ricdomolm`'s training-capable `modeling_talkie.py` with FlashAttention varlen). The user points to `xiaoningwang/talkie-{1930,web}-13b-base-hf`: fp32 sharded safetensors (~53 GB). Its attention takes a padding mask (causal ∧ padding), and its `forward` computes a loss from `labels`. It has **no gradient-checkpointing support** and states **no parity check** against `talkie`. | *Planned for full fine-tuning, then dropped (2026-12-22):* `train_fsdp.py` shards Talkie's own model code instead, so no port is used anywhere (§4). |
 
 ---
 
@@ -199,9 +199,10 @@ Why not just pick one:
      LoRA. To keep full fine-tuning manageable, keep only the final and best-dev checkpoints.
 
 **Cost of this route.** The full-fine-tuning path must be built before the pilot rather than
-later. It uses HF/accelerate FSDP on the xiaoningwang 1930 port (§1), with gradient
-checkpointing patched in and a parity test. Both paths share `data.py`, `subsets.py` and
-`score.py`, so the extra work is the model wrapper and the launcher, not a second pipeline.
+later. *As built (2026-12-22):* PyTorch's own FSDP2 over Talkie's model code, not the
+xiaoningwang HF port. Our forward is already shown to match Talkie on the real weights, the
+port is not; and both methods now share one forward pass, so they differ only in what is
+trained. Both paths also share `data.py`, `subsets.py`, `score.py` and the exact batches.
 
 **Full fine-tuning defaults:**
 - LR 1e-5, cosine decay, 5% warmup;
@@ -284,11 +285,11 @@ code.
 **Setup on Skipjack:**
 1. stage the base weights once in scratch (`~/scratch_ssci-tunder/tunder/`, the directory the user works in):
    - `talkie-lm/talkie-1930-13b-base` `final.ckpt`, the reference for the parity tests;
-   - `xiaoningwang/talkie-1930-13b-base-hf`, for full fine-tuning;
-   - `xiaoningwang/talkie-web-13b-base-hf`, for the D8 baseline;
+     and the starting point for full fine-tuning;
+   - `talkie-lm/talkie-1930-13b-it` and `talkie-lm/talkie-web-13b-base`, for the D8 baselines;
 2. convert `final.ckpt` once to bf16 safetensors for LoRA, and record every hash;
-3. make one environment (`uv`, Python ≥ 3.11, a cu128 PyTorch build) with `talkie`, `peft`,
-   `transformers`, `accelerate` and `pyarrow`;
+3. make one environment (`uv`, Python ≥ 3.11, a cu128 PyTorch build) with `talkie` and
+   `pyarrow`;
 4. read the weights straight from scratch, once per run. Don't copy them to the nodes' own
    disks: those are shared, and one was full when the first GPU test job ran (2026-12-22).
 
@@ -384,10 +385,8 @@ sft-experiments/
     subsets.py     # select(set, q): curve_u rules incl. matched scaling and trimming
     model_ext.py   # full-sequence forward around talkie.model.TalkieModel; LoRA wiring;
                    #   checkpoint conversion fp32 .ckpt -> bf16 safetensors
-    hf_port.py     # full-FT path: load the xiaoningwang 1930 port, patch gradient
-                   #   checkpointing, wrap the same batches for HF/accelerate
     train.py       # LoRA: single-GPU loop: bucketing, grad accumulation, ckpt, resume, manifest
-    train_fsdp.py  # full FT: accelerate + FSDP launcher, same data, schedule and manifest
+    train_fsdp.py  # full FT: Talkie's model under PyTorch FSDP2; same data, batches, manifest
     score.py       # E1/E2 scoring, shared by both trainers and standalone baselines;
                    #   takes either model wrapper
     variants.py    # build + audit eval_variants_date_v1.parquet
@@ -401,7 +400,7 @@ sft-experiments/
 - LoRA path: `talkie` (imported from `../talkie/src` or installed), `torch`, `safetensors`,
   `pyarrow` and `pyyaml`. As built, LoRA is a 60-line `LoRALinear` in `model_ext.py`, not
   `peft`. It is fully under test, and adapters are plain safetensors.
-- Full-fine-tuning path: adds `transformers` and `accelerate`.
+- Full-fine-tuning path: nothing further (FSDP2 is part of PyTorch).
 - TRL is not needed. Our own collator already does the loss masking, and it is short enough
   to test directly.
 
@@ -441,13 +440,15 @@ On a GPU (marked, skipped locally):
     under budget, and the E1 score runs.
 11. **Real parity:** the bf16 safetensors conversion gives the same logits as `talkie` loading
     `final.ckpt` on a few prompts.
-12. **HF port parity:**
+12. **HF port parity** (*dropped 2026-12-22: no port is used*):
     - the xiaoningwang 1930 port and `talkie` give the same full-sequence logits on a padded
       batch of real examples, within bf16 tolerance;
     - per-example scores under `score.py` agree for both wrappers;
     - with gradient checkpointing on, gradients match those with it off.
 13. **FSDP smoke run:** 20 steps on 2 GPUs. The loss falls, a sharded checkpoint saves,
     resumes and consolidates, and the consolidated model scores the same as before saving.
+    `tests/test_fsdp.py` runs the same checks on the tiny model with 1–3 CPU processes, and
+    compares sharded training with a plain single-process loop.
 
 ---
 
@@ -458,8 +459,7 @@ On a GPU (marked, skipped locally):
    local.
 3. **Date variants:** `variants.py`, test 7 and a hand audit of about 50 variants by the
    user. Local.
-4. **Trainers:** `train.py` (LoRA) and test 8. Then `hf_port.py` and `train_fsdp.py`, with
-   whatever of their tests can run on CPU.
+4. **Trainers:** `train.py` (LoRA) and test 8. Then `train_fsdp.py`, with its CPU tests.
 5. **Skipjack bring-up:**
    - stage the weights (§5);
    - run tests 10–13;

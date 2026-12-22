@@ -54,8 +54,8 @@ DEFAULTS = {
 
 # ----------------------------------------------------------------------------- config
 
-def load_config(path: str | Path | None, **overrides) -> dict:
-    cfg = json.loads(json.dumps(DEFAULTS))
+def load_config(path: str | Path | None, defaults: dict = DEFAULTS, **overrides) -> dict:
+    cfg = json.loads(json.dumps(defaults))
     if path:
         for k, v in (yaml.safe_load(Path(path).read_text()) or {}).items():
             if isinstance(v, dict) and isinstance(cfg.get(k), dict):
@@ -91,6 +91,18 @@ def _git_commit() -> str | None:
                                        text=True, stderr=subprocess.DEVNULL).strip()
     except Exception:
         return _source_stamp().get("commit")
+
+
+def staged_sha256(path: str | None) -> str | None:
+    """The checkpoint's hash as recorded by stage_weights in SHA256.json (not recomputed)."""
+    if not path:
+        return None
+    p = Path(path)
+    for root in (p.parent, p.parent.parent):
+        f = root / "SHA256.json"
+        if f.exists():
+            return json.loads(f.read_text()).get(str(p.relative_to(root)))
+    return None
 
 
 # ----------------------------------------------------------------------------- data
@@ -221,7 +233,7 @@ def train(cfg: dict, model=None, tok=None, df=None, log=print) -> Path:
             "train_spec_ids": sorted(rows.spec_id.astype(str)),
             "eval_on": "dev_slice" if cfg.get("pilot") else "eval",
             "instances_sha256": file_sha256(D.INSTANCES),
-            "checkpoint_sha256": cfg.get("checkpoint_sha256"),
+            "checkpoint_sha256": staged_sha256(cfg.get("checkpoint")),
             "n_trainable_params": sum(p.numel() for p in params),
             "versions": {"torch": torch.__version__, "python": platform.python_version()},
             "started": time.strftime("%Y-%m-%dT%H:%M:%S"),
@@ -274,15 +286,19 @@ def train(cfg: dict, model=None, tok=None, df=None, log=print) -> Path:
 
 
 @torch.no_grad()
-def evaluate(model, tok, cfg, ev_rows, out: Path, device, df, log=print) -> dict:
+def evaluate(model, tok, cfg, ev_rows, out: Path, device, df, log=print, fn=None,
+             write=True) -> dict:
+    """E1 (and E2) scores for one checkpoint. The full-fine-tuning trainer passes its own
+    sharded `fn`, and write=False on every process but the first."""
     from . import score as SC
     from . import variants as V
     model.eval()
-    out.mkdir(parents=True, exist_ok=True)
-    fn = SC.talkie_logprob_fn(model)
+    fn = fn or SC.talkie_logprob_fn(model)
     ex = D.examples_from_frame(ev_rows, tok, cfg["format"], meta_cols=SC.META)
     e1 = SC.score_examples(fn, ex, tok.eot_token, device, cfg["eval_max_tokens"])
-    e1.to_parquet(out / "e1_scores.parquet")
+    if write:
+        out.mkdir(parents=True, exist_ok=True)
+        e1.to_parquet(out / "e1_scores.parquet")
     summary = {"e1": SC.summarize(e1).iloc[0].to_dict()}
     if cfg["eval_e2"]:
         if cfg.get("pilot"):
@@ -291,10 +307,12 @@ def evaluate(model, tok, cfg, ev_rows, out: Path, device, df, log=print) -> dict
             var = __import__("pandas").read_parquet(cfg.get("variants", V.OUT))
         e2 = SC.score_e2(fn, tok, cfg["format"], tok.eot_token, var, device,
                          cfg["eval_max_tokens"])
-        e2.to_parquet(out / "e2_scores.parquet")
+        if write:
+            e2.to_parquet(out / "e2_scores.parquet")
         summary["e2_mean_delta_per_char"] = float(SC.deltas(e2).delta_per_char.mean())
-    (out / "summary.json").write_text(json.dumps(summary, indent=2, default=float))
-    log(f"eval {out}: {summary}")
+    if write:
+        (out / "summary.json").write_text(json.dumps(summary, indent=2, default=float))
+        log(f"eval {out}: {summary}")
     return summary
 
 

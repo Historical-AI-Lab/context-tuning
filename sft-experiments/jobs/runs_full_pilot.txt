@@ -1,0 +1,5 @@
+# Full-fine-tuning half of the pilot (D2, D4): same rows, seed and epochs as runs_pilot.txt.
+# The learning rate is swept over the same factor-of-two range either side of the default.
+--set full --q 1 --seed 0 --pilot
+--set full --q 1 --seed 0 --pilot --lr 5e-6
+--set full --q 1 --seed 0 --pilot --lr 2e-5

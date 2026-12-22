@@ -10,6 +10,9 @@ A model enters through a `logprob_fn(input_ids, targets) -> flat logprobs` calla
 Talkie wrapper and the HF-port wrapper are scored by the same code.
 
     python -m sfttrain.score --model talkie-1930-13b-base --out runs/baselines/base
+
+--on dev scores the pilot's dev slice instead of the eval split, with exactly the rows and
+date variants that the trainers' --pilot evaluation uses, so the two can be paired by key.
 """
 
 from __future__ import annotations
@@ -73,8 +76,31 @@ def eval_frame(df: pd.DataFrame | None = None) -> pd.DataFrame:
     return df[df.split == "eval"]
 
 
+def scoring_rows(on: str, df: pd.DataFrame, variants_path=None, limit: int | None = None,
+                 e2: bool = True):
+    """(rows for E1, date variants for E2) for the 'eval' split or the pilot's 'dev' slice.
+    Eval variants are read from the frozen file; dev variants are built as in train.evaluate."""
+    if on == "dev":
+        from .subsets import load_dev_slice
+        rows = df[df.spec_id.isin(load_dev_slice())]
+    else:
+        rows = eval_frame(df)
+    if limit:
+        rows = rows.head(limit)
+    if not e2:
+        return rows, None
+    if on == "dev":
+        from .variants import build
+        var, _ = build(df, rows_to_vary=rows)
+    else:
+        var = pd.read_parquet(variants_path)
+        var = var[var.spec_id.isin(set(rows.spec_id))]
+    return rows, var
+
+
 def score_e1(logprob_fn, tok, fmt, pad_id, device="cpu", df=None, max_tokens=16384):
-    ev = eval_frame(df)
+    """Score the rows of `df` as given (default: the eval split)."""
+    ev = eval_frame() if df is None else df
     ex = D.examples_from_frame(ev, tok, fmt, meta_cols=META)
     return score_examples(logprob_fn, ex, pad_id, device, max_tokens)
 
@@ -141,13 +167,15 @@ def main(argv=None):
     ap.add_argument("--vocab", help="vocab.txt path (default: from the HF cache)")
     ap.add_argument("--adapter", help="LoRA adapter .safetensors to apply to the base")
     ap.add_argument("--variants", default=str(D.HERE / "data/eval_variants_date_v1.parquet"))
+    ap.add_argument("--on", choices=("eval", "dev"), default="eval",
+                    help="eval split (final results) or the pilot's dev slice (choices)")
     ap.add_argument("--no-e2", action="store_true", help="skip the date variants")
     ap.add_argument("--out", required=True)
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--max-tokens", type=int, default=32768)
-    ap.add_argument("--limit", type=int, help="score only the first N eval items (smoke)")
+    ap.add_argument("--limit", type=int, help="score only the first N items (smoke)")
     a = ap.parse_args(argv)
-    if not a.no_e2 and not Path(a.variants).exists():
+    if a.on == "eval" and not a.no_e2 and not Path(a.variants).exists():
         ap.error(f"{a.variants} not found (it is gitignored: rsync it, or pass --no-e2)")
 
     from .model_ext import load_model
@@ -172,15 +200,12 @@ def main(argv=None):
     out.mkdir(parents=True, exist_ok=True)
 
     df = D.load_instances()
-    ev = eval_frame(df)
-    if a.limit:
-        ev = ev.head(a.limit)
+    ev, var = scoring_rows(a.on, df, a.variants, a.limit, e2=not a.no_e2)
     e1 = score_e1(fn, tok, fmt, pad, a.device, df=ev, max_tokens=a.max_tokens)
     e1.to_parquet(out / "e1_scores.parquet")
-    summary = {"model": a.model, "format": fmt, "e1": summarize(e1).iloc[0].to_dict()}
+    summary = {"model": a.model, "format": fmt, "scored_on": a.on,
+               "checkpoint": str(ckpt), "e1": summarize(e1).iloc[0].to_dict()}
     if not a.no_e2:
-        var = pd.read_parquet(a.variants)
-        var = var[var.spec_id.isin(set(ev.spec_id))]
         e2 = score_e2(fn, tok, fmt, pad, var, a.device, max_tokens=a.max_tokens)
         e2.to_parquet(out / "e2_scores.parquet")
         d = deltas(e2)

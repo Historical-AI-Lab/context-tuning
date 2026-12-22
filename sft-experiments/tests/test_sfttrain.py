@@ -320,6 +320,32 @@ def test_deltas_and_summary():
     assert summ.nll_per_token == pytest.approx(15 / 6) and summ.nll_per_char == pytest.approx(0.5)
 
 
+def test_dev_scoring_matches_pilot_evaluation(tmp_path, tok, df, tiny, monkeypatch):
+    """`score --on dev` (the untouched base) and train.evaluate under --pilot must score the
+    same rows and variants, with the same results, so before and after can be paired."""
+    from sfttrain.train import eval_rows, evaluate
+    monkeypatch.setattr(M, "load_model", lambda *a, **k: tiny)
+    monkeypatch.setattr(D, "load_tokenizer", lambda *a, **k: tok)
+    SC.main(["--model", "talkie-1930-13b-base", "--on", "dev", "--checkpoint", "tiny",
+             "--vocab", "x", "--variants", "absent.parquet", "--device", "cpu",
+             "--out", str(tmp_path / "cli")])
+    cfg = _cfg(tmp_path, pilot=True)
+    rows = eval_rows(df, cfg)
+    evaluate(tiny, tok, cfg, rows, tmp_path / "pilot", "cpu", df, log=lambda *_: None)
+    e1 = pd.read_parquet(tmp_path / "cli" / "e1_scores.parquet")
+    assert set(e1.key) == set(rows.spec_id) == S.load_dev_slice()
+    for f in ("e1_scores.parquet", "e2_scores.parquet"):
+        a, b = (pd.read_parquet(tmp_path / d / f) for d in ("cli", "pilot"))
+        assert len(a) > 0
+        pd.testing.assert_frame_equal(a, b)
+
+
+def test_eval_scoring_rows_unchanged(df):
+    rows, var = SC.scoring_rows("eval", df, V.OUT)
+    assert (rows.split == "eval").all() and len(rows) == (df.split == "eval").sum()
+    assert len(var) == len(pd.read_parquet(V.OUT))
+
+
 # ----------------------------------------------------------------------------- 8. resume
 
 def _cfg(tmp, **kw):

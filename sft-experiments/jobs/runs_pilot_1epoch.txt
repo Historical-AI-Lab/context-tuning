@@ -1,0 +1,5 @@
+# One-epoch LoRA pilot: as runs_pilot.txt, but the learning rate decays to zero within the
+# single epoch. Run by jobs/pilot_1epoch.sbatch, beside the base scored on the dev slice.
+--set full --q 1 --seed 0 --pilot --epochs 1 --lr 5e-5
+--set full --q 1 --seed 0 --pilot --epochs 1 --lr 1e-4
+--set full --q 1 --seed 0 --pilot --epochs 1 --lr 2e-4
