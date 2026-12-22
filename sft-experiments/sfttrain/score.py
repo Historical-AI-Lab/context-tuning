@@ -141,11 +141,14 @@ def main(argv=None):
     ap.add_argument("--vocab", help="vocab.txt path (default: from the HF cache)")
     ap.add_argument("--adapter", help="LoRA adapter .safetensors to apply to the base")
     ap.add_argument("--variants", default=str(D.HERE / "data/eval_variants_date_v1.parquet"))
+    ap.add_argument("--no-e2", action="store_true", help="skip the date variants")
     ap.add_argument("--out", required=True)
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--max-tokens", type=int, default=32768)
     ap.add_argument("--limit", type=int, help="score only the first N eval items (smoke)")
     a = ap.parse_args(argv)
+    if not a.no_e2 and not Path(a.variants).exists():
+        ap.error(f"{a.variants} not found (it is gitignored: rsync it, or pass --no-e2)")
 
     from .model_ext import load_model
     fmt, style, repo = BASELINES[a.model]
@@ -175,7 +178,7 @@ def main(argv=None):
     e1 = score_e1(fn, tok, fmt, pad, a.device, df=ev, max_tokens=a.max_tokens)
     e1.to_parquet(out / "e1_scores.parquet")
     summary = {"model": a.model, "format": fmt, "e1": summarize(e1).iloc[0].to_dict()}
-    if Path(a.variants).exists():
+    if not a.no_e2:
         var = pd.read_parquet(a.variants)
         var = var[var.spec_id.isin(set(ev.spec_id))]
         e2 = score_e2(fn, tok, fmt, pad, var, a.device, max_tokens=a.max_tokens)

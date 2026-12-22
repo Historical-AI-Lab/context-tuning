@@ -4,12 +4,13 @@ The only cluster-specific code. Paths and Slurm settings are in `common.sh`.
 
 ## Once
 
-1. Copy the code and data from the Mac. `instances.parquet` is gitignored, so use rsync,
-   not git:
+1. Commit, then copy the code and data from the Mac. Some data files are gitignored, so this
+   uses rsync, not git:
    ```bash
-   rsync -av --exclude runs/ --exclude __pycache__ sft-experiments/ skipjack:context-tuning/sft-experiments/
-   rsync -av --exclude .git ../talkie/ skipjack:talkie/
+   bash sft-experiments/jobs/sync_to_skipjack.sh USER@LOGIN-HOST
    ```
+   It also writes `SOURCE.json` (the commit ids, and whether tracked files had uncommitted
+   edits), which every run manifest records. Run it again after any code change.
 2. On the login node: `bash ~/context-tuning/sft-experiments/jobs/setup_env.sh`
 3. `sbatch ~/context-tuning/sft-experiments/jobs/stage_weights.sbatch`
    This downloads the three models into scratch, writes the bf16 safetensors and records

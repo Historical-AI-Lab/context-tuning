@@ -32,4 +32,5 @@ for g in $(seq 0 $((NGPU - 1))); do
     ) &
 done
 wait
-grep -h FAILED "$RUNS"/pack-"$SLURM_JOB_ID"-gpu*.log || echo "all runs finished"
+if grep -h FAILED "$RUNS"/pack-"$SLURM_JOB_ID"-gpu*.log; then exit 1; fi
+echo "all runs finished"

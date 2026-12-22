@@ -79,12 +79,18 @@ def run_id(cfg: dict) -> str:
     return f"{tag}{cfg['set']}-q{cfg['q']:g}-s{cfg['seed']}-{h}"
 
 
+def _source_stamp() -> dict:
+    """SOURCE.json, written by jobs/sync_to_skipjack.sh, since the synced copy has no .git."""
+    p = D.HERE / "SOURCE.json"
+    return json.loads(p.read_text()) if p.exists() else {}
+
+
 def _git_commit() -> str | None:
     try:
         return subprocess.check_output(["git", "-C", str(D.HERE), "rev-parse", "HEAD"],
                                        text=True, stderr=subprocess.DEVNULL).strip()
     except Exception:
-        return None
+        return _source_stamp().get("commit")
 
 
 # ----------------------------------------------------------------------------- data
@@ -165,6 +171,11 @@ def train(cfg: dict, model=None, tok=None, df=None, log=print) -> Path:
     rows = training_rows(df, cfg)
     examples = D.examples_from_frame(rows, tok, cfg["format"], max_len=cfg["max_seq_len"])
     ev_rows = eval_rows(df, cfg)
+    if cfg["eval_every_epoch"] and cfg["eval_e2"] and not cfg.get("pilot"):
+        from .variants import OUT
+        vpath = Path(cfg.get("variants", OUT))
+        if not vpath.exists():                # fail now, not after an epoch of training
+            raise FileNotFoundError(f"{vpath} (gitignored: rsync it)")
 
     torch.manual_seed(cfg["seed"])            # LoRA A init, dropout
     random.seed(cfg["seed"])
@@ -192,9 +203,17 @@ def train(cfg: dict, model=None, tok=None, df=None, log=print) -> Path:
         set_rng_state(st["rng"])
         step, start_epoch = st["step"], st["epoch"]
         log(f"resumed {run_dir.name} at step {step} (epoch {start_epoch})")
+        # cut off between an epoch's checkpoint and the end of its evaluation: redo the latter
+        ev_dir = run_dir / "eval" / f"epoch{start_epoch}"
+        if (cfg["eval_every_epoch"] and start_epoch > 0
+                and step == start_epoch * steps_per_epoch
+                and not (ev_dir / "summary.json").exists()):
+            evaluate(model, tok, cfg, ev_rows, ev_dir, device, df, log)
+            model.train()
     else:
         manifest = {
             "run_id": run_dir.name, "config": cfg, "git_commit": _git_commit(),
+            "source_stamp": _source_stamp(),
             "subset_hash": S.subset_hash(rows), "n_train": len(rows),
             "n_train_tokens": sum(len(e.ids) for e in examples),
             "n_answer_tokens": sum(e.n_target for e in examples),

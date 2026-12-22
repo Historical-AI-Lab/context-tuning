@@ -351,6 +351,23 @@ def test_resume_is_bit_for_bit(tmp_path, tok, df):
     assert loss(log_a) == loss(log_b)
 
 
+def test_interrupted_evaluation_is_redone(tmp_path, tok, df):
+    """Killed after the epoch checkpoint but before its evaluation finished."""
+    from sfttrain.train import train
+    sub = df.copy()
+    sub["in_sft_full"] = sub.spec_id.isin(set(S.select(df, "full", 0.125).spec_id[:8]))
+    ev = set(sub[sub.split == "eval"].spec_id[:3])
+    sub = sub[(sub.split == "train") | sub.spec_id.isin(ev)]
+    cfg = _cfg(tmp_path, q=1.0, eval_every_epoch=True, eval_e2=False)
+    kw = dict(tok=tok, df=sub, log=lambda *_: None)
+    rd = train(cfg, model=M.tiny_model(seed=6), **kw)
+    summ = rd / "eval" / "epoch1" / "summary.json"
+    want = summ.read_text()
+    summ.unlink()
+    train(cfg, model=M.tiny_model(seed=6), **kw)
+    assert summ.read_text() == want
+
+
 def test_loss_falls(tmp_path, tok, df):
     """A few steps over the same 8 examples, many epochs: the loss must drop."""
     import json

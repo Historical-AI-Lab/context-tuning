@@ -4,7 +4,7 @@ set -euo pipefail
 VENV=${VENV:-$HOME/envs/sft}
 TALKIE_SRC=${TALKIE_SRC:-$HOME/talkie}
 command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
-uv venv --python 3.11 "$VENV"
+uv venv --python 3.12 "$VENV"
 source "$VENV/bin/activate"
 # PyTorch wheels bundle their own CUDA runtime; driver 595.71 supports up to CUDA 13.2
 uv pip install torch --index-url https://download.pytorch.org/whl/cu128
