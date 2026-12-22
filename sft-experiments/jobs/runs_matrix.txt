@@ -1,0 +1,19 @@
+# Matrix (D5, D6): 3 seeds at q = 1, 1 seed below. Fill in --epochs / --lr from the pilot.
+--set full --q 1 --seed 0
+--set full --q 1 --seed 1
+--set full --q 1 --seed 2
+--set restricted --q 1 --seed 0
+--set restricted --q 1 --seed 1
+--set restricted --q 1 --seed 2
+--set matched --q 1 --seed 0
+--set matched --q 1 --seed 1
+--set matched --q 1 --seed 2
+--set full --q 0.5 --seed 0
+--set full --q 0.25 --seed 0
+--set full --q 0.125 --seed 0
+--set restricted --q 0.5 --seed 0
+--set restricted --q 0.25 --seed 0
+--set restricted --q 0.125 --seed 0
+--set matched --q 0.5 --seed 0
+--set matched --q 0.25 --seed 0
+--set matched --q 0.125 --seed 0

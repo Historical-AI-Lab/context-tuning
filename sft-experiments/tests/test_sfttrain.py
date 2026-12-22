@@ -1,0 +1,410 @@
+"""Tests for sfttrain (phase2-plan.md §8). CPU tests use a tiny random TalkieModel with the
+real vocabulary size; the tokenizer is Talkie's real vocab.txt from the local HF cache (the
+tests that need it skip if it is absent). GPU tests (10, 11) need CUDA and
+SFTTRAIN_CHECKPOINT; they skip otherwise.
+
+    /Users/tunder/Dropbox/python/py310hf/bin/python3 -m pytest sft-experiments/tests/test_sfttrain.py
+"""
+
+import os
+import re
+import sys
+from pathlib import Path
+
+import pandas as pd
+import pytest
+import torch
+
+HERE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(HERE))
+
+from sfttrain import data as D            # noqa: E402
+from sfttrain import model_ext as M       # noqa: E402
+from sfttrain import score as SC          # noqa: E402
+from sfttrain import subsets as S         # noqa: E402
+from sfttrain import variants as V        # noqa: E402
+
+
+# ----------------------------------------------------------------------------- fixtures
+
+@pytest.fixture(scope="module")
+def df():
+    return D.load_instances()
+
+
+@pytest.fixture(scope="module")
+def tok():
+    try:
+        from huggingface_hub import hf_hub_download
+        path = hf_hub_download("talkie-lm/talkie-1930-13b-base", "vocab.txt",
+                               local_files_only=True)
+    except Exception:
+        pytest.skip("Talkie vocab.txt not in the local HF cache")
+    return D.load_tokenizer(path)
+
+
+@pytest.fixture
+def tiny():
+    return M.tiny_model(seed=0)
+
+
+def rand_ids(n, T, seed=0):
+    g = torch.Generator().manual_seed(seed)
+    return torch.randint(0, 65535, (n, T), generator=g)
+
+
+# ----------------------------------------------------------------------------- 1. parity
+
+def test_full_forward_matches_talkie_last_position(tiny):
+    ids = rand_ids(3, 17)
+    ours = M.full_logits(tiny, ids)[:, -1]
+    theirs = tiny(ids)
+    torch.testing.assert_close(ours, theirs, rtol=0, atol=1e-6)
+
+
+def test_causality(tiny):
+    """Changing token k leaves every log-prob at positions before k unchanged."""
+    ids = rand_ids(1, 30, seed=1)
+    tgt = torch.roll(ids, -1, 1)
+    tgt[:, -1] = -100
+    a = M.target_logprobs(tiny, ids, tgt)
+    ids2 = ids.clone()
+    ids2[0, 20] = (ids2[0, 20] + 1) % 65535
+    tgt2 = torch.roll(ids2, -1, 1)
+    tgt2[:, -1] = -100
+    b = M.target_logprobs(tiny, ids2, tgt2)
+    torch.testing.assert_close(a[:19], b[:19], rtol=0, atol=0)
+    assert not torch.allclose(a[20:], b[20:])
+
+
+# ----------------------------------------------------------------------------- 2, 5. format and mask
+
+def test_mask_covers_answer_and_terminator_only(tok, df):
+    r = df[df.split == "train"].iloc[0]
+    ex = D.make_example(r.spec_id, r.question_v1, r.answer, tok)
+    b = D.collate([ex], tok.eot_token)
+    labeled = b.targets[0][b.targets[0] != -100].tolist()
+    assert labeled[-1] == tok.eot_token
+    assert tok.decode(labeled[:-1]) == " " + r.answer
+    first = int((b.targets[0] != -100).nonzero()[0])
+    prompt = tok.decode(b.input_ids[0, :first + 1].tolist())
+    assert prompt == "<|endoftext|>Question: " + r.question_v1 + "\n\nAnswer:"
+    assert ex.ids[0] == tok.eot_token and ex.n_target == len(labeled)
+
+
+def test_it_format(df):
+    from huggingface_hub import hf_hub_download
+    try:
+        path = hf_hub_download("talkie-lm/talkie-1930-13b-it", "vocab.txt",
+                               local_files_only=True)
+    except Exception:
+        pytest.skip("IT vocab not cached")
+    it = D.load_tokenizer(path, style="it")
+    ex = D.make_example("x", "What is a lamp?", "A light.", it, fmt="it")
+    s = it.decode(ex.ids)
+    assert s == "<|user|>What is a lamp?<|end|><|assistant|>A light.<|end|>"
+    assert it.decode(ex.ids[ex.n_prompt:]) == "A light.<|end|>"
+
+
+def test_special_token_text_is_ordinary(tok):
+    ex = D.make_example("x", "Say <|endoftext|> please", "Here: <|endoftext|> done", tok)
+    assert ex.ids.count(tok.eot_token) == 2          # only the real boundary and stop
+    assert ex.ids[0] == tok.eot_token and ex.ids[-1] == tok.eot_token
+
+
+def test_no_truncation(tok):
+    with pytest.raises(ValueError):
+        D.make_example("x", "q", "word " * 2000, tok)
+
+
+def test_all_examples_fit(tok, df):
+    ex = D.examples_from_frame(df, tok)
+    assert max(len(e.ids) for e in ex) <= D.MAX_LEN
+
+
+# ----------------------------------------------------------------------------- 3. no leakage
+
+def test_padded_batch_equals_alone(tok, df, tiny):
+    rows = df[df.split == "train"].sample(5, random_state=0)
+    ex = D.examples_from_frame(rows, tok)
+    fn = SC.talkie_logprob_fn(tiny)
+    together = SC.score_examples(fn, ex, tok.eot_token, max_tokens=10**6)
+    alone = pd.concat([SC.score_examples(fn, [e], tok.eot_token) for e in ex])
+    m = together.merge(alone, on="key")
+    assert len(m) == 5 and (m.n_tokens_x == m.n_tokens_y).all()
+    assert (m.logprob_x - m.logprob_y).abs().max() < 1e-3
+
+
+def test_padded_batch_bf16(tok, df):
+    model = M.tiny_model(seed=0, dtype=torch.bfloat16)
+    rows = df[df.split == "train"].sample(4, random_state=1)
+    ex = D.examples_from_frame(rows, tok)
+    fn = SC.talkie_logprob_fn(model)
+    together = SC.score_examples(fn, ex, tok.eot_token, max_tokens=10**6).set_index("key")
+    for e in ex:
+        alone = SC.score_examples(fn, [e], tok.eot_token).set_index("key")
+        rel = abs(together.logprob[e.key] - alone.logprob[e.key]) / abs(alone.logprob[e.key])
+        assert rel < 2e-2
+
+
+# ----------------------------------------------------------------------------- 4, 9. LoRA
+
+def test_lora_identity_at_init_and_trainables(tiny):
+    ids = rand_ids(2, 12)
+    before = M.full_logits(tiny, ids)
+    params = M.apply_lora(tiny, r=4, alpha=8, dropout=0.0)
+    after = M.full_logits(tiny, ids)
+    torch.testing.assert_close(before, after, rtol=0, atol=0)
+    names = {n for n, p in tiny.named_parameters() if p.requires_grad}
+    assert names and all(".lora_" in n for n in names)
+    assert len(params) == 2 * 7 * len(tiny.blocks)
+    opt = torch.optim.AdamW(params, lr=1e-2)
+    assert sum(len(g["params"]) for g in opt.param_groups) == len(params)
+    tgt = torch.roll(ids, -1, 1)
+    (-M.target_logprobs(tiny, ids, tgt).mean()).backward()
+    assert all(p.grad is None for n, p in tiny.named_parameters() if ".lora_" not in n)
+    opt.step()
+    assert not torch.allclose(M.full_logits(tiny, ids), before)
+
+
+def test_grad_checkpoint_same_gradients():
+    ids = rand_ids(2, 10)
+    tgt = torch.roll(ids, -1, 1)
+    grads = []
+    for gc in (False, True):
+        m = M.tiny_model(seed=3)
+        torch.manual_seed(0)
+        ps = M.apply_lora(m, r=4, alpha=8, dropout=0.0)
+        with torch.no_grad():
+            for p in ps:
+                p.normal_(0, 0.02)
+        (-M.target_logprobs(m, ids, tgt, grad_checkpoint=gc).sum()).backward()
+        grads.append(torch.cat([p.grad.flatten() for p in ps]))
+    torch.testing.assert_close(grads[0], grads[1])
+
+
+def test_adapter_round_trip_and_merge(tmp_path):
+    from safetensors.torch import load_file
+    from sfttrain.train import save_adapter
+    ids = rand_ids(2, 9)
+    m = M.tiny_model(seed=1)
+    torch.manual_seed(0)
+    M.apply_lora(m, r=4, alpha=8, dropout=0.0)
+    with torch.no_grad():
+        for p in M.lora_parameters(m):
+            p.normal_(0, 0.05)
+    want = M.full_logits(m, ids)
+    save_adapter(m, tmp_path / "a.safetensors", {"lora": {"r": 4, "alpha": 8}})
+    m2 = M.tiny_model(seed=1)
+    M.apply_lora(m2, r=4, alpha=8, dropout=0.0)
+    M.load_lora_state_dict(m2, load_file(str(tmp_path / "a.safetensors")))
+    torch.testing.assert_close(M.full_logits(m2, ids), want, rtol=0, atol=0)
+    M.merge_lora(m2)
+    assert not any(isinstance(x, M.LoRALinear) for x in m2.modules())
+    torch.testing.assert_close(M.full_logits(m2, ids), want, rtol=1e-4, atol=1e-4)
+
+
+def test_meta_loader_and_conversion(tmp_path):
+    m = M.tiny_model(seed=2)
+    ids = rand_ids(2, 11)
+    torch.save({"model": {"_orig_mod." + k: v for k, v in m.state_dict().items()}},
+               tmp_path / "t.ckpt")
+    cfg = M.tiny_config()
+    m2 = M.build_model(M.read_state_dict(tmp_path / "t.ckpt"), dtype=torch.float32,
+                       config=cfg, max_seq_len=1024)
+    torch.testing.assert_close(M.full_logits(m2, ids), M.full_logits(m, ids), rtol=0, atol=0)
+    sha = M.convert_checkpoint(tmp_path / "t.ckpt", tmp_path / "t.safetensors")
+    assert len(sha) == 64
+    m3 = M.build_model(M.read_state_dict(tmp_path / "t.safetensors"), config=cfg,
+                       max_seq_len=1024)
+    ref = M.tiny_model(seed=2, dtype=torch.bfloat16)
+    torch.testing.assert_close(M.full_logits(m3, ids), M.full_logits(ref, ids))
+
+
+# ----------------------------------------------------------------------------- 6. subsets
+
+def test_subsets(df):
+    hold = set(df[df.holdout_class.isin(["joint", "sft_only"])].cell)
+    prev = {s: set() for s in D.SET_COLUMNS}
+    for q in S.CURVE_POINTS:
+        got = {s: S.select(df, s, q) for s in D.SET_COLUMNS}
+        assert len(got["restricted"]) == len(got["matched"])
+        for s, rows in got.items():
+            ids = set(rows.spec_id)
+            assert prev[s] <= ids, f"{s} not nested at q={q}"
+            prev[s] = ids
+            assert (rows.split == "train").all()
+            assert (rows[D.SET_COLUMNS[s]]).all()
+        assert not set(got["restricted"].cell) & hold
+        all_cells = set(df[df.in_sft_full].cell)
+        assert set(got["full"].cell) == all_cells
+        assert set(got["matched"].cell) == all_cells
+        assert S.subset_hash(got["full"]) == S.subset_hash(S.select(df, "full", q))
+    assert len(S.select(df, "full", 1)) == 8324 and len(S.select(df, "matched", 1)) == 6847
+
+
+def test_dev_slice(df):
+    dev = S.load_dev_slice()
+    assert set(map(str, S.draw_dev_slice(df))) == dev           # reproducible
+    d = df[df.spec_id.isin(dev)]
+    assert (d.split == "train").all()
+    assert 0.04 < len(d) / df.in_sft_full.sum() < 0.06
+    others = df[(df.split == "train") & ~df.spec_id.isin(dev)]
+    assert not set(d.author_group) & set(others.author_group)   # whole author groups
+
+
+# ----------------------------------------------------------------------------- 7. date variants
+
+def _mask_dates(s: str) -> str:
+    s = V.FIRST_DECADE.sub("D", s)
+    s = re.sub(r"(?i)\b(an? |the )?(middle of the nineteenth century|"
+               r"(mid|late|early)[- ](nineteenth|twentieth)[- ]century)", "C", s)
+    s = re.sub(r"(?i)\bthe \d{4}s\b", "D", s)
+    return re.sub(r"\d{4}s?", "D", s)
+
+
+@pytest.fixture(scope="module")
+def variants(df):
+    return V.build(df)
+
+
+def test_variants_change_only_the_date(variants):
+    var, _ = variants
+    true = var[var.variant == "true"].set_index("spec_id").question
+    for r in var[~var.variant.isin(["true", "undated"])].itertuples():
+        assert _mask_dates(r.question) == _mask_dates(true[r.spec_id]), r.spec_id
+        assert r.question != true[r.spec_id]
+
+
+def test_variant_years_land_in_target_period(variants):
+    var, _ = variants
+    true = var[var.variant == "true"].set_index("spec_id")
+    for r in var[var.shift_kind.isin(["year", "decade"])].itertuples():
+        i, j = V.PERIODS.index(r.actual_period), V.PERIODS.index(r.supplied_period)
+        old = int(re.search(r"\d{4}", r.mention_date).group())
+        assert str(old + 20 * (j - i)) in r.question
+        if r.date_phrasing == "around":
+            assert "around" in r.question.lower()
+        if r.date_phrasing == "decade":
+            assert re.search(rf"{old + 20 * (j - i)}s", r.question)
+
+
+def test_every_eval_row_accounted_for(df, variants):
+    var, sk = variants
+    ev = set(df[df.split == "eval"].spec_id)
+    varied, skipped = set(var.spec_id), set(sk.spec_id)
+    assert varied | skipped == ev and not varied & skipped
+    assert (sk.reason != "").all()
+    assert (var.groupby("spec_id").variant.apply(lambda v: (v == "true").sum()) == 1).all()
+
+
+def test_frozen_variants_match_builder(variants):
+    if not V.OUT.exists():
+        pytest.skip("variants file not built")
+    frozen = pd.read_parquet(V.OUT)
+    var, _ = variants
+    pd.testing.assert_frame_equal(frozen.reset_index(drop=True), var.reset_index(drop=True))
+
+
+# ----------------------------------------------------------------------------- scoring
+
+def test_deltas_and_summary():
+    s = pd.DataFrame({"key": ["a/true", "a/p1", "b/true", "b/p1"], "spec_id": list("aabb"),
+                      "variant": ["true", "p1", "true", "p1"], "logprob": [-10., -12., -5., -4.],
+                      "n_tokens": [4, 4, 2, 2], "n_chars": [20, 20, 10, 10],
+                      "supplied_period": ["x"] * 4, "actual_period": ["y"] * 4,
+                      "shift_kind": ["true", "year"] * 2})
+    d = SC.deltas(s).set_index("spec_id")
+    assert d.delta["a"] == 2 and d.delta["b"] == -1
+    summ = SC.summarize(s[s.variant == "true"]).iloc[0]
+    assert summ.nll_per_token == pytest.approx(15 / 6) and summ.nll_per_char == pytest.approx(0.5)
+
+
+# ----------------------------------------------------------------------------- 8. resume
+
+def _cfg(tmp, **kw):
+    from sfttrain.train import load_config
+    base = dict(set="full", q=0.125, seed=7, epochs=1, batch_size=4, micro_batch_size=2,
+                lora={"r": 4, "alpha": 8, "dropout": 0.1}, lr=1e-2, out_root=str(tmp),
+                device="cpu", eval_every_epoch=False)
+    return load_config(None, **{**base, **kw})
+
+
+def test_resume_is_bit_for_bit(tmp_path, tok, df):
+    from sfttrain.train import train
+    small = df  # selection happens inside train()
+    a = train(_cfg(tmp_path / "a", stop_after_steps=6), model=M.tiny_model(seed=5),
+              tok=tok, df=small, log=lambda *_: None)
+    train(_cfg(tmp_path / "b", stop_after_steps=3), model=M.tiny_model(seed=5),
+          tok=tok, df=small, log=lambda *_: None)
+    b = train(_cfg(tmp_path / "b", stop_after_steps=6), model=M.tiny_model(seed=5),
+              tok=tok, df=small, log=lambda *_: None)
+    assert a.name == b.name
+    sa = torch.load(a / "state.pt", weights_only=False)
+    sb = torch.load(b / "state.pt", weights_only=False)
+    assert sa["step"] == sb["step"] == 6
+    for k in sa["adapter"]:
+        assert torch.equal(sa["adapter"][k], sb["adapter"][k]), k
+    log_a = (a / "train_log.jsonl").read_text().splitlines()
+    log_b = (b / "train_log.jsonl").read_text().splitlines()
+    loss = lambda lines: [round(__import__("json").loads(x)["loss"], 6) for x in lines]
+    assert loss(log_a) == loss(log_b)
+
+
+def test_loss_falls(tmp_path, tok, df):
+    """A few steps over the same 8 examples, many epochs: the loss must drop."""
+    import json
+    from sfttrain.train import train
+    sub = df.copy()
+    keep = set(S.select(df, "full", 0.125).spec_id[:8])
+    sub["in_sft_full"] = sub.spec_id.isin(keep)
+    cfg = _cfg(tmp_path, stop_after_steps=None, set="full", q=1.0, epochs=8,
+               batch_size=8, micro_batch_size=4, lr=3e-2, warmup_frac=0.0)
+    cfg["lora"]["dropout"] = 0.0
+    rd = train(cfg, model=M.tiny_model(seed=6), tok=tok, df=sub, log=lambda *_: None)
+    losses = [json.loads(x)["loss"] for x in (rd / "train_log.jsonl").read_text().splitlines()]
+    assert len(losses) == 8 and losses[-1] < losses[0] - 0.2
+    assert all(b <= a + 1e-3 for a, b in zip(losses, losses[1:]))
+    assert (rd / "ckpt" / "epoch8.safetensors").exists()
+    man = json.loads((rd / "manifest.json").read_text())
+    assert man["n_train"] == 8 and len(man["train_spec_ids"]) == 8
+
+
+# ----------------------------------------------------------------------------- GPU (10, 11)
+
+GPU = pytest.mark.skipif(not (torch.cuda.is_available() and os.environ.get("SFTTRAIN_CHECKPOINT")),
+                         reason="needs CUDA and SFTTRAIN_CHECKPOINT")
+
+
+@GPU
+def test_real_conversion_parity():
+    """11: the bf16 safetensors gives Talkie's own logits (SFTTRAIN_REFERENCE = final.ckpt)."""
+    from talkie.model import load_checkpoint
+    ref_path = os.environ.get("SFTTRAIN_REFERENCE")
+    if not ref_path:
+        pytest.skip("SFTTRAIN_REFERENCE not set")
+    ids = rand_ids(2, 64)
+    ours = M.load_model(os.environ["SFTTRAIN_CHECKPOINT"], "cuda")
+    a = M.full_logits(ours, ids.cuda())[:, -1]
+    del ours
+    theirs = load_checkpoint(ref_path, torch.device("cuda"))
+    b = theirs(ids.cuda())
+    torch.testing.assert_close(a, b, rtol=0, atol=0)
+
+
+@GPU
+def test_real_smoke_run(tmp_path, tok):
+    """10: 20 steps on the real model with 64 examples; loss falls, E1 runs."""
+    import json
+    from sfttrain.train import load_config, train
+    df = D.load_instances()
+    sub = df.copy()
+    keep = set(S.select(df, "full", 0.125).spec_id[:64])
+    sub["in_sft_full"] = sub.spec_id.isin(keep)
+    cfg = load_config(None, set="full", q=1.0, seed=0, epochs=10, batch_size=32,
+                      micro_batch_size=8, out_root=str(tmp_path),
+                      checkpoint=os.environ["SFTTRAIN_CHECKPOINT"], eval_every_epoch=False)
+    rd = train(cfg, tok=tok, df=sub)
+    losses = [json.loads(x)["loss"] for x in (rd / "train_log.jsonl").read_text().splitlines()]
+    assert len(losses) == 20 and losses[-1] < losses[0]
+    print("peak memory GB", torch.cuda.max_memory_allocated() / 1e9)

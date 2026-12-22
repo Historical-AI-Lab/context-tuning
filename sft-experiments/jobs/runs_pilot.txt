@@ -1,0 +1,5 @@
+# Pilot (D2, D4): full set minus the dev slice, one seed; evaluated on the dev slice.
+# The full-fine-tuning half of the pilot runs through train_fsdp (not yet written).
+--set full --q 1 --seed 0 --pilot
+--set full --q 1 --seed 0 --pilot --lr 5e-5
+--set full --q 1 --seed 0 --pilot --lr 2e-4
