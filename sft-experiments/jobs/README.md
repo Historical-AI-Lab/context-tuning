@@ -29,6 +29,8 @@ Everything on Skipjack lives under `~/scratch_ssci-tunder/tunder/`.
 - `sbatch jobs/lora_pack.sbatch jobs/runs_pilot.txt`
 - `sbatch jobs/pilot_1epoch.sbatch`: the untouched base scored on the dev slice, beside
   one-epoch LoRA at three learning rates (4 GPUs, one task each)
+  - `sbatch jobs/pilot_1epoch_array.sbatch`: the same four tasks as separate one-GPU jobs,
+    which start sooner when the queue is full. Use one version or the other, never both.
 - `sbatch jobs/full_ft.sbatch jobs/runs_full_pilot.txt`, after `full_ft_test` passes: one run
   after another, each over all the job's GPUs (4 by default, 2 is enough)
 - `sbatch jobs/lora_pack.sbatch jobs/runs_matrix.txt`, after the pilot fixes epochs and LR

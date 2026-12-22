@@ -479,3 +479,6 @@ over authors; year and decade swaps only.
   The base is read from the same bf16 file that LoRA starts from.
 - **Will answer:** did LoRA improve held-out prediction, how much did it add to the date effect
   on the same questions, and does a full one-epoch schedule beat epoch 1 of three?
+- **Queue (2026-12-22):** the 4-GPU job was estimated to start on 12-24, because it needs four
+  free GPUs on one node, and nearly all were busy. `jobs/pilot_1epoch_array.sbatch` runs the
+  same tasks as four one-GPU jobs (8 CPUs, 80 GB, 59 minutes each).
