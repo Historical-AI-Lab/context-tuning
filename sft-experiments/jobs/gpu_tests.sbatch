@@ -12,7 +12,10 @@
 set -euo pipefail
 # Slurm runs a spooled copy of this script, so find common.sh through SFT_ROOT
 source "${SFT_ROOT:-$HOME/scratch_ssci-tunder/tunder/context-tuning/sft-experiments}/jobs/common.sh"
-export SFTTRAIN_CHECKPOINT=$(copy_local "$WEIGHTS/talkie-1930-13b-base-bf16.safetensors")
+export SFTTRAIN_CHECKPOINT=$WEIGHTS/talkie-1930-13b-base-bf16.safetensors
 export SFTTRAIN_REFERENCE=$WEIGHTS/talkie-1930-13b-base/final.ckpt
+need "$SFTTRAIN_CHECKPOINT" "$SFTTRAIN_REFERENCE"
+echo "node $(hostname)"
 nvidia-smi topo -m || true
-python -m pytest tests/test_sfttrain.py -v -s -rs
+python -m pytest tests/test_sfttrain.py -v -s -rs \
+    -o tmp_path_retention_policy=failed      # the smoke run writes several GB

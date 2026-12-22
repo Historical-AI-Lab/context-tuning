@@ -17,7 +17,8 @@ set -euo pipefail
 # Slurm runs a spooled copy of this script, so find common.sh through SFT_ROOT
 source "${SFT_ROOT:-$HOME/scratch_ssci-tunder/tunder/context-tuning/sft-experiments}/jobs/common.sh"
 LIST=${1:?run list}
-CKPT=$(copy_local "$WEIGHTS/talkie-1930-13b-base-bf16.safetensors")
+CKPT=$WEIGHTS/talkie-1930-13b-base-bf16.safetensors
+need "$CKPT" "$WEIGHTS/vocab.txt" "$LIST"
 NGPU=$(nvidia-smi -L | wc -l)
 mapfile -t RUNLINES < <(grep -v '^\s*#' "$LIST" | grep -v '^\s*$')
 for g in $(seq 0 $((NGPU - 1))); do

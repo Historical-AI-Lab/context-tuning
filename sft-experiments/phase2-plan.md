@@ -257,6 +257,7 @@ which are our main measurement. Not recommended.
     PyTorch wheel that bundles its own CUDA runtime (cu128 or newer), will run.
   - **Node-local disk:** `$TMPDIR=/tmp`, on the node's NVMe root filesystem (445 GB, about
     343 GB free). That disk is shared with the OS and any other jobs on the node.
+    **It can be full** (job 3060512), so our jobs write nothing there.
   - **Hugging Face:** compute nodes reach huggingface.co (HTTP 200), so jobs can download.
     Staging in scratch is still better, so that runs never depend on the network.
 - **Still to confirm:** NVLink between the GPUs of a node (`nvidia-smi topo -m`), on the
@@ -288,9 +289,8 @@ code.
 2. convert `final.ckpt` once to bf16 safetensors for LoRA, and record every hash;
 3. make one environment (`uv`, Python ≥ 3.11, a cu128 PyTorch build) with `talkie`, `peft`,
    `transformers`, `accelerate` and `pyarrow`;
-4. at the start of each job, copy the weights it needs from scratch to `$TMPDIR` (node-local
-   NVMe, about 343 GB free): the bf16 safetensors (about 27 GB) for LoRA, or the HF port for
-   full fine-tuning. Delete them at the end of the job, since the disk is shared.
+4. read the weights straight from scratch, once per run. Don't copy them to the nodes' own
+   disks: those are shared, and one was full when the first GPU test job ran (2026-12-22).
 
 **Checkpointing:**
 - Each run writes to `runs/<run_id>/`:

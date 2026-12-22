@@ -365,3 +365,16 @@ Code in `sfttrain/`; tests in `tests/test_sfttrain.py` (21 pass on the Mac; GPU 
 During the audit, header-form questions (`{date: …}`, 251 of 1,136 items) looked unchanged,
 probably because the Markdown viewer hid the braces. The data was right: none of the 4,505
 altered questions equals its original. The audit sheet now shows questions in fenced blocks.
+
+## 2026-12-22: Skipjack bring-up, first jobs
+
+- **Weights staged** (job 3060503). SHA256s are in `talkie-weights/SHA256.json`; the bf16
+  conversion is `c25f32ea…82afb3`. Talkie-IT has the same `vocab.txt` as the 1930 base, so
+  those two can be compared per token. Talkie-web's differs, as expected.
+- **GPU tests** (job 3060512): the 23 CPU tests passed on Skipjack. The two real-model tests
+  failed because the node's local disk was full and the weights copied there were cut short;
+  the script did not notice. This says nothing about the model code.
+- **Fix:** jobs now read weights from scratch and keep temp files there. No job uses
+  node-local disk.
+- **Uploads from the Mac** froze twice at full speed and worked at 200 KB/s, now the default
+  in `jobs/sync_to_skipjack.sh`. Cause unknown.

@@ -1,6 +1,6 @@
 # LoRA SFT defaults (phase2-plan.md §4; D2, D4). Override set/q/seed on the command line.
-# Paths are Skipjack's; the weights are staged once in scratch and copied to $TMPDIR by the
-# job script, which passes --checkpoint.
+# Paths are Skipjack's; the weights are staged once in scratch and
+# read from there.
 format: plain                 # D1
 lora: {r: 64, alpha: 128, dropout: 0.05}
 lr: 1.0e-4

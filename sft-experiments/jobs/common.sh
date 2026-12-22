@@ -12,14 +12,13 @@ source "$VENV/bin/activate"
 cd "$SFT_ROOT"
 mkdir -p "$RUNS"
 
-# Node-local weights are private to this job and removed when it ends (the disk is shared).
-LOCAL_WEIGHTS=${TMPDIR:-/tmp}/sft-weights-${SLURM_JOB_ID:-$$}
-trap 'rm -rf "$LOCAL_WEIGHTS"' EXIT
+# Nothing is written to the nodes' own disks: they are shared and can be full (job 3060512,
+# 2026-12-22). Weights are read from scratch, once per run, and temp files go there too.
+export TMPDIR=$SFT_BASE/tmp
+mkdir -p "$TMPDIR"
 
-# copy_local FILE: copy a staged file to node-local NVMe ($TMPDIR) once per job; prints path
-copy_local() {
-    local src=$1 dst=$LOCAL_WEIGHTS/$(basename "$1")
-    mkdir -p "$(dirname "$dst")"
-    [ -f "$dst" ] || cp "$src" "$dst"
-    echo "$dst"
+# need FILE...: stop the job now if a staged file is missing
+need() {
+    local f
+    for f in "$@"; do [ -r "$f" ] || { echo "ERROR: cannot read $f" >&2; exit 1; }; done
 }

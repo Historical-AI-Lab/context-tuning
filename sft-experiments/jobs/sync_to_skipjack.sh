@@ -19,12 +19,13 @@ printf '{"commit": "%s", "dirty": %s, "talkie_commit": "%s", "synced": "%s"}\n' 
     "$(date +%Y-%m-%dT%H:%M:%S)" > "$SFT/SOURCE.json"
 EX=(--exclude .git --exclude .venv --exclude __pycache__ --exclude .pytest_cache
     --exclude .DS_Store --exclude runs/ --exclude instances.csv)
-# One login for both copies, and give up instead of hanging: a dead connection is dropped after
-# ~45 s, a silent transfer after 60 s. Re-running continues; finished files are not re-sent.
+# One login for both copies. Unthrottled uploads froze twice (2026-12-21) with replies still
+# arriving, so the timeouts below did not fire; the same copy at 200 KB/s went through. If the
+# progress line stops for a minute, press Ctrl-C and re-run: finished files are not re-sent.
 SSH="ssh -o ControlMaster=auto -o ControlPath=~/.ssh/sft-%C -o ControlPersist=120
      -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -o IPQoS=none"
 SSH=$(echo $SSH)
-OPTS=(-av --partial --timeout=60 --progress -e "$SSH")
+OPTS=(-av --partial --timeout=60 --bwlimit=200 --progress -e "$SSH")
 trap '[ $? -eq 0 ] && echo "ALL COPIED" || echo "INCOMPLETE: run the same command again" >&2
       $SSH -O exit "$HOST" 2>/dev/null || true' EXIT
 rsync "${OPTS[@]}" "${EX[@]}" "$@" --rsync-path="mkdir -p $REMOTE/context-tuning/sft-experiments && rsync" \

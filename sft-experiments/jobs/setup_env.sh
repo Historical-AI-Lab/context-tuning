@@ -4,6 +4,7 @@ set -euo pipefail
 SFT_BASE=${SFT_BASE:-$HOME/scratch_ssci-tunder/tunder}
 VENV=${VENV:-$SFT_BASE/envs/sft}
 TALKIE_SRC=${TALKIE_SRC:-$SFT_BASE/talkie}
+export PATH="$HOME/.local/bin:$PATH"        # where the uv installer puts it
 command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
 uv venv --python 3.12 "$VENV"
 source "$VENV/bin/activate"
