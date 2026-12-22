@@ -1,6 +1,7 @@
 # Skipjack jobs
 
 The only cluster-specific code. Paths and Slurm settings are in `common.sh`.
+Everything on Skipjack lives under `~/scratch_ssci-tunder/tunder/`.
 
 ## Once
 
@@ -11,8 +12,8 @@ The only cluster-specific code. Paths and Slurm settings are in `common.sh`.
    ```
    It also writes `SOURCE.json` (the commit ids, and whether tracked files had uncommitted
    edits), which every run manifest records. Run it again after any code change.
-2. On the login node: `bash ~/context-tuning/sft-experiments/jobs/setup_env.sh`
-3. `sbatch ~/context-tuning/sft-experiments/jobs/stage_weights.sbatch`
+2. On the login node: `bash ~/scratch_ssci-tunder/tunder/context-tuning/sft-experiments/jobs/setup_env.sh`
+3. `sbatch ~/scratch_ssci-tunder/tunder/context-tuning/sft-experiments/jobs/stage_weights.sbatch`
    This downloads the three models into scratch, writes the bf16 safetensors and records
    SHA256s.
 
@@ -27,6 +28,6 @@ The only cluster-specific code. Paths and Slurm settings are in `common.sh`.
 - `sbatch jobs/lora_pack.sbatch jobs/runs_pilot.txt`
 - `sbatch jobs/lora_pack.sbatch jobs/runs_matrix.txt`, after the pilot fixes epochs and LR
 
-Re-submitting a list resumes unfinished runs. Outputs go to `~/scratch_ssci-tunder/sft-runs/`.
+Re-submitting a list resumes unfinished runs. Outputs go to `~/scratch_ssci-tunder/tunder/sft-runs/`.
 Copy `manifest.json`, `train_log.jsonl` and `eval/` back into the repo; leave the adapters in
 scratch.

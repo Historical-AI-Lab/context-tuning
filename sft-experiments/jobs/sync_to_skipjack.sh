@@ -3,6 +3,7 @@
 #   bash sft-experiments/jobs/sync_to_skipjack.sh USER@LOGIN-HOST [extra rsync args, e.g. -n]
 # Nothing is ever deleted on the far side.
 set -euo pipefail
+REMOTE=${REMOTE:-scratch_ssci-tunder/tunder}      # relative to the Skipjack home directory
 HOST=${1:?usage: sync_to_skipjack.sh USER@LOGIN-HOST [rsync args]}
 shift
 SFT=$(cd "$(dirname "$0")/.." && pwd)
@@ -18,6 +19,14 @@ printf '{"commit": "%s", "dirty": %s, "talkie_commit": "%s", "synced": "%s"}\n' 
     "$(date +%Y-%m-%dT%H:%M:%S)" > "$SFT/SOURCE.json"
 EX=(--exclude .git --exclude .venv --exclude __pycache__ --exclude .pytest_cache
     --exclude .DS_Store --exclude runs/ --exclude instances.csv)
-rsync -av "${EX[@]}" "$@" --rsync-path="mkdir -p context-tuning/sft-experiments && rsync" \
-    "$SFT/" "$HOST:context-tuning/sft-experiments/"
-rsync -av "${EX[@]}" "$@" --rsync-path="mkdir -p talkie && rsync" "$TALKIE/" "$HOST:talkie/"
+# One login for both copies, and give up instead of hanging: a dead connection is dropped after
+# ~45 s, a silent transfer after 60 s. Re-running continues; finished files are not re-sent.
+SSH="ssh -o ControlMaster=auto -o ControlPath=~/.ssh/sft-%C -o ControlPersist=120
+     -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -o IPQoS=none"
+SSH=$(echo $SSH)
+OPTS=(-av --partial --timeout=60 --progress -e "$SSH")
+trap '[ $? -eq 0 ] && echo "ALL COPIED" || echo "INCOMPLETE: run the same command again" >&2
+      $SSH -O exit "$HOST" 2>/dev/null || true' EXIT
+rsync "${OPTS[@]}" "${EX[@]}" "$@" --rsync-path="mkdir -p $REMOTE/context-tuning/sft-experiments && rsync" \
+    "$SFT/" "$HOST:$REMOTE/context-tuning/sft-experiments/"
+rsync "${OPTS[@]}" "${EX[@]}" "$@" --rsync-path="mkdir -p $REMOTE/talkie && rsync" "$TALKIE/" "$HOST:$REMOTE/talkie/"

@@ -281,7 +281,7 @@ unit tests and, if needed, baseline scoring. Job scripts are the only Skipjack-s
 code.
 
 **Setup on Skipjack:**
-1. stage the base weights once in scratch (`~/scratch_ssci-tunder/`):
+1. stage the base weights once in scratch (`~/scratch_ssci-tunder/tunder/`, the directory the user works in):
    - `talkie-lm/talkie-1930-13b-base` `final.ckpt`, the reference for the parity tests;
    - `xiaoningwang/talkie-1930-13b-base-hf`, for full fine-tuning;
    - `xiaoningwang/talkie-web-13b-base-hf`, for the D8 baseline;

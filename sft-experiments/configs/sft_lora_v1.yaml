@@ -15,6 +15,6 @@ grad_checkpoint: true
 max_seq_len: 1024
 eval_every_epoch: true
 eval_e2: true
-checkpoint: ~/scratch_ssci-tunder/talkie/talkie-1930-13b-base-bf16.safetensors
-vocab: ~/scratch_ssci-tunder/talkie/vocab.txt
-out_root: ~/scratch_ssci-tunder/sft-runs
+checkpoint: ~/scratch_ssci-tunder/tunder/talkie-weights/talkie-1930-13b-base-bf16.safetensors
+vocab: ~/scratch_ssci-tunder/tunder/talkie-weights/vocab.txt
+out_root: ~/scratch_ssci-tunder/tunder/sft-runs

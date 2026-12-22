@@ -12,7 +12,7 @@
 # (Uses a GPU slot only because no CPU partition is known; the GPU sits idle.)
 set -euo pipefail
 # Slurm runs a spooled copy of this script, so find common.sh through SFT_ROOT
-source "${SFT_ROOT:-$HOME/context-tuning/sft-experiments}/jobs/common.sh"
+source "${SFT_ROOT:-$HOME/scratch_ssci-tunder/tunder/context-tuning/sft-experiments}/jobs/common.sh"
 export HF_HUB_OFFLINE=0
 mkdir -p "$WEIGHTS"
 python - <<'PY'

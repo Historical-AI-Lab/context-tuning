@@ -11,7 +11,7 @@
 # D8: E1 + E2 for the three baselines, one GPU each, in parallel.
 set -euo pipefail
 # Slurm runs a spooled copy of this script, so find common.sh through SFT_ROOT
-source "${SFT_ROOT:-$HOME/context-tuning/sft-experiments}/jobs/common.sh"
+source "${SFT_ROOT:-$HOME/scratch_ssci-tunder/tunder/context-tuning/sft-experiments}/jobs/common.sh"
 declare -A CKPT=([talkie-1930-13b-base]=final.ckpt [talkie-1930-13b-it]=rl-refined.pt
                  [talkie-web-13b-base]=base.ckpt)
 i=0

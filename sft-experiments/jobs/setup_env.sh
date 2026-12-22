@@ -1,8 +1,9 @@
 #!/bin/bash
 # Run once on the Skipjack login node: make the Python environment.
 set -euo pipefail
-VENV=${VENV:-$HOME/envs/sft}
-TALKIE_SRC=${TALKIE_SRC:-$HOME/talkie}
+SFT_BASE=${SFT_BASE:-$HOME/scratch_ssci-tunder/tunder}
+VENV=${VENV:-$SFT_BASE/envs/sft}
+TALKIE_SRC=${TALKIE_SRC:-$SFT_BASE/talkie}
 command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
 uv venv --python 3.12 "$VENV"
 source "$VENV/bin/activate"
