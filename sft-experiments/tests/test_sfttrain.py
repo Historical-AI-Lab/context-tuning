@@ -340,6 +340,95 @@ def test_dev_scoring_matches_pilot_evaluation(tmp_path, tok, df, tiny, monkeypat
         pd.testing.assert_frame_equal(a, b)
 
 
+@pytest.fixture
+def token_runs(tmp_path, tok, df, monkeypatch):
+    """A base and two adapters scored as the first pilot was (no token files), on a few dev rows."""
+    from sfttrain import rescore as RS
+    from sfttrain.train import evaluate, save_adapter
+    ids = sorted(df[df.spec_id.isin(S.load_dev_slice()) & df.date_phrasing.notna()].spec_id)[:12]
+    monkeypatch.setattr(S, "load_dev_slice", lambda: set(ids))
+    monkeypatch.setattr(D, "load_tokenizer", lambda *a, **k: tok)
+    monkeypatch.setattr(RS, "load_model", lambda *a, **k: M.tiny_model(seed=0))
+    cfg = _cfg(tmp_path, pilot=True)
+    rows = df[df.spec_id.isin(ids)]
+    quiet = dict(log=lambda *_: None)
+    base, run = tmp_path / "base", tmp_path / "pilot-x"
+    evaluate(M.tiny_model(seed=0), tok, cfg, rows, base, "cpu", df, **quiet)
+    m = M.tiny_model(seed=0)
+    M.apply_lora(m, **cfg["lora"])
+    for e in (1, 2):
+        torch.manual_seed(e)
+        with torch.no_grad():
+            for p in M.lora_parameters(m):
+                p.normal_(0, 0.02)
+        save_adapter(m, run / "ckpt" / f"epoch{e}.safetensors", cfg)
+        evaluate(m, tok, cfg, rows, run / "eval" / f"epoch{e}", "cpu", df, **quiet)
+    (run / "manifest.json").write_text('{"eval_on": "dev_slice"}')
+    outs = [base, run / "eval/epoch1", run / "eval/epoch2"]
+    args = ["--checkpoint", "x", "--device", "cpu", "--base-out", str(base), str(run)]
+    return outs, args, rows
+
+
+def test_tokens_sum_to_scores(token_runs, tok, df):
+    outs, _, rows = token_runs
+    ans = rows.set_index("spec_id").answer
+    for out in outs:
+        for w in ("e1", "e2"):
+            t = pd.read_parquet(out / f"{w}_tokens.parquet")
+            s = pd.read_parquet(out / f"{w}_scores.parquet").set_index("key")
+            g = t.assign(key=t.key.astype(str)).groupby("key")
+            assert set(g.groups) == set(s.index)
+            pd.testing.assert_series_equal(g.logprob.sum().astype(float), s.logprob.loc[list(g.groups)],
+                                           check_names=False, check_exact=False, atol=1e-3)
+            assert (g.size() == s.n_tokens.loc[list(g.groups)]).all()
+            for k, x in g:
+                assert list(x.pos) == list(range(len(x))) and x.token_id.iloc[-1] == tok.eot_token
+                assert tok.decode(list(x.token_id[:-1])) == " " + ans[k.split("/")[0]]
+
+
+def test_rescore_reproduces_training_time_tokens(token_runs, capsys):
+    from sfttrain import rescore as RS
+    outs, args, _ = token_runs
+    files = [o / f"{w}_tokens.parquet" for o in outs for w in ("e1", "e2")]
+    want = [pd.read_parquet(f) for f in files]
+    scores = [(o / "e1_scores.parquet").read_bytes() for o in outs]
+    for f in files:
+        f.unlink()
+    assert RS.main(args) == 0
+    for f, w in zip(files, want):
+        pd.testing.assert_frame_equal(pd.read_parquet(f), w, atol=1e-5, check_exact=False)
+    assert scores == [(o / "e1_scores.parquet").read_bytes() for o in outs]
+    assert RS.main(args) == 0 and "to score: 0 adapters" in capsys.readouterr().out
+    # a score on file that the model does not reproduce: nothing written, and the job fails
+    s = pd.read_parquet(outs[2] / "e1_scores.parquet")
+    s.loc[0, "logprob"] += 5
+    s.to_parquet(outs[2] / "e1_scores.parquet")
+    files[4].unlink()
+    files[5].unlink()
+    assert RS.main(args) == 1 and not files[4].exists() and not files[5].exists()
+
+
+def test_token_analysis_finds_planted_gains(token_runs, df):
+    """Give the 'tuned' model a known gain on the end marker, the opening and dated questions."""
+    sys.path.insert(0, str(HERE / "analysis"))
+    import token_gains as TG
+    base, d, _ = token_runs[0]
+    for w in ("e1", "e2"):
+        t = pd.read_parquet(base / f"{w}_tokens.parquet")
+        end = t.pos == t.groupby("key", observed=True).pos.transform("max")
+        t["logprob"] += 6.0 * end + 0.5 * ((t.pos < 4) & ~end)
+        if w == "e2":                        # wrong dates cost 0.1 more on body tokens only
+            t["logprob"] -= 0.1 * (t.key.astype(str).str.contains("/p") & (t.pos >= 4) & ~end)
+        t.to_parquet(d / f"{w}_tokens.parquet")
+    author = df.set_index("spec_id").author_group
+    m, a = TG.report(d, base, 4, author)
+    g = TG.gains(m, ("part", TG.PARTS)).set_index("part")
+    assert g["gain/answer"].tolist() == pytest.approx([2.0, 0.0, 6.0], abs=1e-3)
+    assert g.share.sum() == pytest.approx(1)
+    extra = (a.date - a.date_base).groupby(a.part).mean()
+    assert extra[TG.PARTS].tolist() == pytest.approx([0, 0.1, 0], abs=1e-3)
+
+
 def test_eval_scoring_rows_unchanged(df):
     rows, var = SC.scoring_rows("eval", df, V.OUT)
     assert (rows.split == "eval").all() and len(rows) == (df.split == "eval").sum()

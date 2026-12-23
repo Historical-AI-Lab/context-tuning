@@ -195,20 +195,26 @@ def test_save_evaluate_and_redo(tmp_path, vocab):
     """The saved bf16 file, loaded alone, scores as the sharded model did in training; a lost
     last evaluation is redone from that file; a finished run does nothing."""
     out = str(tmp_path / "a")
-    kw = dict(out=out, compute_dtype="bfloat16", save_models="all")
+    kw = dict(out=out, compute_dtype="bfloat16", save_models="all", save_state=False)
     launch(tmp_path, 2, [kw], vocab=vocab)
     d = run_dir(out)
+    assert not (d / "state").exists() and not (d / "state.json").exists()
     assert json.loads((d / "manifest.json").read_text())["world_size"] == 2
     tok, df = D.load_tokenizer(vocab), small_df()
     ex = D.examples_from_frame(df[df.split == "eval"], tok)
     for e in (1, 2):
         m = M.build_model(M.read_state_dict(d / "ckpt" / f"epoch{e}.safetensors"),
                           config=M.tiny_config(), max_seq_len=1024)
-        alone = SC.score_examples(SC.talkie_logprob_fn(m), ex, tok.eot_token, max_tokens=600)
+        t = []
+        alone = SC.score_examples(SC.talkie_logprob_fn(m), ex, tok.eot_token, max_tokens=600,
+                                  tokens=t)
         got = pd.read_parquet(d / "eval" / f"epoch{e}" / "e1_scores.parquet")
         assert list(got.key) == list(alone.key) and len(got) == N_EVAL
         assert list(got.n_tokens) == list(alone.n_tokens)
         assert got.logprob.to_numpy() == pytest.approx(alone.logprob.to_numpy(), rel=1e-4)
+        toks, want = pd.read_parquet(d / "eval" / f"epoch{e}" / "e1_tokens.parquet"), SC.token_frame(t)
+        assert list(toks.key) == list(want.key) and list(toks.token_id) == list(want.token_id)
+        assert toks.logprob.to_numpy() == pytest.approx(want.logprob.to_numpy(), abs=1e-2)
     summ = d / "eval" / "epoch2" / "summary.json"
     want, n_steps = json.loads(summ.read_text()), len(losses(d))
     summ.unlink()
@@ -223,6 +229,22 @@ def test_half_written_state_is_not_used(tmp_path, vocab):
     launch(tmp_path, 2, [dict(out=out, stop_after_steps=2)], vocab=vocab)
     (run_dir(out) / "state.json").write_text(json.dumps({"valid": False}))
     assert "resumed" not in launch(tmp_path, 2, [dict(out=out, stop_after_steps=1)], vocab=vocab)
+    assert len(losses(run_dir(out))) == 1        # the log of the abandoned attempt is replaced
+
+
+def test_no_state_flag(tmp_path, monkeypatch):
+    """--no-state reaches the config, and does not change the run's identity."""
+    from sfttrain import train_fsdp as F
+    got = []
+    monkeypatch.setattr(F, "init_processes", lambda *a: None)
+    monkeypatch.setattr(F, "train", lambda cfg: got.append(cfg))
+    monkeypatch.setattr(F, "rank", lambda: 1)
+    monkeypatch.setattr(F.dist, "destroy_process_group", lambda: None)
+    args = [str(HERE / "configs/sft_full_v1.yaml"), "--set", "full", "--q", "1", "--seed", "0"]
+    F.main(args)
+    F.main(args + ["--no-state"])
+    assert [c["save_state"] for c in got] == [True, False]
+    assert F.run_id(got[0]) == F.run_id(got[1])
 
 
 def test_first_loss_equals_lora(tmp_path, vocab):

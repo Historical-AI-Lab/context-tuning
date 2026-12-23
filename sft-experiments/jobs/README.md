@@ -26,11 +26,19 @@ Everything on Skipjack lives under `~/scratch_ssci-tunder/tunder/`.
 
 ## Runs
 
+**Ask for one GPU at a time unless a run needs more.** Submit independent runs as an array of
+one-GPU jobs with a short time limit, like `pilot_1epoch_array.sbatch`. On 2026-12-22 four
+tasks in one 4-GPU job were given a start two days away; as an array, the same evening.
+
 - `sbatch jobs/lora_pack.sbatch jobs/runs_pilot.txt`
 - `sbatch jobs/pilot_1epoch.sbatch`: the untouched base scored on the dev slice, beside
   one-epoch LoRA at three learning rates (4 GPUs, one task each)
   - `sbatch jobs/pilot_1epoch_array.sbatch`: the same four tasks as separate one-GPU jobs,
     which start sooner when the queue is full. Use one version or the other, never both.
+- `sbatch jobs/rescore_tokens.sbatch`: per-token scores for the base and the LoRA pilot
+  checkpoints, which were scored before token scores were kept (1 GPU, no training)
+- `sbatch jobs/full_ft_array.sbatch jobs/runs_full_pilot.txt`: the full fine-tuning pilot, one
+  2-GPU job per line of the list, with no resume state (about 27 GB per run). Prefer this.
 - `sbatch jobs/full_ft.sbatch jobs/runs_full_pilot.txt`, after `full_ft_test` passes: one run
   after another, each over all the job's GPUs (4 by default, 2 is enough)
 - `sbatch jobs/lora_pack.sbatch jobs/runs_matrix.txt`, after the pilot fixes epochs and LR

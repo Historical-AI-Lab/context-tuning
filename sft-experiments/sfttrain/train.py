@@ -7,7 +7,8 @@ A run directory runs/<set>-q<q>-s<seed>-<hash>/ holds:
   train_log.jsonl          one line per optimizer step
   ckpt/epoch<k>.safetensors (+ .json)   adapter weights at the end of every epoch
   state.pt                 optimizer, scheduler, RNG and step counter, for exact resumption
-  eval/epoch<k>/           E1 (and E2) scores on the dev slice (pilot) or eval split
+  eval/epoch<k>/           E1 (and E2) scores, per answer and per token, on the dev slice
+                           (pilot) or eval split
 
 Re-running the same command resumes from state.pt. The data order of every epoch is a
 function of (seed, epoch) alone, so a resumed run skips the steps already taken and
@@ -295,10 +296,12 @@ def evaluate(model, tok, cfg, ev_rows, out: Path, device, df, log=print, fn=None
     model.eval()
     fn = fn or SC.talkie_logprob_fn(model)
     ex = D.examples_from_frame(ev_rows, tok, cfg["format"], meta_cols=SC.META)
-    e1 = SC.score_examples(fn, ex, tok.eot_token, device, cfg["eval_max_tokens"])
+    t1, t2 = [], []
+    e1 = SC.score_examples(fn, ex, tok.eot_token, device, cfg["eval_max_tokens"], t1)
     if write:
         out.mkdir(parents=True, exist_ok=True)
         e1.to_parquet(out / "e1_scores.parquet")
+        SC.save_tokens(t1, out / "e1_tokens.parquet")
     summary = {"e1": SC.summarize(e1).iloc[0].to_dict()}
     if cfg["eval_e2"]:
         if cfg.get("pilot"):
@@ -306,9 +309,10 @@ def evaluate(model, tok, cfg, ev_rows, out: Path, device, df, log=print, fn=None
         else:
             var = __import__("pandas").read_parquet(cfg.get("variants", V.OUT))
         e2 = SC.score_e2(fn, tok, cfg["format"], tok.eot_token, var, device,
-                         cfg["eval_max_tokens"])
+                         cfg["eval_max_tokens"], t2)
         if write:
             e2.to_parquet(out / "e2_scores.parquet")
+            SC.save_tokens(t2, out / "e2_tokens.parquet")
         summary["e2_mean_delta_per_char"] = float(SC.deltas(e2).delta_per_char.mean())
     if write:
         (out / "summary.json").write_text(json.dumps(summary, indent=2, default=float))

@@ -482,3 +482,82 @@ over authors; year and decade swaps only.
 - **Queue (2026-12-22):** the 4-GPU job was estimated to start on 12-24, because it needs four
   free GPUs on one node, and nearly all were busy. `jobs/pilot_1epoch_array.sbatch` runs the
   same tasks as four one-GPU jobs (8 CPUs, 80 GB, 59 minutes each).
+- **Rule from this (Ted):** don't ask for several GPUs at once unless a run needs them. The array's
+  estimated start was 19:59 the same evening, against 12-24 13:09 for the 4-GPU job. So the
+  LoRA matrix should be a one-GPU array, not `lora_pack.sbatch` on 8 GPUs. Full fine-tuning
+  does need at least 2 GPUs on one node.
+
+## 2026-12-22: Base vs LoRA on the same dev questions; true one-epoch runs
+
+Array job 3103826, tasks 0-2 (task 3, LR 2e-4, still queued). Script:
+`analysis/pilot_before_after.py`. Paired by question; 95% bootstraps over authors; one seed;
+nats per 100 characters.
+
+| | NLL | Date effect | Slope per 20 yr |
+|---|---|---|---|
+| Base | 50.17 | 0.28 [0.23, 0.34] | 0.16 [0.12, 0.19] |
+| LoRA 5e-5, one epoch | 46.86 | 0.73 | base + 0.24 [0.18, 0.30] |
+| LoRA 1e-4, one epoch | 46.79 | 0.74 | base + 0.24 [0.19, 0.30] |
+| LoRA 1e-4, epoch 1 of 3 | 46.78 | 0.78 | base + 0.28 [0.21, 0.34] |
+
+- **LoRA predicts held-out answers better:** NLL falls 3.38 [3.15, 3.63] (6.7%), on all 418.
+- **But most of that looks like a fixed gain per answer**, about 16 of 19 nats at epoch 1 whatever
+  the length (regression of gain on length). This suggests format, openings and the end marker
+  rather than better prose throughout. Untested: we save no per-token scores.
+- **Overfitting eats the length-proportional part first:** at 1e-4 it goes 0.61, -0.29, -1.99 per
+  100 characters over epochs 1-3, while the fixed part barely moves (15.9, 15.3, 13.7).
+- **The date effect rises 2.6-fold** (+0.45 [0.36, 0.56]), at every distance: 0.12 -> 0.27,
+  0.28 -> 0.75, 0.43 -> 1.16, 0.61 -> 1.58. Same without answers that contain dates.
+- It comes from gaining less under wrong dates, not from getting worse: answers gain 4.4 under
+  the true date and 3.4 when it is 80 years off.
+- **Dates too early now matter:** 0.11 -> 0.89; too late: 0.43 -> 0.60. The base's lopsidedness
+  has reversed.
+- True date vs no date (61 questions): base -0.02 [-0.22, 0.21], LoRA 0.26 [0.12, 0.43].
+- **A true one-epoch run is no better than epoch 1 of three:** at 1e-4, NLL differs by 0.006
+  [-0.025, 0.035], and the date effect is slightly smaller (-0.05 [-0.07, -0.03]).
+- 1e-4 beats 5e-5 by 0.08 [0.06, 0.09]: consistent but tiny.
+- `date_effect.py` now skips one-epoch runs, which it would have confused with epoch 1 of three.
+- **2026-12-23, confirmed (Ted):** same number of epochs at every curve size (D5 stands). For this
+  study we don't need to separate "too little data" from "too little training" at small sizes.
+
+## 2026-12-23: 2e-4 one-epoch run; full fine-tuning test on GPUs
+
+- **LoRA 2e-4, one epoch** (job 3103826, task 3): NLL 3.42 [3.18, 3.68] below base, date effect 0.77.
+  The best of the three one-epoch runs, by a very small margin (`pilot_before_after.py` prints the
+  paired differences). It is at the top of the range we tried, so the best rate may be higher.
+- **Correction to 2026-12-22:** a true one-epoch run *is* slightly better than epoch 1 of three at
+  2e-4 (NLL -0.10 [-0.13, -0.06]); at 1e-4 they tie, and at 5e-5 it is slightly worse (+0.05).
+  At every rate its date effect is slightly smaller (-0.02 to -0.06).
+- **Full fine-tuning works on the real model** (job 3114920, 2 B200s, 9 of 9 tests passed): 20
+  steps, stopped at step 6 and resumed there; the saved model scores as it did in training. Loss
+  2.31 -> 0.015 on 64 examples, i.e. it memorizes them, as a tiny set should allow. Its eval scores
+  (32 questions, 64 training pairs) say nothing about LoRA vs full.
+- Peak memory 112.5 GB per GPU of about 179, so **2 GPUs are enough**. The two are joined by NVLink
+  (NV18). Steps took 4-7 s, so a 3-epoch pilot run (744 steps) should take roughly 1-1.5 hours of
+  training on 2 GPUs.
+
+## 2026-12-23: Per-token scores (built, rescoring job not yet run)
+
+- **Why:** about 16 of LoRA's 19 nats of gain per answer don't depend on the answer's length, which
+  suggests the end marker and opening words. Ted agreed to test this before the full-FT pilot, which
+  keeps only its final model.
+- **Saved:** every answer token's log-prob, in `e1_tokens.parquet` and `e2_tokens.parquet` beside
+  the per-answer scores (key, pos, token_id, logprob). Both trainers and `score.py` now do this.
+  They sum to the answer's score.
+- **Older models:** `sfttrain/rescore.py` (`jobs/rescore_tokens.sbatch`, 1 GPU) scores the base and
+  the 12 saved LoRA pilot checkpoints again. It refuses to write tokens for a model that doesn't
+  reproduce the scores on file to within 0.5 nats per answer, and leaves those scores untouched.
+- **Analysis** (`analysis/token_gains.py`): opening / body / end marker, which sum to the total, and
+  finer position bins, for both the gain over base and the date effect. The opening's length is
+  provisionally 10 tokens; fix it from the dev slice, then leave it alone for the eval set. Gains by
+  token type are exploratory only.
+
+## 2026-12-23: Full fine-tuning pilot as three 2-GPU jobs (prepared, not yet run)
+
+- `jobs/full_ft_array.sbatch` runs each line of `runs_full_pilot.txt` (LR 1e-5, 5e-6, 2e-5) as its
+  own 2-GPU job, instead of one 4-GPU job for all three. The GPU test showed 2 are enough.
+- Three epochs, evaluated after each, so it can be compared with the 3-epoch LoRA runs epoch by
+  epoch. Token scores are saved every epoch; the model itself only at the end.
+- **No resume state** (`--no-state`, new): it would have been ~160 GB per run for a run of 1-2
+  hours. An interrupted run starts over. Each run leaves about 27 GB.
+- Fixed: a full-FT run that starts over now replaces its old training log instead of adding to it.

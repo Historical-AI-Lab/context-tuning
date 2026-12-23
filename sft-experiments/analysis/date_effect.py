@@ -58,6 +58,7 @@ if __name__ == "__main__":
     R = {}
     for mf in glob.glob(str(H/"runs/pilot-*/manifest.json")):
         c = json.load(open(mf))["config"]
+        if c["epochs"] != 3: continue        # one-epoch runs: see pilot_before_after.py
         for e in (1,2,3): R[c["lr"],e] = Path(mf).parent/"eval"/f"epoch{e}"
     print("\n===== LoRA pilot (dev slice)")
     ref = pd.read_parquet(R[1e-4,1]/"e1_scores.parquet").set_index("key")

@@ -6,6 +6,11 @@ and the character count beside it. Per-token means are only comparable between m
 share a tokenizer; per-character values (and Δ per answer) are comparable across all three
 baselines, since Talkie-web has a different vocabulary.
 
+Every answer token's log-probability is kept too, in e1_tokens.parquet and e2_tokens.parquet
+beside the per-answer scores: one row per token (key, pos, token_id, logprob), pos counting
+from 0 at the first answer token, and the last row of each answer being the end marker. They
+sum to the answer's score. analysis/token_gains.py groups them.
+
 A model enters through a `logprob_fn(input_ids, targets) -> flat logprobs` callable, so the
 Talkie wrapper and the HF-port wrapper are scored by the same code.
 
@@ -44,17 +49,39 @@ def talkie_logprob_fn(model) -> LogprobFn:
 
 @torch.no_grad()
 def score_examples(logprob_fn: LogprobFn, examples: list[D.Example], pad_id: int,
-                   device="cpu", max_tokens: int = 16384) -> pd.DataFrame:
+                   device="cpu", max_tokens: int = 16384,
+                   tokens: list | None = None) -> pd.DataFrame:
+    """One row per answer. If a list is passed as `tokens`, (key, token ids, log-probs) of
+    every answer is appended to it, for save_tokens."""
     rows = []
     for batch in D.length_batches(examples, max_tokens):
         b = D.collate(batch, pad_id)
         vals = logprob_fn(b.input_ids.to(device), b.targets.to(device)).float().cpu()
         sums, counts = per_row_sums(vals, b.targets)
+        i = 0
         for e, s, c in zip(batch, sums, counts):
             assert c == e.n_target, (e.key, c, e.n_target)
+            if tokens is not None:
+                tokens.append((e.key, e.ids[e.n_prompt:], vals[i:i + c].numpy()))
+            i += c
             rows.append({"key": e.key, "logprob": s, "n_tokens": c,
                          "n_chars": e.n_answer_chars, **e.meta})
     return pd.DataFrame(rows).sort_values("key").reset_index(drop=True)
+
+
+def token_frame(tokens: list) -> pd.DataFrame:
+    """Long table of score_examples' `tokens`, sorted by key and position."""
+    tokens = sorted(tokens, key=lambda t: t[0])
+    n = [len(ids) for _, ids, _ in tokens]
+    return pd.DataFrame({
+        "key": pd.Categorical(np.repeat([k for k, _, _ in tokens], n)),
+        "pos": np.concatenate([np.arange(c, dtype=np.int16) for c in n]),
+        "token_id": np.concatenate([np.asarray(ids, dtype=np.int32) for _, ids, _ in tokens]),
+        "logprob": np.concatenate([np.asarray(lp, dtype=np.float32) for _, _, lp in tokens])})
+
+
+def save_tokens(tokens: list, path: Path) -> None:
+    token_frame(tokens).to_parquet(path, index=False)
 
 
 def summarize(scores: pd.DataFrame, by: str | list | None = None) -> pd.DataFrame:
@@ -98,22 +125,23 @@ def scoring_rows(on: str, df: pd.DataFrame, variants_path=None, limit: int | Non
     return rows, var
 
 
-def score_e1(logprob_fn, tok, fmt, pad_id, device="cpu", df=None, max_tokens=16384):
+def score_e1(logprob_fn, tok, fmt, pad_id, device="cpu", df=None, max_tokens=16384,
+             tokens=None):
     """Score the rows of `df` as given (default: the eval split)."""
     ev = eval_frame() if df is None else df
     ex = D.examples_from_frame(ev, tok, fmt, meta_cols=META)
-    return score_examples(logprob_fn, ex, pad_id, device, max_tokens)
+    return score_examples(logprob_fn, ex, pad_id, device, max_tokens, tokens)
 
 
 def score_e2(logprob_fn, tok, fmt, pad_id, variants: pd.DataFrame, device="cpu",
-             max_tokens=16384):
+             max_tokens=16384, tokens=None):
     """Score every row of eval_variants_date_v1 (one row per item x variant, including the
     'true' variant). Keys are spec_id/variant."""
     v = variants.assign(key=variants.spec_id.astype(str) + "/" + variants.variant)
     ex = D.examples_from_frame(v, tok, fmt, question_col="question", key_col="key",
                                meta_cols=("spec_id", "variant", "supplied_period",
                                           "actual_period", "shift_kind"))
-    return score_examples(logprob_fn, ex, pad_id, device, max_tokens)
+    return score_examples(logprob_fn, ex, pad_id, device, max_tokens, tokens)
 
 
 def deltas(e2_scores: pd.DataFrame) -> pd.DataFrame:
@@ -201,13 +229,16 @@ def main(argv=None):
 
     df = D.load_instances()
     ev, var = scoring_rows(a.on, df, a.variants, a.limit, e2=not a.no_e2)
-    e1 = score_e1(fn, tok, fmt, pad, a.device, df=ev, max_tokens=a.max_tokens)
+    t1, t2 = [], []
+    e1 = score_e1(fn, tok, fmt, pad, a.device, df=ev, max_tokens=a.max_tokens, tokens=t1)
     e1.to_parquet(out / "e1_scores.parquet")
+    save_tokens(t1, out / "e1_tokens.parquet")
     summary = {"model": a.model, "format": fmt, "scored_on": a.on,
                "checkpoint": str(ckpt), "e1": summarize(e1).iloc[0].to_dict()}
     if not a.no_e2:
-        e2 = score_e2(fn, tok, fmt, pad, var, a.device, max_tokens=a.max_tokens)
+        e2 = score_e2(fn, tok, fmt, pad, var, a.device, max_tokens=a.max_tokens, tokens=t2)
         e2.to_parquet(out / "e2_scores.parquet")
+        save_tokens(t2, out / "e2_tokens.parquet")
         d = deltas(e2)
         summary["e2_mean_delta_per_char"] = float(d.delta_per_char.mean())
     (out / "summary.json").write_text(json.dumps(summary, indent=2, default=float))

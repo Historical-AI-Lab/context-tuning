@@ -20,7 +20,7 @@ train.py, and:
   ckpt/epoch<k>.safetensors   the whole model in bf16 (26.5 GB), loadable by score.py; the
                               final epoch only, or every epoch with save_models: all
   state/ + state.json         sharded fp32 weights and optimizer (~160 GB), overwritten at the
-                              end of every epoch but the last
+                              end of every epoch but the last; not written with --no-state
 
 Re-running the same command resumes. state.json is marked invalid while state/ is being
 overwritten; a run killed in that window starts again from the beginning. Nothing is deleted.
@@ -329,7 +329,8 @@ def train(cfg: dict, state_dict=None, config=None, tok=None, df=None, log=print)
             "started": time.strftime("%Y-%m-%dT%H:%M:%S"),
         })
 
-    logf = open(run_dir / "train_log.jsonl", "a") if main_proc else None
+    # a run that starts over replaces the log of the attempt it repeats
+    logf = open(run_dir / "train_log.jsonl", "a" if step else "w") if main_proc else None
     net.train()
     for epoch in range(start_epoch, cfg["epochs"]):
         steps = D.step_batches(examples, cfg["batch_size"], cfg["micro_batch_size"],
@@ -399,6 +400,8 @@ def main(argv=None):
     ap.add_argument("--pilot", action="store_true", default=None)
     ap.add_argument("--epochs", type=int)
     ap.add_argument("--lr", type=float)
+    ap.add_argument("--no-state", dest="save_state", action="store_false", default=None,
+                    help="write no resume state (~160 GB): an interrupted run starts over")
     ap.add_argument("--checkpoint")
     ap.add_argument("--vocab")
     ap.add_argument("--out-root", dest="out_root")
