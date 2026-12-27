@@ -561,3 +561,47 @@ nats per 100 characters.
 - **No resume state** (`--no-state`, new): it would have been ~160 GB per run for a run of 1-2
   hours. An interrupted run starts over. Each run leaves about 27 GB.
 - Fixed: a full-FT run that starts over now replaces its old training log instead of adding to it.
+
+## 2026-12-23: Full fine-tuning vs LoRA, and token scores (both jobs done)
+
+Jobs 3148879 (full FT, tasks 0-2) and 3148802 (rescoring; every model reproduced its scores to
+0.0001 nats). Same 7,906 training rows throughout. Dev slice, one seed; `analysis/ft_vs_lora.py`.
+
+NLL per 100 characters minus base (negative is better), by epoch of three:
+
+| | epoch 1 | epoch 2 | epoch 3 | date effect, epoch 1 |
+|---|---|---|---|---|
+| full FT 5e-6 | -3.14 | -1.37 | +1.37 | 0.75 |
+| full FT 1e-5 | -2.69 | +0.58 | +6.61 | 0.77 |
+| full FT 2e-5 | -1.40 | +3.37 | +13.43 | 0.79 |
+| LoRA 5e-5 | -3.36 | -2.91 | -2.12 | 0.75 |
+| LoRA 1e-4 | -3.39 | -2.39 | -0.42 | 0.78 |
+| LoRA 2e-4 | -3.33 | -1.21 | +3.54 | 0.84 |
+| LoRA 2e-4, one-epoch run | -3.42 | | | 0.77 |
+
+- **Best full FT (5e-6, epoch 1) vs best LoRA (2e-4, one-epoch run):** full FT is slightly worse, by
+  0.28 [0.24, 0.33] per 100 characters (about 8% of LoRA's gain); better on 24% of questions. Date
+  effect -0.03 [-0.06, 0.01], slope -0.00 [-0.02, 0.01]: no detectable difference.
+- **They agree question by question:** correlation 0.99 for the gain, 0.94 for the date effect. Two
+  LoRA learning rates correlate at 0.99 and 0.96.
+- **Limits:** full FT did best at the lowest rate tried and had no true one-epoch run, so it may be
+  under-tuned and the 0.28 gap may shrink. One seed: seed noise, which the plan's rule for D2
+  refers to, has not been measured. Compared at the full training size only.
+- **Overfitting:** full FT overfits faster. In every run the date effect keeps growing in later
+  epochs while NLL gets worse, so a bigger date effect alone is not a sign of a better model. Choose
+  epochs by NLL and report the two together.
+- **Recommendation (awaiting Ted):** LoRA for the matrix, 2e-4, one epoch.
+
+Token scores (`analysis/token_gains.py`), best LoRA vs base:
+
+- **Gain of 19.5 nats per answer:** end marker 26% (5.1 nats, one token), first 10 tokens 29%, body
+  45%. So over half comes from 11 of about 122 tokens, but the body gain is real: 0.079
+  [0.073, 0.086] nats per token.
+- **It fades with position:** 1.12 nats at token 1, 0.44 at 6-10, 0.20 at 11-20, 0.02 after 160. This
+  is why most of the gain looked independent of length; the end marker and opening are only
+  part of that (10.7 of the ~16 nats), and the early body supplies the rest.
+- **The date effect is not a formatting effect:** 84% of it is in the body, 16% in the opening, none
+  at the end marker. Per 100 body tokens it goes from 1.16 [0.95, 1.39] to 2.86 [2.48, 3.28].
+- **Opening length fixed at 10 tokens.** Gain per token halves right after it. Don't change it for
+  the eval set.
+- Best full FT has nearly the same profile: 31% opening, 42% body, 27% end marker.
