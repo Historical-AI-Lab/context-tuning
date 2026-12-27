@@ -1,7 +1,10 @@
 """Rows of instances.parquet -> tokenized training / scoring examples (phase2-plan.md §2).
 
 Formats (D1):
-  plain  <|endoftext|>Question: {q}\n\nAnswer: {a}<|endoftext|>   (base models, SFT models)
+  plain    <|endoftext|>Question: {q}\n\nAnswer: {a}<|endoftext|>   (pilot, baselines)
+  context  <|endoftext|>Context:\n\nQuestion:\n{q}\n\nAnswer:\n{a}<|endoftext|>
+           the main plan's layout (main-experimental-plan.md, "format") with an empty Context
+           header: Model H, whose context stays in the question's prose
   it     <|user|>{q}<|end|><|assistant|>{a}<|end|>                 (Talkie-IT baseline only)
 
 Loss falls on the answer tokens and the closing terminator only. Text is always encoded with
@@ -112,6 +115,9 @@ def render(question: str, answer: str, fmt: str = "plain") -> tuple[list, list]:
     if fmt == "plain":
         return ([("special", EOT), f"Question: {question}\n\nAnswer:"],
                 [f" {answer}", ("special", EOT)])
+    if fmt == "context":         # "\n" ends the prompt: BPE never joins it to the next word
+        return ([("special", EOT), f"Context:\n\nQuestion:\n{question}\n\nAnswer:\n"],
+                [answer, ("special", EOT)])
     if fmt == "it":
         return ([("special", IT_USER), question, ("special", IT_END), ("special", IT_ASSISTANT)],
                 [answer, ("special", IT_END)])

@@ -71,7 +71,7 @@ def load_config(path: str | Path | None, defaults: dict = DEFAULTS, **overrides)
 
 
 def run_id(cfg: dict) -> str:
-    tag = "pilot-" if cfg.get("pilot") else ""
+    tag = (f"{cfg['tag']}-" if cfg.get("tag") else "") + ("pilot-" if cfg.get("pilot") else "")
     keyed = {k: cfg[k] for k in sorted(cfg) if k not in ("out_root", "checkpoint", "vocab",
                                                          "device", "variants",
                                                          "stop_after_steps",
@@ -157,7 +157,8 @@ def save_adapter(model, path: Path, cfg: dict, extra: dict | None = None) -> Non
     from safetensors.torch import save_file
     path.parent.mkdir(parents=True, exist_ok=True)
     save_file(lora_state_dict(model), str(path))
-    meta = {"r": cfg["lora"]["r"], "alpha": cfg["lora"]["alpha"], **(extra or {})}
+    meta = {"r": cfg["lora"]["r"], "alpha": cfg["lora"]["alpha"],
+            "format": cfg.get("format", "plain"), **(extra or {})}
     path.with_suffix(".json").write_text(json.dumps(meta, indent=2))
 
 

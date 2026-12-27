@@ -4,7 +4,7 @@
 
 Reads the e1_tokens / e2_tokens files (sfttrain/score.py). Every answer splits into three parts
 that sum to its score: the opening (its first N tokens), the body, and the end marker (its last
-token). N should be fixed once from the dev slice, then used unchanged on the eval split.
+token). N was fixed from the dev slice; use it unchanged on the eval split.
 Token scores are conditional on the real words before them. Only models that share a tokenizer
 can be compared this way (the 1930 base and its fine-tunes, not Talkie-web).
 Intervals are 95% bootstraps over whole author groups."""
@@ -12,7 +12,7 @@ import argparse, json, sys
 from pathlib import Path
 import numpy as np, pandas as pd
 H = Path(__file__).resolve().parents[1]; sys.path[:0] = [str(H), str(H/"analysis")]
-OPENING = 10                     # provisional until chosen from the dev slice
+OPENING = 10                     # fixed 2026-12-23 from the dev slice; leave alone for the eval set
 EDGES = [0, 1, 2, 3, 5, 10, 20, 40, 80, 160, 10**6]
 PARTS = ["opening", "body", "end marker"]
 

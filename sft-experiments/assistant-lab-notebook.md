@@ -605,3 +605,27 @@ Token scores (`analysis/token_gains.py`), best LoRA vs base:
 - **Opening length fixed at 10 tokens.** Gain per token halves right after it. Don't change it for
   the eval set.
 - Best full FT has nearly the same profile: 31% opening, 42% body, 27% end marker.
+
+## 2026-12-27: Model H prepared (main plan, phase I)
+
+The main plan is now `../main-experimental-plan.md`. In it, LoRA on the naturalistic SFT set is
+**Model H**. Held-out cells and compositionality move to the structured dataset (phase II).
+
+- **Runs:** full set only, as 3 seeds at full size plus 1 seed each at 1/8, 1/4, 1/2
+  (`jobs/runs_model_h.txt`). This makes 6 runs, not 18; the restricted and matched sets are dropped.
+- **Settings** from the pilot: LoRA, LR 2e-4, one epoch (`configs/sft_lora_h.yaml`). Ted skipped
+  a dev run to confirm them after the layout change, which adds a few constant words.
+- **New layout, `context`:** `<|endoftext|>Context:\n\nQuestion:\n{q}\n\nAnswer:\n{a}<|endoftext|>`,
+  the main plan's layout with an empty Context header, since H's context stays in the question.
+  Otherwise B - H (RQ5), scored on structured prompts, would mix up how context is given with
+  unfamiliarity with the layout. Questions with `{date: ...}` headers stay as they are (Ted).
+  - The newline after "Answer:" is in the prompt; the answer's own tokens and the end marker
+    are scored. A test checks, for every row, that the split tokenizes exactly as the whole text.
+  - Adapters now record their layout, and `score.py --adapter` uses it; `--format` overrides.
+  - Pilot scores (layout `plain`) aren't directly comparable with H's.
+- **Base in H's layout:** task 0 of `jobs/model_h_array.sbatch` scores the untouched base on the
+  eval set in the new layout, so H can be paired with it. The eval-set baselines from 12-22 used
+  `plain`.
+- **Runs are tagged:** run ids start `H-` (new `tag` key in the config; old run ids unchanged).
+- These are the first fine-tuned models scored on the eval set. Phase V's evaluation code
+  (information gain, discrimination) will score the saved adapters again later.

@@ -1,0 +1,8 @@
+# Model H (main-experimental-plan.md, phase I): naturalistic SFT set, full set only.
+# 3 seeds at full size, 1 below. Settings (layout, LR 2e-4, one epoch) are in configs/sft_lora_h.yaml.
+--set full --q 1 --seed 0
+--set full --q 1 --seed 1
+--set full --q 1 --seed 2
+--set full --q 0.5 --seed 0
+--set full --q 0.25 --seed 0
+--set full --q 0.125 --seed 0

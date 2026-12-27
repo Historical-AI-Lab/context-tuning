@@ -197,6 +197,8 @@ def main(argv=None):
     ap.add_argument("--variants", default=str(D.HERE / "data/eval_variants_date_v1.parquet"))
     ap.add_argument("--on", choices=("eval", "dev"), default="eval",
                     help="eval split (final results) or the pilot's dev slice (choices)")
+    ap.add_argument("--format", choices=("plain", "context", "it"),
+                    help="layout (default: the baseline's own; for --adapter, the run's)")
     ap.add_argument("--no-e2", action="store_true", help="skip the date variants")
     ap.add_argument("--out", required=True)
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
@@ -208,6 +210,9 @@ def main(argv=None):
 
     from .model_ext import load_model
     fmt, style, repo = BASELINES[a.model]
+    if a.adapter:
+        fmt = json.loads(Path(a.adapter).with_suffix(".json").read_text()).get("format", fmt)
+    fmt = a.format or fmt
     tok = D.load_tokenizer(a.vocab, style=style, repo_id=repo)
     ckpt = a.checkpoint
     if ckpt is None:

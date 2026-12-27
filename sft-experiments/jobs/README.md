@@ -41,7 +41,12 @@ tasks in one 4-GPU job were given a start two days away; as an array, the same e
   2-GPU job per line of the list, with no resume state (about 27 GB per run). Prefer this.
 - `sbatch jobs/full_ft.sbatch jobs/runs_full_pilot.txt`, after `full_ft_test` passes: one run
   after another, each over all the job's GPUs (4 by default, 2 is enough)
-- `sbatch jobs/lora_pack.sbatch jobs/runs_matrix.txt`, after the pilot fixes epochs and LR
+- `sbatch jobs/model_h_array.sbatch`: **Model H** (main plan, phase I). Task 0 scores the
+  untouched base on the eval set in H's layout; tasks 1-6 train the six runs of
+  `runs_model_h.txt` (`configs/sft_lora_h.yaml`) and score each on the eval set. One GPU each,
+  90 minutes. Run ids start `H-`.
+- `runs_matrix.txt` (18 runs, with restricted and matched sets) is superseded by the main plan:
+  H uses the full set only, and held-out cells move to the structured dataset.
 
 Re-submitting a list resumes unfinished runs. Outputs go to `~/scratch_ssci-tunder/tunder/sft-runs/`.
 Each full fine-tuning run leaves about 190 GB there: a 26.5 GB model (`ckpt/`) and ~160 GB of

@@ -6,6 +6,7 @@ SFTTRAIN_CHECKPOINT; they skip otherwise.
     /Users/tunder/Dropbox/python/py310hf/bin/python3 -m pytest sft-experiments/tests/test_sfttrain.py
 """
 
+import json
 import os
 import re
 import sys
@@ -90,6 +91,20 @@ def test_mask_covers_answer_and_terminator_only(tok, df):
     prompt = tok.decode(b.input_ids[0, :first + 1].tolist())
     assert prompt == "<|endoftext|>Question: " + r.question_v1 + "\n\nAnswer:"
     assert ex.ids[0] == tok.eot_token and ex.n_target == len(labeled)
+
+
+def test_context_format(tok, df):
+    """Model H's layout: the prompt ends in a newline, the answer alone is scored, and the split
+    point tokenizes exactly as the whole text would, for every row."""
+    r = df[df.split == "train"].iloc[0]
+    ex = D.make_example(r.spec_id, r.question_v1, r.answer, tok, fmt="context")
+    assert tok.decode(ex.ids[:ex.n_prompt]) == (
+        "<|endoftext|>Context:\n\nQuestion:\n" + r.question_v1 + "\n\nAnswer:\n")
+    assert tok.decode(ex.ids[ex.n_prompt:]) == r.answer + "<|endoftext|>"
+    for _, r in df.iterrows():
+        ex = D.make_example(r.spec_id, r.question_v1, r.answer, tok, fmt="context")
+        whole = f"Context:\n\nQuestion:\n{r.question_v1}\n\nAnswer:\n{r.answer}"
+        assert tok.encode_ordinary(whole) == ex.ids[1:-1], r.spec_id
 
 
 def test_it_format(df):
@@ -320,16 +335,19 @@ def test_deltas_and_summary():
     assert summ.nll_per_token == pytest.approx(15 / 6) and summ.nll_per_char == pytest.approx(0.5)
 
 
-def test_dev_scoring_matches_pilot_evaluation(tmp_path, tok, df, tiny, monkeypatch):
+@pytest.mark.parametrize("fmt", ["plain", "context"])
+def test_dev_scoring_matches_pilot_evaluation(tmp_path, tok, df, tiny, monkeypatch, fmt):
     """`score --on dev` (the untouched base) and train.evaluate under --pilot must score the
-    same rows and variants, with the same results, so before and after can be paired."""
+    same rows and variants, with the same results, so before and after can be paired, in
+    either layout."""
     from sfttrain.train import eval_rows, evaluate
     monkeypatch.setattr(M, "load_model", lambda *a, **k: tiny)
     monkeypatch.setattr(D, "load_tokenizer", lambda *a, **k: tok)
     SC.main(["--model", "talkie-1930-13b-base", "--on", "dev", "--checkpoint", "tiny",
              "--vocab", "x", "--variants", "absent.parquet", "--device", "cpu",
-             "--out", str(tmp_path / "cli")])
-    cfg = _cfg(tmp_path, pilot=True)
+             "--format", fmt, "--out", str(tmp_path / "cli")])
+    assert json.loads((tmp_path / "cli" / "summary.json").read_text())["format"] == fmt
+    cfg = _cfg(tmp_path, pilot=True, format=fmt)
     rows = eval_rows(df, cfg)
     evaluate(tiny, tok, cfg, rows, tmp_path / "pilot", "cpu", df, log=lambda *_: None)
     e1 = pd.read_parquet(tmp_path / "cli" / "e1_scores.parquet")
@@ -443,6 +461,21 @@ def _cfg(tmp, **kw):
                 lora={"r": 4, "alpha": 8, "dropout": 0.1}, lr=1e-2, out_root=str(tmp),
                 device="cpu", eval_every_epoch=False)
     return load_config(None, **{**base, **kw})
+
+
+def test_adapter_records_its_layout_and_run_tag(tmp_path, tok):
+    """Scoring an adapter later uses the layout it was trained in; tagged runs are named."""
+    from sfttrain.train import load_config, run_id, save_adapter
+    m = M.tiny_model(seed=0)
+    cfg = _cfg(tmp_path, format="context", tag="H")
+    M.apply_lora(m, **cfg["lora"])
+    save_adapter(m, tmp_path / "a.safetensors", cfg)
+    assert json.loads((tmp_path / "a.json").read_text())["format"] == "context"
+    assert run_id(cfg).startswith("H-full-q0.125-s7-")
+    h = load_config(str(D.HERE / "configs/sft_lora_h.yaml"))
+    assert (h["format"], h["lr"], h["epochs"], h["tag"]) == ("context", 2e-4, 1, "H")
+    old = _cfg(tmp_path)
+    assert "tag" not in old and run_id(old).startswith("full-")
 
 
 def test_resume_is_bit_for_bit(tmp_path, tok, df):

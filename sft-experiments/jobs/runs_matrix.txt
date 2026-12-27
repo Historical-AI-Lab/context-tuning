@@ -1,3 +1,4 @@
+# SUPERSEDED 2026-12-27 by runs_model_h.txt (main-experimental-plan.md, phase I).
 # Matrix (D5, D6): 3 seeds at q = 1, 1 seed below. Fill in --epochs / --lr from the pilot.
 --set full --q 1 --seed 0
 --set full --q 1 --seed 1
