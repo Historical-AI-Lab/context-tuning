@@ -45,6 +45,17 @@ tasks in one 4-GPU job were given a start two days away; as an array, the same e
   untouched base on the eval set in H's layout; tasks 1-6 train the six runs of
   `runs_model_h.txt` (`configs/sft_lora_h.yaml`) and score each on the eval set. One GPU each,
   90 minutes. Run ids start `H-`.
+- `sbatch jobs/chronologic_array.sbatch`: **Chronologic-EN likelihood eval** (main plan,
+  phase IV). Task 0 is model A (the untouched base); tasks 1-3 are H, full set, seeds 0-2. Each
+  writes three Chronologic reports to `$RUNS/chronologic/` (scorings `published`, `fixed`,
+  `sft`; see `sfttrain/chronologic.py`). Needs the Chronologic-EN clone at
+  `$SFT_BASE/Chronologic-EN`, the withheld `chronologic_en_1.0.jsonl` copied into its
+  `booksample/`, and `httpx` and `scipy` in the venv. One GPU each, 90 minutes.
+- `sbatch jobs/structured_pilot_array.sbatch`: **Model B pilot** on the structured SFT set
+  (`configs/sft_lora_b_pilot.yaml`, `data: structured`). Task 0 scores the untouched base on the
+  dev slice in the structured layout; tasks 1-6 are the LoRA runs of `runs_structured_pilot.txt`
+  (3-epoch and 1-epoch at 1e-4, 2e-4, 4e-4). One GPU each, 105 minutes. Run ids start `B-pilot-`.
+  Needs `structured-sft/data/structured_instances.parquet`, which the sync script copies.
 - `runs_matrix.txt` (18 runs, with restricted and matched sets) is superseded by the main plan:
   H uses the full set only, and held-out cells move to the structured dataset.
 

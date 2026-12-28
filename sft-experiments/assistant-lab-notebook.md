@@ -680,3 +680,63 @@ structured-sft/assistant-lab-notebook.md): Weld's *Parsing book* and H. N. Coler
 *Introductions to the study of the Greek classic poets* change from poetry to textbook.
 4 train pairs move into instruction 1831–50 (SFT-only), so the restricted and matched
 sets go from 6,839 to 6,835. No other column changed.
+
+## 2026-12-28: Model B pilot on the structured SFT set (prepared, not yet run)
+
+Purpose: choose LoRA learning rate and epochs for SFT on the structured dataset
+(structured-sft/), the way the 12-22/23 pilot did for the naturalistic set, without
+assuming its answer (one epoch, 2e-4) carries over. Same answers, different prompts: the
+context now sits in a Context block, and 10% of prompts have none.
+
+- **Data path.** `data.DATASETS["structured"]` reads
+  `structured-sft/data/structured_instances.parquet` (instances.parquet's rows plus the
+  structured columns). Training uses `question_structured`, the sampled Context with dropout,
+  as the training sets will. Scoring uses the new `question_full`: every known field shown,
+  the main plan's evaluation layout. The new layout `structured` is
+  `<|endoftext|>{Context block}\n\nQuestion:\n{q}\n\nAnswer:\n{a}<|endoftext|>`. With an
+  empty Context it is token for token Model H's `context` layout (tested).
+- **E2 here** (`sfttrain/structured_variants.py`) changes only the `Date:` line: four
+  period shifts, as in variants.py (20 years per period, keeping the year's place in the
+  period), plus "undated" (Date line removed). Every dev question gets all six versions,
+  against 61% of dev questions with a date in the naturalistic pilot. Variant names and
+  shift kinds match variants.py, so date_effect.py reads both.
+- **Config** `data: structured` in `configs/sft_lora_b_pilot.yaml`. Runs without the key
+  keep their ids, so H's runs are unaffected. `train_fsdp.py` refuses structured data.
+  `score.py --data structured` scores the base the same way; a test checks that it matches
+  the pilot evaluation row for row.
+- **Runs** (`jobs/runs_structured_pilot.txt`): 3-epoch runs at 1e-4, 2e-4 and 4e-4 (evaluated
+  after each epoch, to see where overfitting begins) and true one-epoch runs at the same
+  rates. 5e-5 is dropped; 4e-4 is added because 2e-4 was best and at the top of the range
+  last time. One seed, dev slice, LoRA r 64 as before.
+- **Job** `jobs/structured_pilot_array.sbatch`: 7 one-GPU tasks, 105 minutes each (task 0 is
+  the base on the dev slice in the structured layout). The naturalistic runs took ~19 minutes
+  per epoch; eval takes under a minute. The sync script now also copies
+  structured-sft/data/.
+- **Reading the results:** `analysis/structured_pilot.py`. Choose by dev NLL, as before.
+  Report the date effect beside it, not as the criterion: it grew with overfitting last
+  time, and its seed spread (sd ~0.04 in H) is larger than the LR differences seen so far.
+- Tests: 35 passed, 3 GPU tests skipped (5 new structured tests).
+
+## 2026-12-28: Chronologic for A and H; a scoring bug in Chronologic-EN
+
+- **Bug in Chronologic-EN's likelihood scoring** (`evalcode/benchmark_evaluation.py`,
+  `_score_answer_ll_hf`, since ec972e2). The prompt ends "ANSWER: " (trailing space); the
+  answer is taken to start after the prompt's own tokens. BPE joins that space to the answer's
+  first word (`" Burgundy"`), so the count is off by one: the first answer token is never scored
+  but is conditioned on (for "Pythagoras" only `agoras` after `" Pyth"`), and a one-token answer
+  has no tokens left and gets the sentinel 0.0, the best possible score. Answers starting with a
+  digit are unaffected. Talkie tokenizer, 4,743 answers: 222 scored correctly, 4,446 lose their
+  first token, 75 get 0.0 (13 ground truths, 62 distractors). Confirmed in the published
+  `prob_08` results: Talkie base has exactly 75 answers at 0.0 in 37 questions, and a 0.0 answer
+  is its top choice in all 37 (13 "correct"). Same pattern for Qwen (30 questions), Gemma 4
+  (40), Talkie web (33); not Talkie IT (its chat template separates prompt and answer).
+  Ted will rescore everything for Chronologic's camera-ready; Chronologic-EN is not edited here.
+- **`sfttrain/chronologic.py`** runs Chronologic's own `full_eval_hf` with the bf16 base (and a
+  merged LoRA adapter for H). Three scorings, each its own report: `published` (Chronologic
+  unchanged, comparable with the leaderboard), `fixed` (trailing space moved to the answer, every
+  answer token scored), `sft` (H's training layout: leading end-of-text, empty Context, question
+  block = frame + abstention reminder + question; answer tokens scored, end marker not).
+  No `--verbose-report`, so the reports carry no question text. Tests: `tests/test_chronologic.py`
+  (tiny model; pins the bug and checks the fix against full-logit references).
+- **`jobs/chronologic_array.sbatch`**: task 0 = A, tasks 1-3 = H full set, seeds 0-2. Model A is
+  rescored here rather than reusing the Delta run (fp32, older code) so A and H pair exactly.
