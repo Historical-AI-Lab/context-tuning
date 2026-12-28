@@ -629,3 +629,46 @@ The main plan is now `../main-experimental-plan.md`. In it, LoRA on the naturali
 - **Runs are tagged:** run ids start `H-` (new `tag` key in the config; old run ids unchanged).
 - These are the first fine-tuned models scored on the eval set. Phase V's evaluation code
   (information gain, discrimination) will score the saved adapters again later.
+
+## 2026-12-27: variant v2, genre and audience corrected by audit
+
+- The user decided (structured-sft/plan.md, Q3) that miscategorized volumes should move in
+  the grid, even though the naturalistic questions will then drift out of step. This is
+  the first variant that relabels genres. v1 columns are unchanged.
+- `variant_v2.py`, called from `build_instances.py` after the splits_1b merge, reads
+  `structured-sft/genre_audit/decisions.csv` (300 volumes) and
+  `structured-sft/audience_audit/decisions.csv` (205 volumes). It adds genre_top/sub/
+  display/assertable_v2, grid_genre_v2, cell_v2, holdout_class_v2, in_sft_restricted_v2,
+  in_sft_matched_v2, juvenile_v2 and audience_v2.
+- Frozen: split, in_sft_full, curve_u and the holdout cells in holdout_cells.yaml. A pair
+  that changes cell keeps its curve_u. The matched set is redrawn with the holdouts.py
+  quota rule over the v2 cells.
+- Result: 360 pairs change grid cell. Assertable pairs go from 7,648 to 8,700 (STM treatise
+  and audited volumes). Juvenile pairs go from 542 to 430. Restricted/matched sets: 6,847 →
+  6,839 pairs; 52 pairs change matched membership. Smallest v2 training cells: religion
+  1891–1910 (71), periodical 1871–90 (72). The rebuilt v1 columns match the old file
+  exactly (only the key order of the mention dicts differs). test_holdouts passes.
+
+## 2026-12-27: Model H results (eval set, Context layout)
+
+`analysis/model_h.py`. Six runs from job `model_h_array` plus the base in the Context layout,
+all paired by question on the 1,469 eval pairs; nats per 100 characters, author-group bootstraps.
+
+- **Layout costs nothing:** base NLL 48.44 in Context vs 48.49 in plain (difference −0.05
+  [−0.11, 0.01]). Base date effect 0.32 [0.27, 0.36].
+- **Full set (3 seeds):** NLL 45.32, 3.12 below base (seeds −3.14, −3.12, −3.11; sd 0.017);
+  better than base on 99–100% of questions. Date effect 0.73, up 0.41 (seeds 0.37, 0.41, 0.45;
+  sd 0.039). Close to the dev-slice pilot at 2e-4 (3.42 and 0.77 in plain layout).
+- **Seeds matter for the date effect, not for NLL.** Within-run bootstraps are too narrow for
+  date-effect comparisons: seed 1 minus seed 2 is −0.079 [−0.095, −0.063]. Comparisons between
+  models on E2 should use several seeds (or pool seed variance), not one run's interval.
+  Agreement between seeds question by question: r = 0.94–0.97 for both measures.
+- **Learning curve (seed 0):** gain 2.59 / 2.84 / 2.97 / 3.12 at 1/8, 1/4, 1/2, full. Each
+  doubling still helps (0.25, 0.13, 0.15), so H is not saturated. The date effect reaches its
+  level by 1/4 (0.33, 0.46, 0.42, 0.41); differences after 1/4 are within seed spread.
+- **Where the gain falls:** similar for answers and performances (3.14 vs 3.09). Largest for
+  short facts (5.9) and replies (4.7), smallest for arguments (2.5) and descriptions (2.7).
+  No difference by v1 holdout class (expected: H trains on every cell).
+- **Date effect grows with distance** (change 0.14, 0.45, 0.69, 0.79 at ~20–80 years). Most of
+  the new sensitivity is to dates that are **too early** for the answer (base 0.13, change +0.71);
+  the base already penalized dates too late (0.48, change +0.15).
