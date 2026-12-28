@@ -63,3 +63,5 @@ Instead of proceeding to do the actual SFT matrix, I paused to rethink the large
 ## Sun, Dec 27
 
 We resume work with the new master plan.
+
+Submitted a grid of seven jobs to train model H across the learning curve, with three seeds at the largest size.

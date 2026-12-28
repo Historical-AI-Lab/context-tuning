@@ -1,0 +1,784 @@
+n,spec_id,answer_type,template,why,question_v1,question_structured,verdict,note
+1,HN67TE_p:1,argument,source_attributed,answer type,How would a 1910s political tract on the social question argue that adopting the prohibition amendment would endanger other personal liberties?,"Context:
+Date: 1918
+Genre: writing on the social question
+Audience: adult
+
+Question:
+Argue that adopting the prohibition amendment would endanger other personal liberties.",,
+2,32044097674725_p:2,argument,integrated_present,answer type,"How can it be argued that, despite seizing the Pious Fund of the Californias, the Spanish and Mexican governments had always recognized and upheld its charitable object as a trust?","Context:
+Date: 1902
+Genre: law reports
+Audience: adult
+Author gender: male
+
+Question:
+How can it be argued that, despite seizing the Pious Fund of the Californias, the Spanish and Mexican governments had always recognized and upheld its charitable object as a trust?",,
+3,32044081980500_p:0,argument,persona,answer type,"You are giving a speech on city finances in 1902.
+Why do you hold that property should be assessed for municipal taxation at its fair actual market value rather than at a percentage of that value?","Context:
+Date: 1902
+Genre: speeches
+Audience: adult
+Author gender: male
+
+Question:
+Why should property be assessed for municipal taxation at its fair actual market value rather than at a percentage of that value?",,
+4,HNEYV4_p:3,argument,header_past,answer type,"{author occupation: writer}
+Why was federal revenue expected to cover both the interest on the Union's war debt and the government's ordinary expenses once the Civil War came to an end?","Context:
+Date: 1865
+Audience: adult
+Author gender: male
+
+Question:
+Why is federal revenue expected to cover both the interest on the Union's war debt and the government's ordinary expenses once the Civil War comes to an end?",,
+5,32044024174112_p:3,argument,period_voiced,answer type,"Why must a hostess who would draw men of mind and distinction to her matinées offer them something higher than mere fashion, as a book on manners and etiquette might argue?","Context:
+Date: 1884
+Audience: adult
+
+Question:
+Why must a hostess who would draw men of mind and distinction to her matinées offer them something higher than mere fashion?",,
+6,32044081156556_p:2,argument,header_present,answer type,"{date: 1870}
+What single principle should guide men in industrial life, and why does it make liberty and law not opposed to each other?","Context:
+Date: 1870
+Genre: writing on the social question
+Audience: adult
+
+Question:
+What single principle should guide men in industrial life, and why does it make liberty and law not opposed to each other?",,
+7,HXGR7W_p:2,causal explanation,header_past,answer type,"{date: 1849}
+Why was only a small part of the excess of railway costs over their estimates fairly chargeable to the Engineer?","Context:
+Date: 1849
+Genre: scientific journal
+Audience: adult
+
+Question:
+Why is only a small part of the excess of railway costs over their estimates fairly chargeable to the Engineer?",,
+8,32044058233420_p:0,causal explanation,source_attributed,answer type,How would a work of political theory from the 1910s explain why a majority in the German Diet resisted Bismarck's attempt to bring all railways under imperial ownership?,"Context:
+
+Question:
+Why did a majority in the German Diet resist Bismarck's attempt to bring all railways under imperial ownership?",,
+9,32044009628322_p:2,causal explanation,header_present,answer type,"{date: 1921}
+Why did early county farm bureaus push membership campaigns so hard, often with the County Agent taking part?","Context:
+
+Question:
+Why did early county farm bureaus push membership campaigns so hard, often with the County Agent taking part?",,
+10,HWG214_p:1,causal explanation,persona,answer type,"You are writing a book on fish ponds in 1841.
+Why must jack be kept among the carp in the stews, and why does stocking a pond with twice the number of fish not yield a greater weight?","Context:
+Date: 1841
+Audience: adult
+
+Question:
+Why must jack be kept among the carp in the stews, and why does stocking a pond with twice the number of fish not yield a greater weight?",,
+11,32044038422200_p:3,causal explanation,period_voiced,answer type,"How did Stowe's continuator explain why the English, at first so glad of King James's peace, came within a few years to despise it?","Context:
+Date: 1840
+Audience: adult
+Author gender: male
+
+Question:
+How did Stowe's continuator explain why the English, at first so glad of King James's peace, came within a few years to despise it?",,
+12,AH4LB8_p:1,causal explanation,integrated_present,answer type,"In a religious work, why is higher education said to be in a chaotic state, combining the faults of the old and the new?","Context:
+Date: 1894
+Genre: religious writing
+Author gender: male
+
+Question:
+Why is higher education in a chaotic state, combining the faults of the old and the new?",,
+13,HNSPBE_p:2,classification scheme,integrated_present,answer type,"In 1847, by what different kinds of means are animal species equipped to fly from pain and escape the enemies that would kill them?","Context:
+
+Question:
+By what different kinds of means are animal species equipped to fly from pain and escape the enemies that would kill them?",,
+14,32044014584544_p:0,classification scheme,header_past,answer type,"Context: a book published in 1861.
+What kinds of men made up the membership of John Brown's convention at Chatham, Canada?","Context:
+Date: 1861
+Audience: adult
+
+Question:
+What kinds of men made up the membership of John Brown's convention at Chatham, Canada?",,
+15,HC4X7I_p:0,classification scheme,source_attributed,answer type,"According to a medical text of 1888, in what respects do cardiac murmurs differ from one another, and what characters may they take?","Context:
+Date: 1888
+Genre: scientific, technical, or medical treatise
+Audience: adult
+
+Question:
+In what respects do cardiac murmurs differ from one another, and what characters may they take?",,
+16,HXDC34_p:1,classification scheme,period_voiced,answer type,What different kinds of galls do the gallflies produce upon the oak?,"Context:
+Date: 1874
+Genre: scientific, technical, or medical treatise
+Audience: adult
+
+Question:
+What different kinds of galls do the gallflies produce upon the oak?",,
+17,HXHST2_p:0,classification scheme,persona,answer type,"You are compiling a government report on dairying in the late nineteenth century.
+What are the essential elements of a successful dairy?","Context:
+Date: 1889
+Genre: government report
+Audience: adult
+
+Question:
+What are the essential elements of a successful dairy?",,
+18,32044019028323_p:2,classification scheme,header_present,answer type,"{date: middle of the nineteenth century, genre: textbook, author gender: male}
+In an elocution textbook, how are sentences of comparison and contrast classified for practice in vocal inflection, and what example illustrates each kind?","Context:
+Date: 1845
+Genre: textbook
+Audience: adult
+Author gender: male
+
+Question:
+How are sentences of comparison and contrast classified for practice in vocal inflection, and what example illustrates each kind?",,
+19,32044107347593_p:0,comparison,source_attributed,answer type,"As described by a zoologist writing in 1869 on British Museum specimens, how does a skull of Hyrax syriacus differ from skulls of Hyrax capensis?","Context:
+Date: 1869
+Genre: catalogue
+Audience: adult
+
+Question:
+How does a skull of Hyrax syriacus in the British Museum differ from skulls of Hyrax capensis?",,
+20,32044096984257_p:2,comparison,header_present,answer type,"Context: a guide to moral conduct.
+How does present-day public opinion of murder and duelling compare with that of a hundred years ago?","Context:
+Date: 1850
+Genre: practical guide
+Audience: adult
+Author gender: male
+
+Question:
+How does present-day public opinion of murder and duelling compare with that of a hundred years ago?",,
+21,AH5TYL_p:2,comparison,integrated_present,answer type,"In preaching, how does convincing a man that he ought to change his life differ from persuading him to change it, and which is the sermon's ultimate aim?","Context:
+Date: 1866
+Audience: adult
+Author gender: male
+
+Question:
+In preaching, how does convincing a man that he ought to change his life differ from persuading him to change it, and which is the sermon's ultimate aim?",,
+22,AH3FGU_p:1,comparison,period_voiced,answer type,"If a man admits the wisdom of whoever invented the gasworks, which turns coal into gas and measures it out to the town, what must he grant of the body's own apparatus for turning food into flesh and blood?","Context:
+Date: 1857
+Genre: religious writing
+Audience: adult
+
+Question:
+If a man admits the wisdom of whoever invented the gasworks, which turns coal into gas and measures it out to the town, what must he grant of the body's own apparatus for turning food into flesh and blood?",,
+23,HB2REG_p:2,comparison,header_past,answer type,"Context: a society journal of the 1920s.
+How did a hot water meter differ from a cold water meter, and why was it unsuited to continuous service?","Context:
+Date: 1920
+Genre: journal of a learned society
+Audience: adult
+
+Question:
+How does a hot water meter differ from a cold water meter, and why is it unsuited to continuous service?",,
+24,32044086404704_p:2,comparison,persona,answer type,"You are an American historian writing in 1910.
+How did the gallantry shown toward women by Virginian gentlemen in Bacon's Rebellion of 1676, when Bacon set captured wives on his earthworks as a shield, compare with that of Washington and Jefferson's generation?","Context:
+Genre: history
+Audience: adult
+
+Question:
+How did the gallantry shown toward women by Virginian gentlemen in Bacon's Rebellion of 1676, when Bacon set captured wives on his earthworks as a shield, compare with that of Washington and Jefferson's generation?",,
+25,32044097057061_p:0,definition,source_attributed,answer type,"How would a schoolbook on English from the first decade of the twentieth century explain what the sayings ""Robin Hood's choice"" and ""Hobson's choice"" mean?","Context:
+Date: 1902
+Audience: adult
+
+Question:
+What do the sayings ""Robin Hood's choice"" and ""Hobson's choice"" mean?",,
+26,32044024511909_p:0,definition,integrated_present,answer type,"What is the science of physics concerned with, and what is its special purpose?","Context:
+Date: 1922
+Genre: practical guide
+Audience: adult
+
+Question:
+What is the science of physics concerned with, and what is its special purpose?",,
+27,HWWUTF_p:1,definition,header_past,answer type,"{date: 1891}
+What was a ""greenback""?","Context:
+Genre: autobiography
+
+Question:
+What is a ""greenback""?",,
+28,32044081497067_p:0,definition,header_present,answer type,"Context: a book published in 1847.
+What is meant by the analysis of sentences in grammar?","Context:
+Date: 1847
+Genre: textbook
+Audience: adult
+Author gender: male
+
+Question:
+What is meant by the analysis of sentences in grammar?",,
+29,HWFI5B_p:2,definition,period_voiced,answer type,"What is the operculum of a fish, and what other bones join with it to make up the gill-cover?","Context:
+Date: 1904
+Audience: adult
+Author gender: male
+
+Question:
+What is the operculum of a fish, and what other bones join with it to make up the gill-cover?",,
+30,HNXBG8_p:1,definition,persona,answer type,"You are writing a religious work on spirit communication in 1851.
+What do you mean by the name 'Mediam', and why have you chosen it?","Context:
+Date: 1851
+Audience: adult
+
+Question:
+What is meant by the name 'Mediam' in spirit communication, and why has it been chosen?",,
+31,32044097023394_p:0,description,persona,answer type,"You are a geographer writing a textbook for young readers around 1907.
+Describe the climate of India through the seasons of the year.","Context:
+Date: 1909
+Genre: geography
+Audience: juvenile
+
+Question:
+Describe the climate of India through the seasons of the year.",,
+32,32044097018634_p:3,description,header_past,answer type,"Context: a chemistry textbook.
+What was ammonia like when it was condensed by cold or pressure into the liquid and solid states?","Context:
+Date: 1886
+Genre: textbook
+Audience: adult
+Author gender: male
+
+Question:
+What is ammonia like when it is condensed by cold or pressure into the liquid and solid states?",,
+33,32044097031314_p:2,description,source_attributed,answer type,"How would a dissection guide written for young students describe what is found on opening the pericardium, and how the heart lies within it?","Context:
+Genre: scientific, technical, or medical treatise
+Audience: juvenile
+Author gender: male
+
+Question:
+Describe what is found on opening the pericardium, and how the heart lies within it.",,
+34,32044009695321_p:0,description,header_present,answer type,"{date: 1918}
+How does the orthodox Hindu understand the relation between caste and rebirth?","Context:
+Date: 1918
+Genre: essays
+Audience: adult
+Author gender: male
+
+Question:
+How does the orthodox Hindu understand the relation between caste and rebirth?",,
+35,HW2NGW_p:1,description,integrated_present,answer type,"How does a naturalist describe the skeleton of the koala's hind foot, with its great toe and four other digits?","Context:
+Date: 1870
+Genre: lectures
+Audience: adult
+
+Question:
+Describe the skeleton of the koala's hind foot, with its great toe and four other digits.",,
+36,32044024428666_p:1,description,period_voiced,answer type,"What did the Mahrattas aim at in their great expedition of 1769 to the north of Hindustan, and how large an army did they send?","Context:
+Date: 1888
+Audience: adult
+
+Question:
+What did the Mahrattas aim at in their great expedition of 1769 to the north of Hindustan, and how large an army did they send?",,
+37,HX4Z2P_p:3,exhortation,integrated_present,answer type,"Writing to an American in 1869, how might an Englishman urge him to see his own country as others see it before accusing England?","Context:
+Date: 1869
+Genre: letters
+Audience: adult
+Author gender: male
+
+Question:
+Writing to an American, urge him to see his own country as others see it before accusing England.",,
+38,32044086363892_p:2,exhortation,source_attributed,answer type,How might a mid-nineteenth-century member of a New Church society urge his fellow members to revive the lapsed practice of paying tithes?,"Context:
+Date: 1855
+Genre: speeches
+Audience: adult
+Author gender: male
+
+Question:
+How might a member of a New Church society urge fellow members to revive the lapsed practice of paying tithes?",,
+39,32044019369404_p:3,exhortation,header_present,answer type,"Context: a published series of lectures.
+Exhort your hearers to fight and pray against the temper of old age that rejects new discoveries simply because they are new.","Context:
+Date: 1854
+Genre: lectures
+Audience: adult
+
+Question:
+Exhort people to fight and pray against the temper of old age that rejects new discoveries simply because they are new.",,
+40,AH63VL_p:2,exhortation,persona,answer type,"You are an American writing in 1838 on the manners and self-improvement of working people.
+Exhort laborers who believe they cannot improve themselves because they lack access to books.","Context:
+Date: 1838
+Genre: manners and conduct
+Audience: adult
+Author gender: male
+
+Question:
+Exhort laborers who believe they cannot improve themselves because they lack access to books.",,
+41,32044019390731_p:0,exhortation,period_voiced,answer type,"Write an exhortation, such as might close an address on international affairs, urging the English-speaking peoples to undertake a system of international courts in spite of its difficulties.","Context:
+Date: 1896
+Genre: international affairs
+Audience: adult
+
+Question:
+Write an exhortation, such as might close an address, urging the English-speaking peoples to undertake a system of international courts in spite of its difficulties.",,
+42,32044019981927_p:0,exhortation,source_attributed,answer type,"How might an American novel of 1838 have a jovial sea captain, ladling punch for his passengers after a disastrous start to their voyage to New York, rally their spirits and propose a first toast?","Context:
+Date: 1838
+Genre: fiction
+Audience: adult
+Author gender: male
+
+Question:
+How might a jovial sea captain, ladling punch for his passengers after a disastrous start to their voyage to New York, rally their spirits and propose a first toast?",,
+43,32044023425267_p:0,judgment,source_attributed,answer type,How would a critic writing in 1922 assess Mrs. Eddy's efforts to cast a supernatural glory over her own life as founder of Christian Science?,"Context:
+Date: 1922
+Genre: religious writing
+Audience: adult
+
+Question:
+How should one assess Mrs. Eddy's efforts to cast a supernatural glory over her own life as founder of Christian Science?",,
+44,HNKD4G_p:1,judgment,integrated_present,answer type,A late-nineteenth-century biography considers the free Irish Parliament won by Grattan in 1782: what would Ireland have become had it been allowed to last?,"Context:
+Date: 1888
+Genre: biography
+Audience: adult
+
+Question:
+Consider the free Irish Parliament won by Grattan in 1782: what would Ireland have become had it been allowed to last?",,
+45,AH5QSE_p:0,judgment,header_past,answer type,"{date: 1920s, author gender: male}
+By what measure was the worth of a missionary's morale best judged?","Context:
+Date: 1920
+Audience: adult
+
+Question:
+By what measure is the worth of a missionary's morale best judged?",,
+46,HN1BI7_p:1,judgment,header_present,answer type,"Context: a collection of poetry.
+Should an English Protestant withhold admiration from the men who gave their lives for the old Catholic faith as it declined in England?","Context:
+Date: 1872
+Genre: poetry
+Audience: adult
+Author gender: male
+
+Question:
+Should an English Protestant withhold admiration from the men who gave their lives for the old Catholic faith as it declined in England?",,
+47,32044086418118_p:1,judgment,period_voiced,answer type,"Was the old Virginia land law, with its train of treasurer's receipts, certificates, warrants, surveys and grants, a fit statute for hunters and pioneers like Boone in early Kentucky?","Context:
+Date: 1854
+
+Question:
+Was the old Virginia land law, with its train of treasurer's receipts, certificates, warrants, surveys and grants, a fit statute for hunters and pioneers like Boone in early Kentucky?",,
+48,HNNCB2_p:2,judgment,persona,answer type,"You are writing fiction in the 1830s, voicing a Belgian farmer's daughter of the Napoleonic era.
+How might her father have judged soldiers as possible husbands for her?","Context:
+Date: 1839
+Genre: fiction
+Audience: adult
+
+Question:
+You are a Belgian farmer's daughter of the Napoleonic era.
+How might your father have judged soldiers as possible husbands for you?",,
+49,32044105531248_p:1,letter,header_present,answer type,"Context: a periodical published around 1912.
+Write the letter of July 19, 1909, from Boston's Corporation Counsel to the Boston Finance Commission, advising whether the city may now make contracts running beyond its annual appropriations.","Context:
+Date: 1910
+Genre: periodical
+Audience: adult
+
+Question:
+Write the letter of July 19, 1909, from Boston's Corporation Counsel to the Boston Finance Commission, advising whether the city may now make contracts running beyond its annual appropriations.",,
+50,32044055289961_p:1,letter,period_voiced,answer type,Write a brief message from a state governor in 1839 transmitting the annual militia return to the House of Representatives.,"Context:
+Date: 1839
+Genre: legislative journal
+Audience: adult
+
+Question:
+Write a brief message from a state governor in 1839 transmitting the annual militia return to the House of Representatives.",,
+51,32044091857433_p:2,letter,source_attributed,answer type,How would a pamphlet published around 1858 reproduce the certificate issued by the Smithsonian Institution in 1855 attesting to the crushing strength of Mr. Joslin's pressed building material of sand and lime?,"Context:
+Date: 1856
+Genre: scientific, technical, or medical treatise
+Audience: adult
+
+Question:
+Write the certificate issued by the Smithsonian Institution in 1855 attesting to the crushing strength of Mr. Joslin's pressed building material of sand and lime.",,
+52,32044090081837_p:0,letter,integrated_present,answer type,"Write an address of condolence, dated 1865, from a public meeting of working men in South London to Mrs. Lincoln and the American people, mourning the assassination of President Abraham Lincoln.","Context:
+Date: 1865
+Genre: periodical
+
+Question:
+Write an address of condolence from a public meeting of working men in South London to Mrs. Lincoln and the American people, mourning the assassination of President Abraham Lincoln.",,
+53,HX2YLW_p:0,letter,persona,answer type,"You are writing a humorous letter in a drama of the 1920s.
+Address a farm machinery company, asking it to send dresses and household comforts instead of selling your father another threshing machine.","Context:
+
+Question:
+Write a humorous letter addressing a farm machinery company, asking it to send dresses and household comforts instead of selling your father another threshing machine.",,
+54,32044019888338_p:0,letter,source_attributed,answer type,How would a diary of the siege of Querétaro record the Emperor Maximilian's brief written order of April 1867 instructing General Marquez to give General Moret temporary employment in Mexico should Prince Salm not take him back?,"Context:
+Audience: adult
+
+Question:
+Write the Emperor Maximilian's brief order of April 1867, during the siege of Querétaro, instructing General Marquez to give General Moret temporary employment in Mexico should Prince Salm not take him back.",,
+55,HN1V74_p:2,narration,source_attributed,answer type,"How would a 1901 work on the social question narrate the fate of the proposal to resubmit Maine's prohibitory amendment before the state Legislature that year, including the liquor dealers' part in it?","Context:
+Date: 1901
+Genre: writing on the social question
+Audience: adult
+
+Question:
+Recount the fate of the proposal to resubmit Maine's prohibitory amendment before the state Legislature of 1901, including the liquor dealers' part in it.",,
+56,32044014212021_p:1,narration,header_present,answer type,"{date: 1869, genre: politics (social question)}
+Recount, in the first person, the debates when greenbacks were first issued as legal tender: who opposed them, why you supported them as a friend of labor, and what their friends promised.","Context:
+Date: 1869
+Audience: adult
+
+Question:
+Recount, in the first person, the debates when greenbacks were first issued as legal tender: who opposed them, why you supported them as a friend of labor, and what their friends promised.",,
+57,HX4Q88_p:0,narration,integrated_present,answer type,"In a speech, recount how Charles Sumner came to enter the United States Senate in 1851, and what coincided with his arrival.","Context:
+Date: 1874
+Genre: speeches
+Audience: adult
+Author gender: male
+
+Question:
+Recount how Charles Sumner came to enter the United States Senate in 1851, and what coincided with his arrival.",,
+58,HNP4ZZ_p:1,narration,persona,answer type,"You are a man writing fiction in the middle of the nineteenth century.
+Narrate the scene of a young mother, long parted from her infant daughter, being brought the child and thanking the housekeeper and young wife who had cared for it.","Context:
+
+Question:
+Narrate the scene of a young mother, long parted from her infant daughter, being brought the child and thanking the housekeeper and young wife who had cared for it.",,
+59,HN1HY7_p:0,narration,period_voiced,answer type,"Tell me a story, in a boy's own voice, of how his chum woke him with a rope he took for a snake, and how he then offered to carry the chum's love letter up to a girl named Julie.","Context:
+Date: 1916
+Genre: fiction
+Audience: adult
+Author gender: male
+
+Question:
+In a boy's own voice, recount how his chum woke him with a rope he took for a snake, and how he then offered to carry the chum's love letter up to a girl named Julie.",,
+60,32044019170026_p:0,narration,source_attributed,answer type,"How would an autobiography of the 1870s recount an anecdote of Daniel Webster visiting, unrecognized, a tenant on his own neglected farm and asking her about its owner?","Context:
+Date: 1877
+Genre: autobiography
+Audience: adult
+
+Question:
+Recount an anecdote of Daniel Webster visiting, unrecognized, a tenant on his own neglected farm and asking her about its owner.",,
+61,HXHHCB_p:0,procedure,integrated_present,answer type,"How does an electric central station collect from customers who fail to pay their bills, including chronic delinquents?","Context:
+Date: 1911
+Audience: adult
+
+Question:
+How does an electric central station collect from customers who fail to pay their bills, including chronic delinquents?",,
+62,32044102827029_p:3,procedure,source_attributed,answer type,"According to a book published in 1907, how should a tin of young seedling trees be prepared and the individual trees removed from it for planting out?","Context:
+Date: 1907
+Audience: adult
+
+Question:
+How should a tin of young seedling trees be prepared and the individual trees removed from it for planting out?",,
+63,HN6CS9_p:2,procedure,header_past,answer type,"{date: middle of the nineteenth century}
+How could a mathematician who was not at the equator determine atmospheric refraction from the curves stars traced round the pole, and so build up a table of refraction?","Context:
+Genre: textbook
+Audience: adult
+Author gender: male
+
+Question:
+How can a mathematician who is not at the equator determine atmospheric refraction from the curves stars trace round the pole, and so build up a table of refraction?",,
+64,AH4MFR_p:2,procedure,persona,answer type,"You are writing a catechism for Latter-day Saint children in the 1870s.
+How is the wine of the sacrament administered?","Context:
+Date: 1877
+Genre: religious writing
+Audience: juvenile
+
+Question:
+How is the wine of the sacrament administered among the Latter-day Saints?",,
+65,32044026488916_p:3,procedure,header_present,answer type,"{date: 1850s}
+How should garden peas be sown, protected from frost, and supported?","Context:
+Date: 1855
+Audience: adult
+
+Question:
+How should garden peas be sown, protected from frost, and supported?",,
+66,32044019688613_p:1,procedure,period_voiced,answer type,"In a textbook of plane geometry, how do you find the radius of a circle equal to the sum or the difference of two given circles?","Context:
+Date: 1841
+Genre: textbook
+Audience: adult
+
+Question:
+How do you find the radius of a circle equal to the sum or the difference of two given circles?",,
+67,32044091915108_p:1,recommendation,source_attributed,answer type,What would a legal treatise on building cases advise a contractor to do when delays caused by the owner or by other contractors threaten to increase his expenses?,"Context:
+Date: 1894
+Genre: law reports
+Audience: adult
+
+Question:
+What should a contractor do when delays caused by the owner or by other contractors threaten to increase his expenses?",,
+68,AH5SW8_p:1,recommendation,persona,answer type,"You are writing a guide for church Bible-school workers in the 1920s.
+How might a congregation hold an indoor picnic that serves as a reunion and rally for its Bible school?","Context:
+Date: 1921
+Genre: practical guide
+Audience: adult
+
+Question:
+How might a congregation hold an indoor picnic that serves as a reunion and rally for its Bible school?",,
+69,HNQI13_p:1,recommendation,header_past,answer type,"Context: a book published around 1846.
+What did the writer advise preachers to do to escape the charge of dulness in their sermons?","Context:
+Date: 1848
+Genre: essays
+Audience: adult
+Author gender: male
+
+Question:
+How should preachers escape the charge of dulness in their sermons?",,
+70,32044102825296_p:2,recommendation,period_voiced,answer type,"Hay for the lumber camps costs us dear, hauled from far-off settlers who ask what they please; how might owners of remote timber lands cut that expense?","Context:
+Date: 1856
+Genre: essays
+Audience: adult
+
+Question:
+Hay for the lumber camps costs us dear, hauled from far-off settlers who ask what they please; how might owners of remote timber lands cut that expense?",,
+71,32044025019282_p:3,recommendation,integrated_present,answer type,"If learning and eloquence cannot win spiritual freedom, what does the Bhagavad Gita teach is the one thing needful for it?","Context:
+Date: 1918
+Genre: religious writing
+Audience: adult
+
+Question:
+If learning and eloquence cannot win spiritual freedom, what does the Bhagavad Gita teach is the one thing needful for it?",,
+72,32044019331222_p:2,recommendation,header_present,answer type,"{date: 1898}
+What basic conditions should a book-lover meet in housing his library, and what space-saving practice should he shun?","Context:
+Genre: writing on the social question
+Audience: adult
+Author gender: male
+
+Question:
+What basic conditions should a book-lover meet in housing his library, and what space-saving practice should he shun?",,
+73,32044086336476_p:0,reply,source_attributed,answer type,"How might a government report record the testimony of a town agent who bought naval recruits from brokers Deering & Co. and Delany & Co., when he is asked, ""Did you know, or had you any belief that the monies you were paying for these men was for bounties advanced by them to the men?"" How does he answer?","Context:
+Date: 1871
+Genre: government report
+Audience: adult
+
+Question:
+A town agent who bought naval recruits from brokers Deering & Co. and Delany & Co. is asked, ""Did you know, or had you any belief that the monies you were paying for these men was for bounties advanced by them to the men?"" How does he answer?",,
+74,HN2KSE_p:1,reply,persona,answer type,"You are writing a novel in the 1870s.
+A young woman who has written a novel, with a fair and charming heroine, asks her teasing cousin, ""Shall I read you a chapter or two, Geoff?"" How might he reply?","Context:
+Date: 1873
+Audience: adult
+
+Question:
+A young woman who has written a novel, with a fair and charming heroine, asks her teasing cousin, ""Shall I read you a chapter or two, Geoff?"" How might he reply?",,
+75,HL47A6_p:2,reply,header_present,answer type,"Context: a 1915 constitutional convention debate.
+Mr. Wagner charged that the proposal would prohibit laws like the widow's pension law, and Mr. Betts replied: 'You say that in this proposal he intends to prohibit it. Is not the proposal to let the voters say whether they will grant it or not?' How does Mr. Wagner respond?","Context:
+Date: 1915
+Audience: adult
+
+Question:
+Mr. Wagner charged that the proposal would prohibit laws like the widow's pension law, and Mr. Betts replied: 'You say that in this proposal he intends to prohibit it. Is not the proposal to let the voters say whether they will grant it or not?' How does Mr. Wagner respond?",,
+76,HXDM2V_p:1,reply,integrated_present,answer type,"In a novel by a writer of fiction, a young rope-dancer asks old Pedro, his fellow performer, for his daughter Inez's hand. Pedro answers, ""Yes, with all my heart, if she is willing... It has given me many an aching thought to think I should one day or other be obliged to lose her, but I shall now have two children instead of one."" How might the young man reply?","Context:
+Date: 1834
+Genre: fiction
+Audience: adult
+
+Question:
+A young rope-dancer asks old Pedro, his fellow performer, for his daughter Inez's hand. Pedro answers, ""Yes, with all my heart, if she is willing... It has given me many an aching thought to think I should one day or other be obliged to lose her, but I shall now have two children instead of one."" How might the young man reply?",,
+77,HN1DZ2_p:2,reply,period_voiced,answer type,"In a story, a young woman named Florence questions Browning, an irrigation farmer, about his water; he explains that the hydrants on the tract take turns and that the flow depends on which others are open. She asks, ""You don't get as much as you want, then?"" How might Browning answer?","Context:
+Date: 1897
+Genre: fiction
+Audience: adult
+
+Question:
+A young woman named Florence questions Browning, an irrigation farmer, about his water; he explains that the hydrants on the tract take turns and that the flow depends on which others are open. She asks, ""You don't get as much as you want, then?"" How might Browning answer?",,
+78,HN6LES_p:3,reply,header_present,answer type,"Context: a novel from the 1890s.
+Mr. St. Quintin, an infrequent caller, apologizes to Marietta, wife of the M.P. Lionel Mallet, in her London drawing-room: ""I thought I should find Mallet at home; I wanted rather particularly to see him. But they tell me he is sure to be in soon."" How does Marietta reply?","Context:
+
+Question:
+Mr. St. Quintin, an infrequent caller, apologizes to Marietta, wife of the M.P. Lionel Mallet, in her London drawing-room: ""I thought I should find Mallet at home; I wanted rather particularly to see him. But they tell me he is sure to be in soon."" How does Marietta reply?",,
+79,HNCC9A_p:1,rule,header_present,answer type,"{date: 1914, genre: government (report)}
+Under the recommended appropriation for New York's state excise department, which judgments may be paid from state funds, and how much is allotted for them?","Context:
+
+Question:
+Under the recommended appropriation for New York's state excise department, which judgments may be paid from state funds, and how much is allotted for them?",,
+80,32044009811993_p:1,rule,header_past,answer type,"Context: a history published in the 1910s.
+What was required, from 1804, before a schoolmaster could be employed in Princeton, Massachusetts, and how long did that arrangement last?","Context:
+
+Question:
+What was required, from 1804, before a schoolmaster could be employed in Princeton, Massachusetts, and how long did that arrangement last?",,
+81,32044097049795_p:1,rule,source_attributed,answer type,"According to a civics textbook of the 1910s, does a bill become law once it has passed both houses of a state legislature?","Context:
+
+Question:
+Does a bill become law once it has passed both houses of a state legislature?",,
+82,32044058204009_p:3,rule,persona,answer type,"You are a man writing about Walmer Castle in the late nineteenth century.
+On what condition were the meadows bought by Lord Liverpool added to the castle grounds?","Context:
+Date: 1894
+Genre: history
+Audience: adult
+Author gender: male
+
+Question:
+On what condition were the meadows bought by Lord Liverpool added to the grounds of Walmer Castle?",,
+83,32044078440880_p:1,rule,integrated_present,answer type,"In an 1870 law case, when does a grantor's handing a deed to the grantees for their use amount to a complete delivery, even if he kept it himself at all other times?","Context:
+
+Question:
+When does a grantor's handing a deed to the grantees for their use amount to a complete delivery, even if he kept it himself at all other times?",,
+84,HL2O6N_p:0,rule,period_voiced,answer type,"What must a mutual insurance company possess before it can be licensed to do business in New Hampshire, as a government report on the insurance laws might set it out?","Context:
+Date: 1919
+Genre: government report
+Audience: adult
+
+Question:
+What must a mutual insurance company possess before it can be licensed to do business in New Hampshire?",,
+85,HNX1MM_p:2,short fact,source_attributed,answer type,"According to a chemistry text of 1831, what specific gravity at 68° did Lowitz and Richter reach when concentrating alcohol by distillation?","Context:
+Date: 1831
+Genre: scientific, technical, or medical treatise
+Audience: adult
+
+Question:
+What specific gravity at 68° did Lowitz and Richter reach when concentrating alcohol by distillation?",,
+86,32044103133757_p:3,short fact,integrated_present,answer type,"According to a treatise on stones and marbles, who re-discovered in 1849 the ancient quarries from which onyx marble was once extracted for Rome and Carthage?","Context:
+
+Question:
+Who re-discovered in 1849 the ancient quarries from which onyx marble was once extracted for Rome and Carthage?",,
+87,HN5H8M_p:2,short fact,header_present,answer type,"{date: 1919}
+Which nation has governed Alsace and Lorraine since 1871, and how has it treated the provinces and their people?","Context:
+Date: 1919
+Genre: textbook
+Audience: adult
+Author gender: male
+
+Question:
+Which nation has governed Alsace and Lorraine since 1871, and how has it treated the provinces and their people?",,
+88,TZ17KR_p:2,short fact,header_past,answer type,"{date: around 1851}
+In 1848, what was the annual subscription paid by members of the American Association for the Advancement of Science?","Context:
+Date: 1848
+Genre: scientific journal
+
+Question:
+What is the annual subscription paid by members of the American Association for the Advancement of Science?",,
+89,HNVJRH_p:2,short fact,period_voiced,answer type,"Which country now leads the world in the production of iron, and how have its iron makers fared against their competitors since 1860?","Context:
+Date: 1907
+Audience: adult
+
+Question:
+Which country now leads the world in the production of iron, and how have its iron makers fared against their competitors since 1860?",,
+90,32044074308511_p:0,short fact,persona,answer type,"You are a writer on the drink question as a social and political issue in 1917.
+Before the 1916 general election, how many American states had state-wide prohibition, and which were they?","Context:
+Date: 1917
+Genre: writing on the social question
+Audience: adult
+Author gender: male
+
+Question:
+Before the 1916 general election, how many American states had state-wide prohibition, and which were they?",,
+91,HN2C1H_p:1,verse,source_attributed,answer type,"How would a writer of the 1920s quote verses in which a poet imagines growing rich or old and building a deep-thatched house in the Sussex woods, near the sea, to drink with his boyhood friends?","Context:
+Date: 1925
+Genre: scientific, technical, or medical treatise
+Audience: adult
+
+Question:
+Quote verses in which a poet imagines growing rich or old and building a deep-thatched house in the Sussex woods, near the sea, to drink with his boyhood friends.",,
+92,HX5286_p:0,verse,header_present,answer type,"Context: a book of poetry published around 1855.
+Write the opening stanza of a sorcerer's incantation, naming the dark, moonless night of livid lightning, marsh-lights, bats and shrieking winds as the hour when his victim's soul shall be his.","Context:
+Date: 1853
+Genre: poetry
+Audience: adult
+Author gender: male
+
+Question:
+Write the opening stanza of a sorcerer's incantation, naming the dark, moonless night of livid lightning, marsh-lights, bats and shrieking winds as the hour when his victim's soul shall be his.",,
+93,HXDGXI_p:2,verse,integrated_present,answer type,"Write the opening stanzas of a poem from the first decade of the twentieth century in which the speaker, fearing death will find his work unfinished, appeals to Time, for whom a year is nothing but for whom seconds are eternity.","Context:
+Date: 1908
+Genre: poetry
+Audience: adult
+
+Question:
+Write the opening stanzas of a poem in which the speaker, fearing death will find the work unfinished, appeals to Time, for whom a year is nothing but for whom seconds are eternity.",,
+94,HNNEUS_p:0,verse,persona,answer type,"You are a poet writing in the 1840s.
+Write a stanza, opening with the refrain ""Near thee!"", telling a man how his wife will stand by him when friends forsake him and fortune frowns.","Context:
+Date: 1846
+Genre: poetry
+Audience: adult
+
+Question:
+Write a stanza, opening with the refrain ""Near thee!"", telling a man how his wife will stand by him when friends forsake him and fortune frowns.",,
+95,HN1WDZ_p:1,verse,period_voiced,answer type,"Will you write us a stanza of poetry for the nation's hundredth year, in which the bells peal out and God is asked to guide a proud people away from bloodshed and vain ambition?","Context:
+Date: 1881
+Genre: poetry
+Audience: adult
+
+Question:
+Will you write us a stanza for the nation's hundredth year, in which the bells peal out and God is asked to guide a proud people away from bloodshed and vain ambition?",,
+96,HW3C7C_p:1,verse,source_attributed,answer type,"How might a poem published in 1913 follow a woman from childhood to the grave through scenes beside a rose bush, with the refrain 'And the years glide by'?","Context:
+
+Question:
+How might a poem follow a woman from childhood to the grave through scenes beside a rose bush, with the refrain 'And the years glide by'?",,
+97,32044086892536_p:1,verse,persona,rare path,"You are a poet writing in the 1910s.
+Write a six-line stanza describing the spirit of the crucified Christ slowly leaving His tortured body in the tomb at dawn, spreading its wings and singing of having told the truth unto death.","Context:
+Date: 1916
+Genre: poetry
+Audience: adult
+Author gender: male
+
+Question:
+Write a six-line stanza describing the spirit of the crucified Christ slowly leaving His tortured body in the tomb at dawn, spreading its wings and singing of having told the truth unto death.",,
+98,HN1VKC_p:0,verse,source_attributed,rare path,"How might an American critic and architect, writing poetry for children, voice a little city child explaining in rhymed stanzas why he would rather spend the winter in town than in the country?","Context:
+Date: 1921
+Genre: poetry
+Audience: juvenile
+Author gender: female
+
+Question:
+Voice a little city child explaining in rhymed stanzas why he would rather spend the winter in town than in the country.",,
+99,32044080898430_p:2,verse,header_present,rare path,"Context: a poem.
+Write closing couplets declaring that poet, patriot and scholar are friends, not foes, and that their aims are one.","Context:
+Date: 1845
+Genre: poetry
+Audience: adult
+
+Question:
+Write closing couplets declaring that poet, patriot and scholar are friends, not foes, and that their aims are one.",,
+100,HX51R9_p:2,narration,source_attributed,rare path,"How might a late-nineteenth-century drama stage a scene, with its directions, in which a suspicious husband creeps into an empty room, reads aloud an anonymous note about his wife's secret meeting, laments her betrayal, and hides when someone approaches?","Context:
+
+Question:
+Stage a scene, with its directions, in which a suspicious husband creeps into an empty room, reads aloud an anonymous note about his wife's secret meeting, laments her betrayal, and hides when someone approaches.",,
+101,32044019578582_p:0,verse,header_present,rare path,"Context: a poem.
+Write two stanzas of defiance in the voice of a Seminole warrior who swears to hate and fight the American soldiers pursuing him until he dies, never asking quarter.","Context:
+Date: 1867
+Genre: poetry
+Audience: adult
+
+Question:
+Write two stanzas of defiance in the voice of a Seminole warrior who swears to hate and fight the American soldiers pursuing him until he dies, never asking quarter.",,
+102,32044052820081_p:1,verse,source_attributed,rare path,"How might a collection of hymns and songs published in 1876 voice a short hymn to the Spirit of Mercy, Truth, and Love, praying that God's glory be sung in every clime and that the Spirit preside over the Church?","Context:
+Date: 1876
+Genre: songs
+Audience: adult
+
+Question:
+Write a short hymn to the Spirit of Mercy, Truth, and Love, praying that God's glory be sung in every clime and that the Spirit preside over the Church.",,
+103,32044105544118_p:0,recommendation,header_past,rare path,"Context: a document on statute law.
+How should the law requiring national bank directors to reside in the bank's State have been changed, and why?","Context:
+Date: 1908
+Genre: statutes
+Audience: adult
+
+Question:
+How should the law requiring national bank directors to reside in the bank's State be changed, and why?",,
+104,32044082168915_p:2,rule,integrated_present,rare path,"Under an 1843 New York act incorporating the Alliance Mutual Insurance Company, which sections of the 1842 act incorporating the Atlantic Mutual Insurance Company are made part of the new charter?","Context:
+
+Question:
+Under the New York act incorporating the Alliance Mutual Insurance Company, which sections of the 1842 act incorporating the Atlantic Mutual Insurance Company are made part of the new charter?",,
+105,32044105549331_p:0,narration,integrated_present,rare path,"In a society journal of the 1830s, the managers of a new South Boston temperance society recount in their first annual report how the society came to be founded and what they did to make it known to the inhabitants.","Context:
+Genre: journal of a learned society
+Audience: adult
+
+Question:
+As the managers of a new South Boston temperance society, recount in your first annual report how the society came to be founded and what you did to make it known to the inhabitants.",,
+106,HWWWS4_p:2,short fact,integrated_present,rare path,"According to an American political scientist's account, which states, as of 1922, had ever departed from the two-chambered legislature, and during what years?","Context:
+
+Question:
+Which American states have ever departed from the two-chambered legislature, and during what years?",,
+107,32044098883077_p:1,argument,persona,rare path,"You are an American writing your autobiography around 1888, recalling your report on a proposed international silver coinage.
+Why would minting an international silver dollar that contains its full face value in bullion not solve the problem?","Context:
+Date: 1891
+Genre: autobiography
+Audience: adult
+
+Question:
+In a proposed international silver coinage, why would minting an international silver dollar that contains its full face value in bullion not solve the problem?",,
+108,HXT9L3_p:2,narration,persona,rare path,"You are writing a memoir of a distinguished man in the 1850s.
+Recount an occasion when a committee, bringing along his physician, tried to coax him into joining a public procession despite his pleas of ill health.","Context:
+Date: 1859
+Genre: memoir
+Audience: adult
+Author gender: male
+
+Question:
+Recount an occasion when a committee, bringing along his physician, tried to coax a distinguished man into joining a public procession despite his pleas of ill health.",,
+109,32044083025957_p:1,exhortation,integrated_present,rare path,"In an 1848 address preserved in a government report, how might the leader of newly independent Liberia close by urging his people to acknowledge and depend upon God's protection?","Context:
+Date: 1848
+Genre: government report
+
+Question:
+How might the leader of newly independent Liberia close an address by urging his people to acknowledge and depend upon God's protection?",,
+110,32044017965641_p:2,judgment,header_present,rare path,"Context: a book published in 1920.
+How should Sir Michael O'Dwyer's conduct as Lieutenant-Governor of the Panjab, and his view that British rule in India rests on force, be judged?","Context:
+Date: 1920
+Genre: biography
+Audience: adult
+Author gender: male
+
+Question:
+How should Sir Michael O'Dwyer's conduct as Lieutenant-Governor of the Panjab, and his view that British rule in India rests on force, be judged?",,
+111,HWKM9G_p:2,argument,header_past,rare path,"{genre: essays}
+Why was it disputed that the Dean of Canterbury had given a fair sample of the instances of ambiguity that Mr. Moon cited from his essay on the Queen's English?","Context:
+Date: 1868
+Genre: essays
+Audience: adult
+
+Question:
+Why is it disputed that the Dean of Canterbury has given a fair sample of the instances of ambiguity that Mr. Moon cites from his essay on the Queen's English?",,

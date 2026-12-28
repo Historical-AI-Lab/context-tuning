@@ -672,3 +672,11 @@ all paired by question on the 1,469 eval pairs; nats per 100 characters, author-
 - **Date effect grows with distance** (change 0.14, 0.45, 0.69, 0.79 at ~20–80 years). Most of
   the new sensitivity is to dates that are **too early** for the answer (base 0.13, change +0.71);
   the base already penalized dates too late (0.48, change +0.15).
+
+## 2026-12-28: v2 genre corrections, rows 301–302
+
+Two more v2 genre corrections, found in the structured-SFT review (details in
+structured-sft/assistant-lab-notebook.md): Weld's *Parsing book* and H. N. Coleridge's
+*Introductions to the study of the Greek classic poets* change from poetry to textbook.
+4 train pairs move into instruction 1831–50 (SFT-only), so the restricted and matched
+sets go from 6,839 to 6,835. No other column changed.

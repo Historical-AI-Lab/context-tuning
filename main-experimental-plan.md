@@ -273,31 +273,33 @@ We decide which fields to include in a question using this algorithm:
 
     Date: 0.85 chance of inclusion
     Genre: 0.85 chance of inclusion
-    Audience: 0.6 chance of inclusion
+    Audience: 0.85 chance of inclusion
     Author gender: 0.6 chance of inclusion
 
-The logic here is that fields with few values (e.g. just m/f or adult/juvenile) don't need to be included at a high rate in order to get a large number of examples. Fields like date and genre have more values, and need a high rate of inclusion (although we still ensure some dropout). A known issue with this algorithm is that examples will not be distributed uniformly across 0, 1, 2, 3, or 4 fields present. (The number at 1 may be lowest.) But that's probably okay.
+The logic here is that fields with few values (e.g. just m/f) don't need to be included at a high rate in order to get a large number of examples. Fields like date and genre have more values, and need a high rate of inclusion (although we still ensure some dropout). Audience is included at a high rate because there's a disproportion between values and we want to ensure "juvenile" is represented. A known issue with this algorithm is that examples will not be distributed uniformly across 0, 1, 2, 3, or 4 fields present. (The number at 1 may be lowest.) But that's probably okay.
 
 Before actually implementing this sampling logic, mock it up with actual rates of fields known or not known in the genotype to get a distribution across number of fields, and an estimate of the number of questions that will have each field expressed.
 
 ### question_hardcodes
 
-Some questions include metadata in a way that is unavoidable and desirable. E.g., "In 1891, which government controlled the province of Alsace?" It is not actually possible to specify this question while removing the chronological condition. It's not just that the answer will depend on the condition (which is often true), but that a respondent may not understand the question without it.
+Some questions include metadata in a way that is unavoidable and desirable. For instance, performance-structured instructions like "Write a stanza about ..." clearly imply the genre of poetry. There are lots of places where narration might happen outside fiction, but a "stanza" specifies poetry. Similarly, "Write a letter" specifies letters.
 
-A similar problem emerges with performance-structured questions like "Write a stanza about ..." The genre here is clearly poetry. There are lots of places where narration can happen outside fiction, but a "stanza" specifies poetry. Similarly, "Write a letter" specifies letters.
-
-These genre fields are in effect hardcoded by the question. As we rework our existing SFT dataset into a structured format where context is separated from the question, we should keep track of metadata fields that cannot be extricated from the question, as a dictionary of question_hardcodes. These field values must be expressed if we're building a dataset where the field can be expressed.
+These genre fields are in effect hardcoded by the question. As we rework our existing SFT dataset into a structured format where context is separated from the question, we should keep track of metadata fields that cannot be extricated from the question, as a dictionary of question_hardcodes. These field values must be expressed in a context where where the field can be expressed -- not, for instance, in the case of a question deliberately sampled to have zero metadata fields (the 0.1 chance), or in the metadataless version of the dataset.
 
 *A worked example:* Consider the existing question "How would a Boston Unitarian minister, in an 1861 sermon, argue for the necessity of the Civil War?" We could subtract the word "Boston," but there's little point in doing that because we would then need to specify "which civil war?" Also we can't rewrite this as just "Was the Civil War necessary?" because the question format is designed to signal that the answer will take the form of *argument* rather than just *judgment*. It's thus hard to avoid the format "How would a [blank] argue ..." which requires some social specification. A reasonable way to restructure this for our new format is
 
 question: "How would a Boston Unitarian argue for the necessity of the Civil War?"
 question_hardcodes: {'author_nationality': US}
 
-The chronological specification (1861), and the genre (sermon), and author occupation (minister), can be removed from the question and left up to sampling. But nationality would be hard to remove; it is deliberately allowed to remain implied by the question. We therefore include nationality in question_hardcodes, because there is no real way to exclude nationality here. To avoid any risk of confusion it should also always be included explicitly in the metadata prefix.
+The chronological specification (1861), and the genre (sermon), and author occupation (minister), can be removed from the question and left up to sampling. But nationality would be hard to remove; it is deliberately allowed to remain implied by the question. We therefore include nationality in question_hardcodes, because there is no real way to exclude nationality here.
 
-In this case, since nationality is not a field included in supervised tuning, it's not of importance for most experiments. But if this question appeared in the eval set for RQ3 it could matter that we know this is not a question where nationality can be omitted.
+In this case, since nationality is not a field included in supervised tuning, it's not of importance for most experiments. It won't ordinarily appear in the metadata prefix. But if this question appeared in the eval set for RQ3, where we do add author nationality and occupation, it would matter that we know this is not a question where nationality can be omitted.
 
 One consequence of the hard-coding is that there may be one or two genres (poetry, perhaps letters) where it is difficult or impossible to measure discrimination, because all or almost all of the examples are hard-coded. In that case let's just note that those genres have been excluded from the discrimination measure for genre. Information gain should still be possible to measure, as long as there is at least one field expressed in the question that is not hard-coded.
+
+### the terminus post quem
+
+Occasionally a question will implicitly date itself by describing an event with a well-known date. E.g., a question that asks about "the battle of Chickamauga" cannot well have been written before 1863. In cases like this we record a terminus post quem. It never appears in the metadata prefix, but it will be used when measuring discrimination to prevent sampling an obviously false date (1832).
 
 ### The metadataless SFT dataset
 
@@ -353,7 +355,7 @@ We define discrimination in a simple, realistic sense as the difference in likel
 We subtract from this likelihood the average likelihood of the passage under other, randomly selected, mismatched contexts, drawn from the "genotypes" of other works in the dataset (restricted to SFT fields). This preserves naturally occurring correlations between fields. If it's not too expensive, let's sample five different contexts for each work in the eval set, following these constraints
 
 - The alternative context must differ in at least one substantive value.
-- It must be compatible with question_hardcodes.
+- It must be compatible with question_hardcodes and with the terminus_post_quem.
 - It should contain the same fields as the correct context.
 - The alternatives should be sampled once and reused across all models.
 
@@ -366,7 +368,7 @@ These measurements are calculated per field, and apply to all works in the eval 
 We construct three conditions: 
 - first, likelihood conditioned by the full metadata prefix with the correct value (already measured for information gain)
 - second, likelihood conditioned by the metadata prefix with this field absent
-- third, likelihood conditioned by the metadata predix with an alternate, randomly sampled value for this field
+- third, likelihood conditioned by the metadata predix with an alternate, randomly sampled value for this field (consistent with the terminus_post_quem if one exists and the field is "date")
 
 We sample the alternate value proportional to empirical prevalence of values in the SFT dataset, excluding the real value. This will mean in practice, for binary fields like audience and gender, that we simply flip the value. For date, it means uniform sampling across the century (excluding the correct date)
 

@@ -1,0 +1,303 @@
+n,barcode,genre_top,genre_sub,conf,note
+1,HX2XWP,government,report,sure,senate investigating committee testimony and report
+2,32044019320084,travel,geography,likely,Ordnance Survey memoir: topographical description of a county
+3,32044009900218,government,report,sure,Senate miscellaneous document
+4,HWH1ZB,government,report,sure,Committee of Claims report
+5,32044086356003,politics,,sure,party campaign address
+6,32044014070437,government,legislative journal,sure,appendix to senate journal
+7,32044086433646,travel,travelogue,likely,Stansbury expedition narrative issued as govt report (policy P1)
+8,HNNGY2,law,statutes,sure,act of parliament
+9,HWIST6,politics,social question,sure,temperance campaign pamphlet
+10,32044086456928,law,statutes,likely,treaty text
+11,32044018993238,speeches,,likely,proceedings of a commemorative dinner (addresses)
+12,LI2QR6,government,report,sure,governor's message
+13,32044086367414,history,,likely,town memorial volume; answers narrate local war effort
+14,HXG9C5,government,legislative journal,sure,
+15,32044081988693,government,report,sure,official correspondence on exposition
+16,32044072259609,government,report,sure,presidential message with documents
+17,HNF874,government,legislative journal,sure,
+18,32044019017417,history,,likely,history of the Quartermaster's Department (P1)
+19,32044012739751,government,report,sure,despatches and Privy Council minutes
+20,32044086969565,government,report,sure,
+21,32044081328411,guide,,likely,emigrants' handbook to British Columbia
+22,32044072260318,government,report,likely,official state resources handbook
+23,HX3V5J,diary,,sure,Queen Victoria's Highland journal
+24,32044102823119,law,statutes,sure,
+25,32044097001044,textbook,,sure,arithmetic lessons
+26,HX26JL,government,report,sure,
+27,32044102886264,law,statutes,sure,
+28,32044102886173,law,statutes,likely,administrative regulations under an act
+29,HL5HZM,government,report,sure,commission report
+30,LI2F3D,government,report,sure,
+31,32044011616513,history,,likely,battle history by park commission (P1)
+32,32044079403135,government,report,sure,
+33,32044027304716,law,statutes,sure,
+34,HN3DZE,guide,,likely,rifle manual (P1)
+35,32044089357461,guide,,likely,sailing directions (P1)
+36,HNQJIB,guide,,likely,sailing directions (P1)
+37,HNQJID,guide,,likely,sailing directions (P1)
+38,LI2FJQ,government,report,likely,city budget
+39,HNUER2,law,statutes,sure,statutory rules and orders
+40,32044097633853,government,report,sure,
+41,32044014799522,religion,,sure,church dedication services (hymns)
+42,HNTC27,government,report,sure,
+43,32044082065251,reference,catalogue,likely,state listing of farms for sale
+44,HX3RZR,history,,likely,regimental history of Indiana flags (P1)
+45,HN3N4W,religion,,sure,Canons of Dort
+46,32044011653383,government,report,likely,state papers on nullification (proclamations; acts)
+47,32044005563028,politics,social question,likely,defence of prison system
+48,32044086336179,law,,sure,court rules
+49,32044086408184,law,cases,sure,argument before Court of Appeals
+50,HNXXCU,law,,likely,company charters (+ promotional letter on coal)
+51,HNQIJE,politics,political theory,sure,political society declaration
+52,32044051132470,history,,approved,Hare's 'Edict of Nantes': polemical-historical essay; religion or history?
+53,32044082168915,law,statutes,sure,act of incorporation
+54,HN6F9I,none,,approved,'The constitution' (Clarkson): metaphysical speculation; no genre fits
+55,32044021075809,law,statutes,sure,city charter act
+56,HW6X6N,politics,international affairs,likely,polemic on Sicilian constitutions and Palmerston
+57,32044010293124,politics,social question,likely,emigration and prison discipline
+58,32044010247385,law,,likely,asylum incorporation act and by-laws
+59,HWAFXV,law,statutes,sure,Post Office laws and regulations
+60,HL4P4S,law,,sure,legal form book
+61,32044091857433,treatise,STM,likely,patent building block: technical promotional pamphlet
+62,HNI44H,law,,sure,court rules
+63,HL544G,law,,likely,parliamentary standing orders
+64,32044108072133,law,,sure,court rules
+65,HL4XIC,government,report,sure,select committee testimony
+66,32044053445714,government,report,likely,public document: registers' returns
+67,32044014286025,law,,likely,burial ground rules
+68,HWHU5X,politics,,likely,open letter attacking a fisheries bill
+69,32044088959606,law,,likely,charter and rules of a home
+70,HL47VU,law,statutes,sure,state constitution
+71,32044097417935,law,,sure,attorney-general's opinion
+72,HWG55F,government,report,likely,extracts of parliamentary evidence on salmon fisheries
+73,HL4CRB,law,statutes,sure,annotated acts
+74,HB261E,law,,likely,railroad company regulations
+75,HL4NMA,law,statutes,sure,
+76,HNJZ34,politics,,likely,Taché's polemic on the amnesty question
+77,HNSPHK,history,,sure,Trollope: papal conclaves
+78,HNH6A2,religion,,sure,Friends' meetings constitution
+79,HL4MMN,law,statutes,sure,
+80,HL3VIL,law,,sure,paper on court jurisdiction
+81,32044081921389,law,,sure,legal brief
+82,HL3EPK,law,,sure,court rules
+83,HX4I6K,law,,likely,review of apportionment act's constitutionality
+84,HXQ7S9,textbook,,likely,answers to technical examination questions
+85,32044106449150,law,cases,likely,Bering Sea arbitration proceedings
+86,HL3XWX,law,statutes,sure,
+87,32044055041586,government,report,sure,Lexow committee
+88,HL4WZ4,law,,sure,court rules
+89,HN6U8C,politics,social question,likely,Catholic polemic on school ordinance
+90,HX51DI,history,,sure,archaeology of Roman forts
+91,32044097683338,law,,sure,court rules
+92,HL47A6,speeches,debates,sure,constitutional convention debate
+93,32044080798408,politics,economics,likely,brief to Ways and Means on flour law
+94,HL27OJ,law,statutes,sure,regulations under an act
+95,32044032165078,law,,sure,
+96,32044032113144,law,,likely,city planning law pamphlet
+97,32044018951913,government,report,likely,Sankey coal commission reports
+98,TZ1ITJ,none,,approved,Kentucky superstitions: folklore collection; no genre fits
+99,32044053624805,law,,sure,
+100,HL3BB1,law,statutes,sure,
+101,HL28MS,law,statutes,sure,
+102,HL4IJD,law,statutes,sure,
+103,32044032235392,politics,economics,likely,tax proposal pamphlet
+104,32044032120032,politics,,likely,pamphlet opposing a constitutional amendment
+105,32044031726045,law,,sure,constitutionality of zoning laws
+106,HNEB3B,law,statutes,sure,revenue act
+107,HNTC1T,politics,social question,likely,survey of a juvenile court
+108,HX4DXR,law,cases,sure,review of a Supreme Court term
+109,32044030144760,periodical,society journal,likely,annual meeting of an education association
+110,32044019248327,biography,,sure,Life of John Eliot
+111,AH4ZTI,religion,,sure,household prayers
+112,HN6B4K,fiction,stories,sure,Rollo books (juvenile)
+113,HN82MD,biography,,sure,Daniel Boone for young readers
+114,32044058279829,periodical,society journal,likely,Shakespeare Society publications (scholarly editions)
+115,HN5WC2,textbook,,sure,shorthand instructor
+116,32044100038637,textbook,,sure,English grammar for colleges and schools
+117,HXDH8X,fiction,stories,sure,juvenile sketches
+118,32044081766388,religion,,likely,a pastor's collected pieces
+119,32044092757699,textbook,,likely,infant-school instruction book
+120,HX5LEG,drama,,sure,dramatization of William Henry letters
+121,HXDLBT,fiction,,likely,Pinkerton detective narrative
+122,HWRPX9,reference,dictionary,likely,English Dialect Society glossary
+123,32044013542006,travel,travel guide,sure,London guide book
+124,HWRHMM,history,,sure,Story of the Nations: Greece
+125,32044043876689,periodical,,likely,symphony concert programmes (a true serial)
+126,HN3ILK,biography,,likely,lives and works of Chaucer Spenser Sidney for young readers
+127,HWRFDW,guide,,likely,pen-drawing manual
+128,32044034748640,essays,,likely,La Farge art lectures/essays
+129,HC4YEE,guide,,approved,nursery hygiene manual by a physician: guide or STM treatise?
+130,32044043947647,biography,,likely,critical study of MacDowell
+131,LI396M,periodical,society journal,likely,convention proceedings
+132,32044097033237,textbook,,likely,school history
+133,HB9JVR,periodical,magazine,likely,company house organ (true serial)
+134,32044034438218,essays,,sure,Roerich essays on art
+135,HNYQ2G,reference,catalogue,sure,auction catalogues
+136,HL2BHL,periodical,,sure,ICC newsletter (true serial)
+137,AH4K4T,religion,,sure,address to the Unitarian community
+138,32044086268620,politics,political theory,sure,open letter on political affairs
+139,HWKZMN,history,,likely,Napoleon's opinions in Council of State (memoir/record)
+140,32044079427613,history,,sure,
+141,32044105322309,history,,sure,
+142,32044086363892,speeches,,likely,remarks at a church society meeting
+143,HX5FB2,fiction,novel,likely,Wreck and ruin: novel of modern society
+144,AH6RLM,politics,political theory,sure,
+145,HNEYV4,politics,economics,sure,
+146,HX2C59,travel,travelogue,likely,council's tour of eastern cities
+147,HWC6D2,periodical,magazine,sure,actually an Atlantic Monthly issue (answers on glaciers and Grossetto)
+148,32044009758897,politics,economics,likely,argument on the future great city
+149,32044004381117,politics,,sure,party platforms
+150,HB0OTV,biography,,sure,Famous London merchants (juvenile)
+151,32044081156556,politics,social question,likely,essays on labour and unionism
+152,32044011636529,history,,sure,
+153,32044058126293,history,,sure,
+154,32044037101201,fiction,,approved,catalogued as Victor Emmanuel's political work but answers are a story about an old sailor: bound-with volume?
+155,32044009721416,religion,,sure,Henry James Sr. theological anthropology
+156,HNYUQ3,politics,economics,sure,Readjuster platform on state debt
+157,HN5Z47,politics,,sure,political newspaper communications
+158,32044081160848,biography,,sure,Life of Edward Miall
+159,32044081201451,politics,political theory,likely,essay on London local government
+160,HN2BX1,lectures,,likely,paper read at a commercial college
+161,32044091967679,guide,,likely,surveying-instrument adjustment manual
+162,HX2X76,biography,,likely,memorial tribute to a merchant
+163,HL57O9,politics,political theory,sure,Bryce
+164,HWA4YE,politics,economics,sure,
+165,HWXKGW,travel,travelogue,sure,Sara Jeannette Duncan round-the-world
+166,HX4QMS,biography,,likely,memorial tribute to a merchant
+167,HNZPFR,politics,political theory,likely,descriptive account of Parliament
+168,HW1XS6,travel,travelogue,likely,war correspondent's field notebook in Cuba
+169,32044032812299,treatise,STM,sure,Hereford earthquake study
+170,FL1KMT,biography,,likely,monograph on Romney
+171,32044014278857,biography,,sure,Rockefeller
+172,HXDEBC,politics,social question,likely,speculative social anthropology
+173,32044011538808,religion,,likely,missionary book on Korea (answers ethnographic)
+174,HNF345,politics,political theory,sure,
+175,32044026649426,treatise,STM,approved,city planning and engineering: STM treatise or politics?
+176,32044036962298,history,,sure,
+177,HB0CZP,textbook,,sure,accounting text
+178,32044020671509,treatise,rump,likely,fourth dimension and survival: parapsychology speculation
+179,32044010240612,politics,social question,likely,Russian peasantry and revolution
+180,HNNH1R,politics,international affairs,sure,
+181,32044012992467,history,,sure,
+182,HB0OA2,textbook,,likely,cost accounting procedure
+183,32044032099848,politics,economics,sure,
+184,32044044485225,politics,international affairs,sure,Keynes
+185,32044096986831,politics,social question,likely,study of school finance
+186,HWWWS4,politics,political theory,sure,
+187,AH4JJG,religion,,sure,
+188,HWJLH3,religion,,sure,
+189,HNNMB8,religion,,sure,
+190,HN5DIJ,religion,,sure,juvenile
+191,HNSSTQ,religion,,likely,Campbell-Purcell debate
+192,HW26SP,travel,travelogue,sure,Urquhart Spirit of the East
+193,HNHK5F,religion,,sure,
+194,32044081812935,religion,,likely,Quaker memorials of deceased Friends
+195,32044037990603,religion,,sure,
+196,AH3ER5,religion,,sure,
+197,AH4GH4,religion,,sure,note: both answers come from publisher's advertisements
+198,HNTUDL,treatise,rump,likely,philosophy (Small Books on Great Subjects)
+199,AH4FX1,religion,,sure,
+200,HWT7SW,religion,,sure,
+201,32044097061675,textbook,,sure,Latin school text (answers from series ads)
+202,AH219P,religion,,sure,
+203,32044074351347,religion,,likely,spiritualism exposed
+204,32044069677912,religion,,sure,
+205,HX2Z2M,religion,,likely,Trinity Church property controversy (legal arguments in a church dispute)
+206,AH4Z1K,religion,,sure,
+207,HWKFAV,fiction,novel,sure,Ingraham biblical novel
+208,HW3CUY,essays,,likely,Jameson: monastic legends in art (art history)
+209,32044081256406,history,,likely,church history (P3)
+210,HX4KGZ,politics,race and slavery,sure,Civil War and slavery pamphlet
+211,32044014352439,treatise,rump,likely,Bain psychology/philosophy (P2)
+212,AH5TYL,religion,,likely,homiletics
+213,HN5GYI,religion,,sure,juvenile catechism
+214,HWKNNS,fiction,novel,sure,Doctor Johns
+215,32044081822165,religion,,sure,
+216,32044086192929,history,,sure,Wheeler History of India vol.
+217,32044052764008,religion,,sure,
+218,32044081780009,history,,likely,Yonge church history (P3)
+219,32044041896010,religion,,likely,comparative mythology
+220,32044081757460,religion,,sure,
+221,32044020696704,religion,,sure,
+222,HWT773,religion,,sure,
+223,AH4IB8,religion,,sure,
+224,32044088742366,religion,,sure,
+225,HNKVXR,religion,,sure,
+226,32044069661247,religion,,sure,
+227,32044020060505,lectures,,likely,Carpenter lecture on automatism
+228,HNUC1T,religion,,sure,Newman letter to Duke of Norfolk
+229,HNP7RP,poetry,,sure,verses with drawings
+230,32044023268949,religion,,likely,Congregational association minutes and papers
+231,HWJSZ8,religion,,sure,
+232,32044058247115,treatise,rump,likely,philosophy (P2)
+233,AH6PSE,essays,,likely,philosophical papers
+234,HNRKEW,religion,,sure,
+235,HNUCRU,religion,,sure,
+236,AH3CBU,essays,,sure,'an octave of essays'
+237,HX2Z3A,religion,,sure,church opening proceedings
+238,HNRPSL,lectures,,likely,papers read before a literary society
+239,AH3FGV,religion,,sure,
+240,32044054756424,religion,,sure,
+241,HNNRR8,guide,,likely,teacher's method for attention training
+242,HW25HF,religion,,sure,New Thought talks
+243,HXP5H6,biography,,likely,Gregory the Great (SPCK)
+244,32044010597276,textbook,,likely,James Briefer Course (answers: brain dissection procedures) (P2)
+245,32044088743406,religion,,sure,
+246,32044086379625,biography,,sure,
+247,AH5VPN,history,,likely,congregation centennial historical discourse
+248,32044028785061,guide,,likely,child-rearing advice
+249,32044010103695,treatise,rump,approved,physician's psychological study of genius (P2: psychology)
+250,HNP7RW,fiction,,approved,Hird 'In search of a religion': answers are dialogue narration; possibly a novel
+251,32044019581032,history,,sure,church history
+252,32044024262651,religion,,sure,
+253,HNMGVR,treatise,STM,likely,comparative animal psychology / natural history (P2)
+254,HNT6M4,history,,likely,antiquarian church customs
+255,HW1WPG,religion,,sure,
+256,HW20IM,treatise,rump,likely,philosophy (P2)
+257,32044081814493,religion,,sure,
+258,HN2BDQ,religion,,sure,
+259,HW5ZPI,essays,,sure,Maeterlinck essays
+260,HN5YXY,treatise,rump,likely,survey of ethical science (P2)
+261,HN3MQL,religion,,likely,Farrar on Seneca Epictetus Aurelius
+262,AH51XH,religion,,sure,
+263,32044017074196,travel,travelogue,likely,Conway pilgrimage to India (travel memoir)
+264,32044033560202,essays,,likely,studies of art and life
+265,32044089036727,biography,autobiography,approved,'Modern witchcraft': answer is a personal marital narrative; autobiography or New Thought tract?
+266,HXTA5G,biography,autobiography,likely,extracts from an autobiographical letter
+267,32044081141244,biography,,sure,Reginald Pole
+268,32044054093125,treatise,rump,likely,Münsterberg philosophy of values (P2)
+269,32044074311432,lectures,,likely,Eliot lecture at Harvard summer school
+270,HNQ5P9,religion,,sure,
+271,HN5EPC,treatise,rump,likely,popular psychotherapy (P2)
+272,32044014227508,essays,,likely,More on Nietzsche
+273,HN87RN,religion,,sure,
+274,AH4KYT,religion,,sure,Christian sociology
+275,HC543U,treatise,STM,sure,psychopathology of hysteria (medicine)
+276,32044020624888,religion,,sure,
+277,AH51YB,religion,,sure,
+278,HNKYU4,religion,,likely,sex worship and symbolism (study of religion)
+279,32044090892290,politics,international affairs,sure,
+280,32044081769663,religion,,sure,Lenten pastoral letter
+281,32044025019282,religion,,sure,
+282,AH45T1,religion,,sure,
+283,AH46QF,religion,,sure,
+284,AH6R55,essays,,likely,Freud essays on war and death
+285,AH5QSE,religion,,sure,
+286,HC28EY,treatise,rump,likely,account of psychoanalysis (P2)
+287,32044017965641,biography,,likely,Wedgwood
+288,32044044476398,religion,,sure,
+289,HNMGAB,treatise,rump,likely,Catholic ethics manual (P2)
+290,HNHWTJ,textbook,,likely,psychology for teachers
+291,32044017243908,religion,,sure,
+292,32044102785185,religion,,sure,religious education manual
+293,AH26C4,religion,,sure,
+294,AH5T9V,religion,,sure,
+295,32044052787173,religion,,sure,
+296,HNFLQI,religion,,sure,synagogue souvenir book
+297,HWH96N,religion,,sure,
+298,HN57TK,religion,,sure,
+299,HW2LAH,treatise,rump,likely,psychical research (P2)
+300,32044031882194,periodical,magazine,approved,Pound address in pages of alumnae magazine; answer is other magazine content
+301,32044081497067,textbook,,user,"Weld, Parsing book (1847): grammar textbook with poems as parsing exercises; found in step-6 review (not a fallback volume)"
+302,32044019570415,textbook,,user,"H. N. Coleridge, Introductions to the study of the Greek classic poets: criticism for schoolboys; found in step-6 review (not a fallback volume)"

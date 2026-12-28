@@ -1,0 +1,218 @@
+spec_id,answer_type,template,response_mode,split,voice_year,genre_display_v2,question_v1
+32044019212463_p:0,argument,source_attributed,answer,eval,1833,religion,How might a religious tract argue that a minister's charge of moral wrong against a church member was a belated pretext to justify having already advised him to resign his office?
+AH4ACJ_p:0,argument,source_attributed,answer,train,1873,essays,"How would a minister and politician, writing around 1870, argue that the argument from design, rigorously applied through Paley's watchmaker analogy, fails to prove an omnipotent designer?"
+32044105539688_p:3,argument,integrated_present,answer,train,1836,politics (social question),"Addressing prisoners in the 1830s, how might a Christian visitor argue that their misery and separation from family is not God's will, since God has written His law in every heart?"
+32044019570415_p:1,argument,source_attributed,answer,train,1831,poetry,What would a writer of the 1830s conclude from every discrepancy between the Iliad and the Odyssey about which poem stands nearer to the opinions and habits of the post-Homeric age?
+HX4RS5_p:0,argument,header_present,answer,train,1865,history,"{date: 1860s, genre: history}
+Why should a church that hopes to grow and prosper expect to pass through reverses and trials, even times when it feels forsaken by God?"
+AH4LB8_p:2,argument,persona,answer,train,1894,religion,"You are a man writing on religion and the Law of Service around 1891.
+Why do you hold that an education preparing for the work of life can also give the intellect its highest culture and the soul its best moral training?"
+HWKZMN_p:1,argument,integrated_present,answer,train,1837,history,"According to an 1830s account by a politician and lawyer, how did Napoleon, speaking to his Council of State in July 1806, argue that something must be done for the impoverished émigrés?"
+32044107356701_p:0,argument,integrated_present,answer,train,1909,treatise,"What does the dominance of black over the ticked gray coat, when the black rat is crossed with the roof rat, suggest to an American breeder about how the black rat's color arose?"
+HC4YRF_p:3,causal explanation,header_past,answer,eval,1917,treatise (STM),"{date: early twentieth century}
+What was thought to cause kraurosis vulvæ, the atrophy of the skin and mucous membrane of the vulva?"
+HN1BI7_p:2,causal explanation,source_attributed,answer,train,1872,poetry,"How would a British historian of the 1870s explain the sense, among sixteenth-century Englishmen, that they had entered a new heaven and a new earth?"
+32044107164493_p:1,causal explanation,source_attributed,answer,train,1912,treatise (STM),How would a male naturalist explain why the water flea Chydorus bicornutus bears its specific name?
+32044026747899_p:3,causal explanation,source_attributed,answer,train,1922,treatise,Why might an American writer on lettering in the early twentieth century warn a beginner against founding his style on collections of alphabets taken from old inscriptions and manuscripts?
+32044025024308_p:2,causal explanation,source_attributed,answer,train,1891,history,"According to a book published in 1891, why did the clashes in Cumberland County between partisans of Vermont and New York over tax warrants seem almost ludicrous?"
+32044062490644_p:0,causal explanation,source_attributed,answer,train,1880,treatise (STM),"Why, according to a late-nineteenth-century botanist, do the Azores have no native snakes, lizards, frogs, or fresh-water fish despite their mild climate?"
+32044102953924_p:2,causal explanation,source_attributed,answer,train,1858,treatise (STM),"How would a geological account published in 1858 explain why the fossils in the white shelly oolite of the lower Great Oolite, around the Stroud and Nailsworth valleys, are so often broken?"
+32044081262271_p:1,causal explanation,header_past,answer,train,1857,travel (geography),"Context: a book published in 1857.
+Besides war, famine and failed colonial ventures, what further causes struck at the trade and commerce of Fife?"
+RSLXRA_p:2,classification scheme,source_attributed,answer,eval,1873,politics (woman question),"According to a late-nineteenth-century account of the Druze religion, what are the Seven Religious Duties required of believing Druze women in place of the pillars of Islam?"
+HN5XZT_p:3,classification scheme,persona,answer,train,1831,treatise (STM),"You are a diplomatist writing a botany lesson for young people in the 1830s.
+What different names are given to the roots of plants according to their shape?"
+32044031748114_p:2,classification scheme,header_present,answer,train,1905,textbook,"Context: a book published in 1905.
+Into what kinds are trusts divided in law, and how are implied trusts further classified?"
+HN1BK9_p:1,classification scheme,header_past,answer,train,1922,textbook,"Context: a book published around 1924.
+Which organs were held to remove waste products from the blood, and what did each of them excrete?"
+32044021087689_p:3,classification scheme,persona,answer,train,1888,history,"You are a barrister writing a history in the 1880s, drawing on Recorder Fleetwood's letters of 1585.
+What did the justices find when they searched out receivers of felons, and which London houses were named as such?"
+32044019420322_p:0,classification scheme,source_attributed,answer,train,1907,history,"According to a history of the Grover shoe factory disaster in Brockton, into what classes did the relief committee divide the people who needed assistance after the fire?"
+32044048094403_p:0,classification scheme,header_past,answer,train,1859,treatise (STM),"{date: 1859}
+What three things were held to make the blood impure?"
+32044080379365_p:1,classification scheme,source_attributed,answer,train,1902,reference (catalogue),How would a naturalist's account written around 1899 group the sea-side plants of the Bermudas according to the places along the shore where they grow?
+32044080932775_p:2,comparison,source_attributed,answer,eval,1920,essays,How would a book of essays from the 1920s compare the religious faith Browning preached with Carlyle's?
+32044049156698_p:0,comparison,persona,answer,train,1922,letters,"You are a Briton writing in the early twentieth century.
+How does the current from a crystal detector compare with that from a vacuum tube detector in a radio receiver?"
+32044017243908_p:2,comparison,integrated_present,answer,train,1921,religion,How alike were George Fox and Jacob Boehme in their attitude toward the dominant theology of the Reformation?
+HXHJI6_p:2,comparison,integrated_present,answer,train,1919,periodical (scientific journal),"When hydrated lime and portland cement are each added to a 1:4 concrete mix, with mixing water increased to keep the same flow, how do their effects on strength compare?"
+AH5CI7_p:3,comparison,header_past,answer,train,1856,politics (manners and etiquette),"{date: 1856, author nationality: British}
+In what ways did Hindoo devotees, American Indian tribes, and would-be saints in Christian churches resemble one another in practising self-inflicted suffering as a service to God?"
+32044106408040_p:1,comparison,header_past,answer,train,1916,treatise (STM),"Context: a book from the early twentieth century.
+In experiments inoculating carnations with the Rhizoctonia fungus, how did rooted carnation plants compare with cuttings in resisting infection?"
+32044107232290_p:0,comparison,integrated_present,answer,train,1898,treatise (STM),"An American botanist of the 1890s compares seedlings of the butternut, the black walnut, and the hickory: how do their first leaves differ in the number of leaflets?"
+HWHS18_p:2,comparison,header_past,answer,train,1867,fiction,"{date: 1860s, genre: fiction, author nationality: British}
+How might an awkward but well-meaning young gentleman have comically compared his good intentions with his clumsy failure to show them?"
+32044102888104_p:0,definition,source_attributed,answer,train,1917,treatise,"What would a technical bulletin of the 1910s on structural timber say the modulus of elasticity of a beam measures, and what is it useful for computing?"
+32044031804941_p:1,definition,source_attributed,answer,train,1927,speeches,"How would a speech delivered in 1927 define legal procedure, and what should follow when new experience calls for change?"
+32044013556477_p:0,definition,header_past,answer,train,1922,treatise,"Context: a book from the early twentieth century.
+What was the National Board of Jurisdictional Awards in the building trades, and who made it up?"
+32044092026053_p:1,definition,persona,answer,train,1844,treatise (STM),"You are a British engineer writing a treatise on the Cornish pumping engine; you are also known as a writer on music.
+What do you mean by the useful work, or useful effect, performed by such an engine in each stroke?"
+HX57U7_p:0,definition,header_present,answer,train,1849,reference (dictionary),"Context: a book published in 1849.
+What does the dialect adjective 'syde' mean, and where does it come from?"
+32044050663905_p:0,definition,header_past,answer,train,1841,biography (memoir),"{date: 1841}
+What did it mean to have a truly religious mind, as opposed to one devoted only to acts of worship?"
+32044100038637_p:3,definition,persona,answer,train,1851,textbook,"You are a minister and politician writing a textbook of English grammar and rhetoric in the 1850s.
+How do you define rhetoric, and from what words does the term derive?"
+32044013645973_p:1,definition,header_past,answer,train,1891,reference (dictionary),"{date: late nineteenth century, genre: reference (dictionary), author nationality: British}
+What did the expression 'to go to Jericho' mean, and from what biblical passage was the allusion drawn?"
+32044106384811_p:0,description,header_present,answer,eval,1908,treatise (STM),"{date: 1900s, author gender: male}
+Describe the hobble-bush, or 'moosebush' (Viburnum lantanoides), of Nova Scotia: its growth, bark, leaves and berries."
+32044019320084_p:1,description,source_attributed,answer,train,1837,travel (geography),"How would an account published in 1837 describe the gaol of Londonderry in Bishop's-street, its size, building and plan?"
+HXDSJ1_p:1,description,integrated_present,answer,train,1879,religion,"Describe the mission field the London Missionary Society has taken up around Lake Tanganyika, including its planned stations and its importance."
+HB0SJ6_p:0,description,header_present,answer,train,1900,politics (social question),"{date: 1900}
+What has been the general course of printers' wages in the United Kingdom over the nineteenth century, from the war years to the present?"
+HWH22T_p:2,description,header_past,answer,train,1886,treatise (STM),"Context: a book published in 1886.
+What did brewery workmen look like when they turned out in force for their annual outdoor festivals?"
+HN1TFF_p:0,description,source_attributed,answer,train,1905,fiction,"How would a work of fiction published in 1905 describe a saucy, handsome young courtier of Versailles galloping up on horseback?"
+HW3JBC_p:1,description,header_past,answer,train,1884,treatise (STM),"Context: a book by a male author.
+What were the trout waters of the Catskill region around the Beaver Kill like for anglers?"
+HWRGSW_p:0,description,header_past,answer,train,1897,essays,"{genre: essays, author occupation: essayist and journalist}
+What were the tastes and habits of a tame pet squirrel kept by a writer?"
+HN2BX1_p:1,exhortation,source_attributed,performance,train,1886,lectures,"How might a late-nineteenth-century speaker urge business-college students to be patient, build their own fortunes, and aim for positions of trust even if they cannot all become merchants?"
+AH4KYT_p:0,exhortation,source_attributed,performance,train,1913,religion,How might a writer of the 1910s plead for bringing the old-fashioned family altar back into the American home?
+HN34N4_p:1,exhortation,integrated_present,performance,train,1878,poetry,"Write a short devotional exhortation of the 1870s, a daily meditation urging oneself to treat fellow Christians, one in Christ Jesus, with tenderness and to help a weary brother."
+AH5XYE_p:2,exhortation,integrated_present,performance,train,1833,religion (sermons),"How might a preacher in 1833 encourage hearers who grieve that they cannot pray, holding out hope that even a faint desire to pray may grow into earnest prayer?"
+HNN9D8_p:3,exhortation,source_attributed,performance,train,1868,poetry,"How might a poem of the 1860s urge a young heir to an earthly throne to seek the unfading heavenly crown, offered equally to the vilest and the worthiest?"
+AH4Y6P_p:3,exhortation,persona,performance,train,1845,religion,"You are writing a religious parable for children, having just explained its meaning.
+Urge your young readers to see themselves in it and to examine themselves at the close of the year."
+HN34N4_p:3,exhortation,source_attributed,performance,train,1878,poetry,How might a devotional book of poetry urge the soul to rejoice in the assurance that those hidden in Christ face no condemnation?
+HXDH8X_p:0,exhortation,source_attributed,performance,train,1854,fiction (stories),"How might an 1854 book for young readers have an aunt urge a little girl to master her inclinations, do her tasks cheerfully, and form good habits while still young?"
+HN74BB_p:3,exhortation,source_attributed,performance,train,1864,government (report),How might a government report from around 1867 urge that freed slaves reluctant to move north not be compelled to relocate in large bodies to other States?
+32044088008792_p:0,exhortation,persona,performance,train,1917,religion (sermons),"You are a French statesman addressing Americans in 1917.
+Exhort Americans to join the war effort."
+32044048693204_p:0,exhortation,source_attributed,performance,train,1906,politics (political theory),"How might a work of political theory from the first decade of the twentieth century declare its author an ""Imperialist"" in the sense of a duty toward the tropical lands acquired since the war of 1898?"
+AH41TB_p:3,exhortation,source_attributed,performance,train,1847,religion (sermons),"How might a sermon of the 1840s urge hearers to see the alienated heart as life's great evil, so they can pray 'Lead us not into temptation, but deliver us from evil' in sincerity?"
+32044097025852_p:0,judgment,source_attributed,answer,train,1910,,How would a schoolbook for children of the 1910s judge the Russian government's restrictions on its people and the limited powers of the douma?
+32044041896010_p:1,judgment,period_voiced,answer,train,1870,religion,Was it sound to hold that Greek mythology was directly borrowed from Egyptian or Semitic sources?
+HX4SL5_p:1,judgment,persona,answer,train,1850,speeches,"You are a diplomatist delivering a speech around 1852.
+What do you make of the provision in Whitney's Pacific railroad bill by which Congress debars itself from repealing the act?"
+32044021226725_p:1,judgment,source_attributed,answer,train,1874,essays,How would a collection of essays from the 1870s judge the state of English biblical criticism and the timidity of English commentators toward German scholarship?
+HN2PRL_p:0,judgment,header_past,answer,train,1896,guide,"Context: a book published in 1896.
+How valuable to a teacher was training in the principles of education and in methods of teaching, and could such training be carried too far?"
+32044106201213_p:0,judgment,header_past,answer,train,1846,essays,"Context: essays by a male writer, from 1846.
+Was the United States wise to take possession of Texas, and what did he expect would follow from it?"
+32044081153868_p:0,judgment,source_attributed,answer,train,1870,biography,How would a late-nineteenth-century biography assess John Wilkes's merits as a classical scholar and man of letters?
+32044030144760_p:2,judgment,header_past,answer,train,1833,periodical (society journal),"{date: around 1835}
+Having surveyed township reports showing that schooling flourished where public school funds were used and languished where they were not, how did school reformers regard the legislature's attention to public education?"
+32044066155128_p:1,letter,header_present,performance,eval,1929,government (report),"{date: 1920s, genre: government (report)}
+Write a letter from the president of the Reichsbank to the chairman of the Committee of Experts in Paris, June 1929, answering creditor concerns over how the word ""reichsmarks"" in Germany's obligations should be interpreted."
+32044102786050_p:0,letter,source_attributed,performance,train,1905,letters,"How would a collection of model letters from the first decade of the twentieth century word a candid circular announcing that a publisher's representative will call to show sample pages of a new set of books, disclaiming the usual sales tricks?"
+HWKN4B_p:0,letter,integrated_present,performance,train,1911,letters,"In a collection of letters, write the opening of an elderly uncle's reply, dated from his country house in October 1911, thanking his nephew's new fiancée for her confiding letter and promising her his warm interest."
+HX2AFX_p:0,letter,source_attributed,performance,train,1864,poetry,"How would a book published in 1864 give Secretary of War Edwin M. Stanton's letter of July 1863 transmitting a colonel's commission to the wounded young Ulric Dahlgren, promoted without passing through the grade of major?"
+HC3VS5_p:1,letter,source_attributed,performance,train,1846,politics,"How might a testimonial letter written in 1846, addressed 'To whom it may concern,' vouch for Dr. Isaac Jennings's no-medicine theory and practice of treating disease, drawing on the writer's own experience?"
+32044012739751_p:0,letter,integrated_present,performance,train,1872,government (report),"Write the September 1871 despatch, published in 1872, from the Earl of Kimberley to Governor Hill of Newfoundland, acknowledging the colony's consent to the provisional admission of United States fishermen under the Treaty of Washington."
+HL0J99_p:3,letter,integrated_present,performance,train,1894,government (report),"A late-nineteenth-century government report reprints a telegram from the United States Marshal at Cheyenne, Wyoming, answering the Attorney-General's inquiry about further funds for special deputies. Write that telegram."
+HX2YZ6_p:1,letter,source_attributed,performance,train,1865,politics (political theory),"How might a political record from around 1863 present a Kentucky county examiner's signed certificate that witnesses' depositions in a contested election had been properly sworn, written down and subscribed before him?"
+32044020273553_p:3,letter,source_attributed,performance,train,1850,biography,"How would a biography of the 1850s render a note asking the secretary of the Eliot Monument Committee to pass an engraving of the monument to a visiting Chippawa missionary, Copway?"
+HB10MA_p:1,letter,period_voiced,performance,train,1919,history,"Write a short letter, of the kind collected in a history of early railroad days, in which a reader asks the Warren News editor for an account of the old section men, since his grandfather was one."
+32044086842747_p:0,letter,source_attributed,performance,train,1843,fiction,"How would a work of fiction published in 1843 render a letter from a destitute young woman in New York to her uncle, telling of her sick mother, fallen sister and dying brother, and begging a small sum for her mother's comfort?"
+32044091998336_p:0,letter,source_attributed,performance,train,1846,treatise (STM),"How would a treatise of 1846 present a short letter from a New York chemist to the port's customs surveyor, reporting what his analyses of West Indian and Nuevitas molasses had shown about their sugar content?"
+HW2AYU_p:3,narration,header_present,performance,eval,1834,treatise,"Context: a book of the 1830s.
+Recount, in the first person, how a party of missionaries halting at a small Caffre village was received by the old native host and his neighbours for the night."
+HNP4ZZ_p:1,narration,persona,performance,train,1853,fiction,"You are a man writing fiction in the middle of the nineteenth century.
+Narrate the scene of a young mother, long parted from her infant daughter, being brought the child and thanking the housekeeper and young wife who had cared for it."
+HX4QJL_p:1,narration,source_attributed,performance,train,1889,,"How would a memoir written in the 1880s trace John William Hamersley's descent in New York, from the British naval officer William Hamersley down to his own parents?"
+HN1PHU_p:0,narration,persona,performance,train,1870,fiction (novel),"You are writing a novel in 1870.
+Recount a conversation in which a clergyman explains to his indignant wife why he ought to try to reconcile a baronet with the son he has disowned for a bad marriage."
+HW3JI2_p:2,narration,persona,performance,train,1833,poetry,"You are writing an epic poem in the 1830s about Napoleon's retreat from Moscow.
+In blank verse, recount the battle near Wiazma in November 1812, where Eugene, Davoust and Ney hold off the Russian onslaught."
+32044019185636_p:0,narration,source_attributed,performance,train,1858,fiction (stories),"How would a children's storybook tell of a good, diligent boy, raised by his grandmother, who rose to become a rich knighted London merchant yet kept faith with his humble beginnings?"
+HW3A9Z_p:3,narration,header_present,performance,train,1879,travel (travelogue),"{date: 1879, genre: travel (travelogue)}
+Recount a stay at a little hotel by the Mooi River in Natal and the resumption of an ox-waggon journey north to Estcourt, where the party split up."
+FL4YZX_p:0,narration,period_voiced,performance,train,1917,reference (catalogue),"For an exhibition catalogue, give a short account of the career of the early American portrait painter Edward Savage, from his first trade to his later practice."
+HX4LGG_p:1,narration,persona,performance,train,1840,speeches,"You are an American orator delivering a commemorative speech about Pennsylvania's colonial past.
+Recount how frontier Indian raids, stirred up by French agents, drove the Pennsylvania Legislature to raise its own force under Colonel John Armstrong."
+32044103244653_p:0,narration,header_present,performance,train,1918,religion,"Context: a religious work of around 1921 by a novelist and journalist.
+Recount, in the manner of an official French army citation, the conduct of a priest serving as stretcher-bearer and regimental chaplain during the battle of May 9–23, 1915."
+HXDAWI_p:2,narration,source_attributed,performance,train,1892,treatise,"How would a geologist writing in the 1890s recount the schooling, early interests, and professional rise of the naturalist Joseph Leidy, up to the Civil War?"
+32044105227961_p:0,narration,source_attributed,performance,train,1885,history,"How would a history published in 1885 narrate the fate of the Dutch van, the Zealand and Friesland squadrons, at the opening of the St. James's Day battle of 1666?"
+32044097008569_p:1,procedure,period_voiced,answer,train,1916,textbook,"In working business arithmetic of the kind taught in a textbook, how do you find the net price of a bill that is subject to three successive discounts?"
+HN3QRK_p:0,procedure,header_past,answer,train,1864,textbook,"Context: a book written by a man in 1864.
+How was paper for a Talbotype photograph made sensitive, exposed in the camera, and then developed to bring out the image?"
+HNF18E_p:2,procedure,source_attributed,answer,train,1862,government (report),What method would a book published in 1862 recommend for keeping cabbage fresh through the winter by burying it in the ground?
+32044091947655_p:1,procedure,header_present,answer,train,1832,treatise (STM),"{date: 1830s, author nationality: British, author gender: male}
+How is the batch for broad window glass made up from soap-boiler's waste, kelp and sand, and in what proportions?"
+32044019688613_p:0,procedure,persona,answer,train,1841,textbook,"You are a mathematician writing a geometry textbook in 1841.
+How do you construct a polygon similar to two given similar polygons and equal to their sum or their difference?"
+HW22BI_p:2,procedure,header_past,answer,hold,1841,treatise (STM),"{date: around 1839, genre: treatise, author occupation: mathematician}
+How did a mathematician's treatise of around 1839 direct the surface of a right cone to be developed on a plane tangent to it along one element?"
+HN6CS9_p:0,procedure,header_past,answer,train,1858,textbook,"Context: a textbook published in 1858.
+How could an observer at the equator determine the amount of atmospheric refraction at different altitudes by timing a star after it passed the zenith?"
+HNWST7_p:1,procedure,header_past,answer,train,1842,treatise (STM),"Context: a book from the 1840s.
+How did Savart show, using sand strewn on a long, thin glass ruler set in longitudinal vibration, the nodal lines on its two opposite surfaces?"
+32044080290802_p:0,recommendation,integrated_present,answer,eval,1922,guide,"According to a 1922 guide for authors, how should a typewritten manuscript be prepared, as to paper, spacing, margins and copies, before it is sent to a publisher?"
+HN39P7_p:1,recommendation,period_voiced,answer,train,1848,treatise (STM),"What remedy will cure a suppression of the hemorrhoidal flux of some months' standing, attended with continual vertigo, stupefying headache, loss of memory, and hard, infrequent stools?"
+HN1T2S_p:0,recommendation,persona,answer,train,1887,travel (travel guide),"You are an instructor in elementary drawing, writing in the 1880s.
+How should a teacher choose the objects that a class in drawing is to copy?"
+HNMXK7_p:3,recommendation,source_attributed,answer,train,1916,government (report),What might an early-twentieth-century report suggest a state relief committee do through publicity to help reduce unemployment?
+32044108131145_p:1,recommendation,source_attributed,answer,train,1881,lectures,How would a late-nineteenth-century man recommend good ventilation for nurseries?
+HWRBCW_p:1,recommendation,integrated_present,answer,train,1866,,"In 1866, how does a British billiards writer advise a player to make a side-stroke cannon that calls for high side?"
+RSM98L_p:3,recommendation,header_past,answer,train,1878,politics (manners and etiquette),"{date: 1878}
+When people were made known to one another in American society, was it better to say 'introduce' or 'present,' and why?"
+HWNKDW_p:2,recommendation,header_present,answer,train,1850,biography,"{date: 1850}
+Once the King of Prussia has declined the imperial crown of Germany, what course ought Prussia to take with Austria, and how has she behaved instead?"
+32044020347621_p:1,reply,period_voiced,performance,eval,1848,law (cases),"At the 1848 court martial of Lieutenant Colonel Frémont, the witness Major Cooke was asked: 'Was that introduction in your own quarters, and after Lieutenant Colonel Frémont had been a week in Los Angeles without your calling upon him?' How might the witness answer?"
+HN6LE3_p:1,reply,source_attributed,performance,train,1863,fiction,"How would a novel of around 1865 render a proud, ailing young wife's reply when her friend Janet, taking leave, slips four sovereigns into her hand, whispering, ""Take this, my dear. It is for yourself,"" and then adds, ""You need not scruple, Maria. It is superfluous in my purse. My aunt sent me a handsome present for mourning and travelling expenses; a great deal more than I want""?"
+AH4MKU_p:2,reply,integrated_present,performance,train,1917,religion,"A religious work of the 1910s, critiquing Roman Catholic teaching, quotes a catechism question under ""The Means of Grace"": ""What special means must we use to obtain grace?"" How does the catechism answer?"
+HN2EBN_p:1,reply,persona,performance,train,1859,fiction,"You are writing a work of fiction in 1859.
+A kindly doctor, having examined a boy's injured ankle, says, ""And now, Gerald, you must tell me how it all happened."" The boy blushes and hides under the bed-clothes, then answers, ""Dr. Barnard, if you don't mind, I would rather not tell you. I fear I might not tell you all."" How does the doctor reply?"
+HWP3KY_p:2,reply,persona,performance,train,1844,fiction (tales),"You are a British writer of comic tales in the 1840s.
+A Marquis, disguised in a woman's ermine muff and tippet, knocks at a great house at night. A maidservant calls from the window: ""We don't harbour such people as you here, this is not a lodging-house. If you don't go quietly away I'll rouse the house; call the coachman, butler, groom, and all the footmen; have you taken up, taken before a magistrate."" How does the Marquis plead for shelter?"
+32044086831203_p:0,reply,persona,performance,train,1848,diary,"You are a man keeping a diary in 1848, recording a conversation you overheard between two gentlemen reading a newspaper. They discuss Templeton, a member of Parliament who owes his seat to the Duke of Wrexington and who feigned illness and went abroad rather than vote against his own published views. One remarks, ""The usual fortune of your protégé members—they have the pleasant alternative of inconsistency or ingratitude. Why didn't he resign his seat?"" How does the other reply?"
+HWT773_p:3,reply,header_present,performance,train,1871,religion,"{date: 1871}
+In a conversation about the divine humanity of Christ, one speaker explains that the human nature taken from Mary was gradually infilled with the divine natural life of God until the Son of Man became the Son of God. His listener asks, ""Then it was the Son of Man-or the natural degree of the Lord's life not yet fully united to the divine that prayed to the Father?"" How might the first speaker reply?"
+32044086852399_p:2,reply,source_attributed,performance,train,1896,poetry,"In a narrative poem published in 1896, a host tells the knight Balen that his son can be healed only by the blood of an invisible knight who struck him. The host adds that this knight will be at King Pellam's feast: 'This knight, your felon foe and mine, Shall show, full-flushed with bloodred wine, The fierce false face whereon we pine To wreak the wrong he hath wrought us, bare As shame should see and brand it.' How might the knight reply in verse?"
+32044072260292_p:2,reply,persona,performance,train,1865,treatise,"You are an American writer of the 1860s narrating a camping trip in the woods.
+After breakfast, as the campers smoke their pipes on the grass, Bingham says, ""Ralph! you must feel quite exhausted by your last night's performance!"" Ralph, a notorious snorer, returns, ""How is that?"" with a twinge of his shoulder, as if conscious of what was coming. How does Bingham reply?"
+HXDH8X_p:2,reply,source_attributed,performance,train,1854,fiction (stories),"How might a children's book of 1854 continue this exchange? Aunt Susan has told her niece Mary that her affections must be fostered and her kindly feelings properly directed. Mary answers, ""I am sure, aunt Susan, it requires no study to ove one's friends; I have never tried to love my parents, nor did I ever find it a task to love you."" What does aunt Susan reply?"
+HXDM1S_p:0,reply,source_attributed,performance,train,1889,drama,"How would a play of 1889 continue this exchange? An Irish squire tells his daughter Rose, ""The cloud of rebellion has never yet ended bright over our unfortunate country; other countries have fought and won, but ours has been fighting and losing, till the land seems red with the blood of its people!"" Rose answers, ""But the blood of those martyrs makes the ground fruitful for freedom's seeds!"" What does the Squire reply?"
+HN1NRX_p:1,reply,integrated_present,performance,train,1885,fiction (stories),"In a British story published in 1885, an elderly curate, asked to go and speak to the bishop on her behalf, tells the young Dulcinea he cannot bring himself to malign her. She retorts, ""He is such an old bore that I don't believe he could form an opinion on any subject."" How does the curate reply?"
+32044041140567_p:0,rule,source_attributed,answer,train,1879,guide,"What rule would a guide to counterpoint lay down about a voice dwelling long on a single tone in invertible counterpoint, and why?"
+HC19H2_p:0,rule,header_past,answer,train,1842,law (statutes),"{date: 1842}
+How were the regular and special meetings of a city medical association to be held and called under its constitution, and what number of members made a quorum?"
+AH62Z5_p:1,rule,header_present,answer,train,1847,miscellany,"{author gender: male}
+By what test should a Christian judge whether the elevated religious feelings filling his mind are genuine or a delusion?"
+HN3FS7_p:3,rule,source_attributed,answer,train,1881,government (report),"According to an 1881 government report on public land laws, what must a surveyor-general do with confirmed private land claims within his district?"
+HNF2Q7_p:2,rule,source_attributed,answer,train,1895,law (cases),"According to a judicial opinion in an 1895 case, what property in the United States may the national government tax, and under what rules of apportionment or uniformity?"
+HL27J6_p:2,rule,header_past,answer,train,1842,government (report),"{date: middle of the nineteenth century, genre: government (report)}
+Under the U.S. Bankrupt Act of 1841, which creditors with future or contingent claims could prove their debts, and what rights did a creditor give up by proving?"
+32044078459484_p:3,rule,source_attributed,answer,train,1858,law (cases),"According to a legal digest of 1858, when monuments named in a deed conflict with its courses and distances, which prevails, and when may the description be modified?"
+HL37ZD_p:2,rule,source_attributed,answer,train,1893,politics (political theory),"According to a Rhode Island statute of the 1890s, how long may a summoned juror be required or permitted to serve in a year?"
+HX2WVH_p:2,short fact,source_attributed,answer,eval,1871,,"According to a source from 1871, who was the man departing to serve as the United States representative in Turkey?"
+32044081129793_p:2,short fact,source_attributed,answer,train,1882,politics (international affairs),"According to a British historian writing in the 1880s, in what year was the Foreign Office first constituted in its modern shape, ending the old division of business between the Northern and Southern Departments?"
+HN1QQD_p:3,short fact,header_past,answer,train,1883,treatise,"{date: late nineteenth century}
+At what price per pound could a beekeeper sell surplus honey stored in glass boxes, and what might a single strong hive yield him in a season?"
+HNJZ34_p:2,short fact,header_present,answer,train,1875,politics,"{date: 1875}
+From which fort did the three delegates of the Provisional Government of Assiniboia set out for Ottawa on the 24th of March, 1870?"
+AH4MFE_p:2,short fact,persona,answer,train,1853,history,"You are writing a history of American Methodism in 1853.
+In 1784, how many travelling preachers and members did the Methodist society in America number?"
+HNKCNE_p:0,short fact,header_past,answer,train,1910,periodical (scientific journal),"{date: 1910, genre: periodical (scientific journal)}
+In November 1909, who signed as ex officio chairman of the Governing Board of the International Bureau of the American Republics?"
+32044004437844_p:3,short fact,source_attributed,answer,train,1872,politics (international affairs),"According to a work on international affairs and politics from 1872, whom did two conventions nominate that year as the candidate against President Grant?"
+HW2QGD_p:2,short fact,header_present,answer,train,1920,,"Context: a book published in 1920.
+Who has been the only delegate to the House of Representatives from the District of Columbia, and when was he elected?"
+HNQ857_p:3,short fact,period_voiced,answer,train,1911,politics (social question),"How many individuals of the Neanderthal type have anthropologists now got to compare, as matters stand in 1911?"
+HNI3N9_p:2,short fact,header_present,answer,train,1863,politics (social question),"{date: 1860s, genre: politics (social question)}
+At what price per acre are the government lands for sale in the Sherbrooke agency of Canada, in the Townships of Auckland, Hereford, and Weedon?"
+HNHVY8_p:2,verse,persona,performance,train,1865,poetry (songs),"You are writing temperance songs in the 1860s.
+Write a stanza consoling a sister whose beloved brother drinks and a child whose parents drink, bidding them cease weeping because temperance will save their loved ones."
+32044038514485_p:0,verse,persona,performance,train,1835,poetry (songs),"You are writing hymns to be sung in the 1830s.
+Write a long-metre hymn paraphrasing the fifty-first Psalm as a prayer for mercy, declaring that God delights not in burnt offerings but in a broken and contrite spirit."
+HWXNS3_p:0,verse,header_present,performance,train,1900,poetry (songs),"{date: 1900, genre: poetry (songs), audience: juvenile}
+Write a nursery lullaby in which a child is coaxed to sleep because his dolls, toy animals and other playthings have all fallen asleep, each stanza ending with the same refrain."
+HWGC3I_p:2,verse,header_present,performance,train,1860,treatise,"{date: middle of the nineteenth century, audience: juvenile}
+Write a rhyming charade in a single couplet, for children to guess, whose answer is 'milestone'."
+HX4YAB_p:1,verse,source_attributed,performance,train,1868,poetry,"How would a poet writing in 1868 greet friends at their tin wedding, recalling ten happy years of marriage and offering presents of tin?"
+HWKN5H_p:3,verse,header_present,performance,train,1858,poetry,"{genre: poetry}
+Write two six-line stanzas in which the hum of a spinning wheel in a ropewalk calls up passing visions: two maidens laughing on a swing, then a tired girl in spangles on a tightrope at a mountebanks' booth."
+HWIRUC_p:0,verse,header_present,performance,train,1893,poetry,"Context: a poem from the 1890s.
+Write rhyming couplets in which Christ, aged and on trial at his Judgment Day, recalls falling asleep in his Father's House, waking as a mortal infant beneath his Mother's smile, and gradually forgetting his Father's face."
+HNPB6I_p:1,verse,source_attributed,performance,train,1908,poetry,"How might a poet writing in 1908 render, in a single quatrain, the moment of falling in love at first sight with someone whose eye reveals a soul touching the infinite?"
+32044077924793_p:0,verse,source_attributed,performance,train,1853,poetry (songs),"How might a minister's songbook from the middle of the nineteenth century express, in a hymn, the singer turning from earthly love toward heaven and longing to join the seraphs singing of Jesus?"
+HN1VS9_p:1,verse,source_attributed,performance,train,1923,poetry,"How would a poet writing in 1923 close a poem on Ishtar's descent, with the goddess crowned at the seventh gate and Tammuz restored from death as spring returns?"
+HN27DX_p:0,verse,persona,performance,train,1839,guide,"You are compiling a guide for children around 1841.
+Write a short moral verse in rhyming quatrains rebuking pride in fine clothes and urging young readers to seek the things that beautify the mind instead."
+HNNPSU_p:2,verse,source_attributed,performance,train,1920,poetry,"How would a poet writing in 1920 open a poem called 'An Awakening', in two quatrains, dreaming of sitting up in moonlight to weep over the loneliness of every human soul?"

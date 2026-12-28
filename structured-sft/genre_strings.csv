@@ -1,0 +1,52 @@
+genre_display_v2,preface,pairs,note
+biography,biography,241,
+biography (autobiography),autobiography,88,
+biography (memoir),memoir,62,
+diary,diary,72,
+drama,drama,118,
+essays,essays,311,
+fiction,fiction,447,
+fiction (novel),novel,51,
+fiction (stories),short stories,105,
+fiction (tales),tales,84,
+government,government document,4,
+government (legislative journal),legislative journal,13,
+government (report),government report,632,
+government (statistics),government statistics,15,
+guide,practical guide,349,"or ""handbook""; covers manuals, cookery, sailing directions"
+history,history,712,
+law,legal writing,241,"bare label: legal treatises, digests, codes"
+law (cases),law reports,324,"cases as reported; ""court cases"" is plainer but less period-true"
+law (statutes),statutes,209,
+lectures,lectures,218,
+letters,letters,177,
+periodical,periodical,49,
+periodical (magazine),magazine,26,
+periodical (scientific journal),scientific journal,227,
+periodical (society journal),journal of a learned society,184,"transactions, proceedings"
+poetry,poetry,489,
+poetry (songs),songs,88,
+politics,political writing,66,
+politics (economics),political economy,161,"period term; ""economics"" if you prefer the modern word"
+politics (international affairs),international affairs,87,
+politics (manners and etiquette),manners and conduct,64,"sits under politics in the taxonomy, but the string shouldn't say so"
+politics (political theory),political theory,155,
+politics (race and slavery),writing on race and slavery,81,
+politics (social question),writing on the social question,169,"period phrase for poverty, labor, temperance, reform"
+politics (woman question),writing on the woman question,26,period phrase
+reference,reference work,7,
+reference (biographical dictionary),biographical dictionary,2,
+reference (catalogue),catalogue,94,
+reference (dictionary),dictionary,47,
+reference (encyclopedia),encyclopedia,4,
+religion,religious writing,412,
+religion (holy text),scripture,33,"translations and editions of sacred texts, not only the Bible"
+religion (sermons),sermons,132,
+speeches,speeches,165,
+speeches (debates),debates,14,
+textbook,textbook,400,
+travel,travel writing,5,
+travel (geography),geography,46,
+travel (travel guide),travel guide,44,
+travel (travelogue),travel narrative,141,"""travelogue"" is a 1900s coinage"
+treatise (STM),"scientific, technical, or medical treatise",809,"master plan's example says ""scientific or medical treatise""; STM also covers engineering and agriculture"

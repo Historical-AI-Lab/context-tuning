@@ -12,6 +12,9 @@ Variant v1 (2026-12-19, grid-proposal.md): the treatise split. STM treatises kee
 "treatise". Rump treatises become unassigned, and "treatise" is removed from their
 questions as recorded in data/question_edits_v1.csv.
 
+Variant v2 (2026-12-27, variant_v2.py): genre and audience corrected by the structured-sft
+audits. It relabels volumes, adding *_v2 genre, grid, holdout and audience columns.
+
 Outputs: data/instances.parquet, plus data/instances.csv for inspection (dict columns
 serialized as JSON).
 
@@ -28,6 +31,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import treatise_split as ts  # noqa: E402
+import variant_v2  # noqa: E402
 
 PAIRS = ROOT / "sft/work/4/pairs.jsonl"
 SPECS = ROOT / "sft/work/2/specs.jsonl"
@@ -133,6 +137,7 @@ def main():
         splits = pd.read_parquet(SPLITS_1B)
         assert set(splits.spec_id) == set(df.spec_id), "splits_1b.parquet is out of step with the pairs"
         df = df.merge(splits, on="spec_id", how="left", validate="1:1")
+    df = variant_v2.add_v2(df, GRID_V1)
     OUT.parent.mkdir(exist_ok=True)
     df.to_parquet(OUT.with_suffix(".parquet"), index=False)
     flat = df.copy()
