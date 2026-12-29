@@ -24,3 +24,5 @@ Some lessons that may matter for CPT (these are quotes from Opus):
 ## Mon Dec 28
 
 We've built the structured SFT dataset. In building it we recorded some hard-coded fields; e.g. a question that asks for a "stanza" is implying genre: poetry and that must be stated in the header to be transparent about what has been revealed to a model. When we build the training set for model G, with held out cells, these cells have to be withdrawn altogether (others can just have metadata blanked out, but you can't really blank out the question). This will make model G's training set ~100 items smaller than the others, but it's a difference of less than 1% and not a biggie. It also means the compositionality test for "poetry and drama" will be odd and small -- that should be an acknowledged limitation.
+
+Slurm scripts for tuning parameters on the new structured SFT dataset have been submitted (Phase III).
