@@ -23,3 +23,17 @@ Note that there are some loose ends here: some of the corrections we made to met
 Also note that in writing Phase IV we discovered a bug in the Chronologic likelihood eval, having to do with the handling of a trailing space after "Answer:" This will need to be fixed in Chronologic.
 
 Now initiating a survey of resources for CPT.
+
+## Tues, Dec 29
+
+
+
+## Wed, Dec 30
+
+We decided to use Sonnet 5.6 for a metadata audit of CPT, and I ended up dropping about $100 on this. It was worthwhile, however, because the audit was pretty reliable, and a lot of genre labels were changed. Also, we gathered some information about juvenile audiences and authorial occupations from the title pages.
+
+## Thursday, Dec 31
+
+The changes made in the course of the CPT audit now need to be imported to the SFT dataset. A summary of the changes at this stage can be found in ../cpt/sft-relabel-handoff.md.
+
+Just as importantly, we decided to create a central ledger to keep track of the current best-available knowledge about metadata volumes. This can be found at ../metadata/ledger.csv and metadata/ledger_report.md. Before we created the ledger, there were separate "versions" starting to develop in the CPT and SFT projects, and while it's nice to have versioning for reproducibility, we don't really want uncertainty about the latest, most-updated synoptic oveview.

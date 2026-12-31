@@ -104,25 +104,22 @@ Here's the grid itself. J = held out of both, S = SFT only, C = CPT only:
 
 | Genre group | 1831–50 | 1851–70 | 1871–90 | 1891–1910 | 1911–30 |
 |---|---|---|---|---|---|
-| essays & oratory | | C | | S | |
-| fiction | | S | | C | |
-| government | C | | | | S |
-| history | | | | C | S |
-| instruction | S | | C | | |
-| law | | | J | | |
-| life writing & travel | | J | | | |
-| periodical | | | J | | |
-| poetry & drama | | | | | J |
-| politics | J | | | | |
-| religion | J | | | | |
-| scientific & technical treatise | | | | S | C |
+| essays & oratory | | C | J | | |
+| fiction | | | | | S |
+| government | | S | | | C |
+| history | | J | C | | |
+| instruction | J | | | | |
+| law | | | S | J | |
+| life writing & travel | S | | | C | |
+| periodical | | | | | |
+| poetry & drama | | | | | |
+| politics | C | | | | J |
+| religion | | S | | J | |
+| scientific & technical treatise | C | | | | S |
 
-Counts of eval and train pairs per cell are in `data/holdouts_report.md`.
+Counts of eval and train pairs per cell are in `data/holdouts_report_v2.md`.
 
-**Note** that a problem with the current list is that the "joint" cells are entirely confounded with genre. It's probably a good idea to deliberately mix things up a little so that
-- Some genres have J and C.
-- Some have J and S.
-- Some have C and S.
+**Note** There's a reason for the asymmetric distribution of held-out cells across genres. We're trying to prevent any category (C, S, *or* J) from being entirely confounded with one set of genres. Also, poetry is kept empty because it has a lot of genre hardcodes and would be awkward to evaluate on. (Periodical is empty because it's just a small and poorly differentiated category.)
 
 When a cell is "witheld" from CPT we don't actually remove the text; we keep the same amount of text. We just remove genre and date labels for texts in that cell. (There would be little point in removing the text, because we can't after all remove text from Talkie's pretraining corpus. This RQ is only measuring the effect of the presence or absence of explicit metadata handles. For complete blinding to a domain, even in pretraining, see RQ4.)
 
