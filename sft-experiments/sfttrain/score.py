@@ -18,6 +18,9 @@ Talkie wrapper and the HF-port wrapper are scored by the same code.
 
 --on dev scores the pilot's dev slice instead of the eval split, with exactly the rows and
 date variants that the trainers' --pilot evaluation uses, so the two can be paired by key.
+
+--data structured scores the structured-sft dataset (layout `structured`, question_full,
+Date-line variants from structured_variants.py), as train.py does for a `data: structured` run.
 """
 
 from __future__ import annotations
@@ -38,7 +41,7 @@ from .model_ext import per_row_sums, target_logprobs
 LogprobFn = Callable[[torch.Tensor, torch.Tensor], torch.Tensor]
 
 META = ("cell", "cell_genre", "period", "holdout_class", "response_mode", "answer_type",
-        "template", "date_phrasing", "provenance", "author_group")
+        "template", "date_phrasing", "provenance", "author_group", "is_abstention")
 
 
 def talkie_logprob_fn(model) -> LogprobFn:
@@ -104,18 +107,21 @@ def eval_frame(df: pd.DataFrame | None = None) -> pd.DataFrame:
 
 
 def scoring_rows(on: str, df: pd.DataFrame, variants_path=None, limit: int | None = None,
-                 e2: bool = True):
+                 e2: bool = True, data: str = "naturalistic"):
     """(rows for E1, date variants for E2) for the 'eval' split or the pilot's 'dev' slice.
     Eval variants are read from the frozen file; dev variants are built as in train.evaluate."""
     if on == "dev":
-        from .subsets import load_dev_slice
-        rows = df[df.spec_id.isin(load_dev_slice())]
+        from .subsets import dev_mask
+        rows = df[dev_mask(df)]
     else:
         rows = eval_frame(df)
     if limit:
         rows = rows.head(limit)
     if not e2:
         return rows, None
+    if D.is_structured(data):
+        from .structured_variants import build as sbuild
+        return rows, sbuild(rows, D.DATASETS[data][3])
     if on == "dev":
         from .variants import build
         var, _ = build(df, rows_to_vary=rows)
@@ -126,10 +132,10 @@ def scoring_rows(on: str, df: pd.DataFrame, variants_path=None, limit: int | Non
 
 
 def score_e1(logprob_fn, tok, fmt, pad_id, device="cpu", df=None, max_tokens=16384,
-             tokens=None):
+             tokens=None, question_col="question_v1"):
     """Score the rows of `df` as given (default: the eval split)."""
     ev = eval_frame() if df is None else df
-    ex = D.examples_from_frame(ev, tok, fmt, meta_cols=META)
+    ex = D.examples_from_frame(ev, tok, fmt, question_col=question_col, meta_cols=META)
     return score_examples(logprob_fn, ex, pad_id, device, max_tokens, tokens)
 
 
@@ -197,7 +203,9 @@ def main(argv=None):
     ap.add_argument("--variants", default=str(D.HERE / "data/eval_variants_date_v1.parquet"))
     ap.add_argument("--on", choices=("eval", "dev"), default="eval",
                     help="eval split (final results) or the pilot's dev slice (choices)")
-    ap.add_argument("--format", choices=("plain", "context", "it"),
+    ap.add_argument("--data", choices=sorted(D.DATASETS), default="naturalistic",
+                    help="naturalistic (instances.parquet) or the structured-sft dataset")
+    ap.add_argument("--format", choices=("plain", "context", "structured", "it"),
                     help="layout (default: the baseline's own; for --adapter, the run's)")
     ap.add_argument("--no-e2", action="store_true", help="skip the date variants")
     ap.add_argument("--out", required=True)
@@ -205,14 +213,17 @@ def main(argv=None):
     ap.add_argument("--max-tokens", type=int, default=32768)
     ap.add_argument("--limit", type=int, help="score only the first N items (smoke)")
     a = ap.parse_args(argv)
-    if a.on == "eval" and not a.no_e2 and not Path(a.variants).exists():
+    inst_path, data_fmt, _, eval_q = D.DATASETS[a.data]
+    if a.on == "eval" and not a.no_e2 and a.data == "naturalistic" and not Path(a.variants).exists():
         ap.error(f"{a.variants} not found (it is gitignored: rsync it, or pass --no-e2)")
 
     from .model_ext import load_model
     fmt, style, repo = BASELINES[a.model]
     if a.adapter:
         fmt = json.loads(Path(a.adapter).with_suffix(".json").read_text()).get("format", fmt)
-    fmt = a.format or fmt
+    fmt = a.format or data_fmt or fmt
+    if data_fmt and fmt != data_fmt:
+        ap.error(f"--data {a.data} needs --format {data_fmt}")
     tok = D.load_tokenizer(a.vocab, style=style, repo_id=repo)
     ckpt = a.checkpoint
     if ckpt is None:
@@ -232,13 +243,14 @@ def main(argv=None):
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
 
-    df = D.load_instances()
-    ev, var = scoring_rows(a.on, df, a.variants, a.limit, e2=not a.no_e2)
+    df = D.load_instances(inst_path)
+    ev, var = scoring_rows(a.on, df, a.variants, a.limit, e2=not a.no_e2, data=a.data)
     t1, t2 = [], []
-    e1 = score_e1(fn, tok, fmt, pad, a.device, df=ev, max_tokens=a.max_tokens, tokens=t1)
+    e1 = score_e1(fn, tok, fmt, pad, a.device, df=ev, max_tokens=a.max_tokens, tokens=t1,
+                  question_col=eval_q)
     e1.to_parquet(out / "e1_scores.parquet")
     save_tokens(t1, out / "e1_tokens.parquet")
-    summary = {"model": a.model, "format": fmt, "scored_on": a.on,
+    summary = {"model": a.model, "format": fmt, "data": a.data, "scored_on": a.on,
                "checkpoint": str(ckpt), "e1": summarize(e1).iloc[0].to_dict()}
     if not a.no_e2:
         e2 = score_e2(fn, tok, fmt, pad, var, a.device, max_tokens=a.max_tokens, tokens=t2)

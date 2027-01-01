@@ -256,3 +256,166 @@ This is a notebook the assistant can use to record milestones, and important mem
   master plan already expects poetry to drop out of the genre-discrimination measure.
   Dropping eval rows from the model-G SFT file changes no training; the cell's eval items
   stay available for evaluation.
+
+## 2026-12-28: question_full added; LoRA pilot prepared
+
+- assemble.py now also writes `question_full`, the question with every known field in its
+  Context block (no dropout), in all three files. This is the evaluation layout. The same
+  rows and sampling as before, so no other column changed.
+- The Model B LoRA pilot that uses it is described in sft-experiments/assistant-lab-notebook.md
+  (2026-12-28).
+
+## 2026-12-29: Model B pilot
+
+The LoRA pilot on the structured data finished; results and the approved settings (one epoch,
+LR 2e-4, as for H) are in sft-experiments/assistant-lab-notebook.md under this date.
+
+## 2026-12-30: Holdout cells v2
+
+The holdout grid was redesigned so the joint class is not confounded with genre (details and
+the new grid in sft-experiments/assistant-lab-notebook.md, same date). Poetry & drama and
+periodical now hold no cells. assemble.py rerun: the structured and metadataless files change
+only in the v2 holdout columns; the model-G file drops 4 rows for hardcodes instead of 94, so
+the 2026-12-28 known issue (poetry & drama 1911–30 gutted) no longer applies.
+
+## 2026-12-31: v3 plan drafted (awaiting user decisions)
+
+- `v3-plan.md` covers corrected prefixes from the CPT audit and about 250 abstention
+  questions. Seven open questions (§6); nothing built.
+- Findings from the counts behind it:
+  - Eval would change in 175 volumes (211 decisions), against the hand-off's 73 genre volumes.
+  - The ledger's date is the volume's, not the passage's `voice_year`, on 141 train and eval
+    volumes; v3 should take only its withhold decision.
+  - The ledger prints `adult` where the auditor was unsure and no rule signal existed (127 SFT
+    volumes, 820 in the CPT selection), which differs from the hand-off's reading of CPT Q14.
+  - 582 SFT volumes were never asked the auditor's non-genre questions.
+  - A `date` row in `metadata/decisions.csv` would crash `build_ledger.py` (text into a numeric
+    column).
+
+## 2026-12-31: v3 plan answered
+
+- The user answered Q1–Q7 in `v3-plan.md`; the body now follows the answers (decision list at
+  the top of the plan). Summary: ledger audience rule as built by the CPT session; audit the
+  582 skipped volumes; no review of subgenre-only changes; abstention questions inherit split,
+  use rule (b) with a 30-year window, go into the metadataless file, plus 10 hand-written 1920s
+  train questions; model G trusts v3 labels (no probable groups).
+- Open: the user asked for `voice_year` in the ledger and that CPT dates never be later than it.
+  The data show the reverse relation: 109 SFT volumes have a voice year before the ledger date
+  (passages written before publication), 35 after (catalogued dates too early, 30 in the CPT
+  pool). Proposed in the plan: CPT date at least the voice year. Awaiting the user.
+
+## 2026-12-31: date rule decided; ledger requests; abstention screen submitted
+
+- **Date (user decision):** use `voice_year` where it departs from the catalog date (144 SFT
+  volumes, nearly all with a written justification in `voice_date`), else the earliest
+  publication date, in both CPT and SFT. Where the voice year equals the catalog date it only
+  copies it, so later-edition and translation withholds stand there.
+- `cpt/ledger-requests-from-sft.md`, for the CPT session (owner of `metadata/`): add the voice-year
+  rule and columns, audit the 582 skipped SFT volumes, fix the decisions.csv date crash. The user
+  relays it.
+- **Abstention screen (step 6):** `v3/abstention_screen.py` with prompt
+  `v3/abstention_screen_prompt.md` (Opus 5.5, medium, structured output). All 1,095 candidates
+  (877 train, 173 eval, 45 dev; 651 volumes), one request each: verdict
+  unanswerable/answerable/unclear, reason phrase and kind. A code check requires the phrase's
+  words to occur in the question. Seven trial calls looked right; one phrase was the full title of
+  a treaty, so the build step will fall back to a general refusal for long phrases. Batch
+  msgbatch_01DZCoAAQcr4h3a1sD264wsp; estimated about $2.
+
+## 2026-12-31: eval review built; abstention screen collected
+
+- The CPT session rebuilt the ledger with the voice-year rule, wave 4 (the 582 skipped volumes)
+  and the date-decision fix: snapshot `ledger-2026-12-31-d34e5dbde9`
+  (`cpt/ledger-requests-from-sft.md` has its reply).
+- **Eval review** (`v3/build_eval_review.py` → `v3/review/eval_metadata.md` / `.csv`): 154 eval
+  volumes, 182 decisions (genre 77, date 46, audience 33, gender 26). Subgenre-only changes are
+  accepted automatically (Q3). Appendix of 8 train volumes (Q7), chosen from the 38 that leave a
+  held cell when v3 withdraws their genre, where the title supports the v2 label (*The
+  undergraduate study of law*, the Bermudez v. Venezuela case, *Factory legislation of Rhode
+  Island*, two agency annual reports, two travel books, an Indian travel diary). The printable
+  ledger date equals voice_year on every SFT volume, so a date decision is only ever "print
+  or withhold".
+- **Abstention screen** collected: $2.12; 1,086 of 1,095 answered (9 failed, not yet retried).
+  Verdicts: unanswerable 1,011, answerable 63, unclear 12. A sample of the "answerable" verdicts
+  reads right (the Comstock "horses", lapped vs flush joints, the gypsy moth's name). Usable
+  (unanswerable, phrase check passed, no named form): 867 questions in 547 volumes; per terminus
+  band 179 / 173 / 82 / 133 volumes against quotas 40 / 60 / 60 / 90, so every quota can be
+  filled with one question per volume. 103 failed the phrase check; they can still take a
+  general refusal. Report: `v3/work/screen_report.md`.
+
+## 2026-12-31: abstention questions drawn (step 7) and review written (step 8)
+
+- `v3/draw_abstention.py` (seed 20261231) → `v3/work/abstention_draw.csv`: 250 screened questions
+  (quotas 40 / 60 / 60 / 90 by terminus band, one per volume, no volume used twice) plus the user's
+  ten. Split inherited: 208 train (incl. the ten), 10 dev, 42 eval.
+- Synthetic dates uniform in [max(1831, terminus − 30), terminus − 5]. Periods: 77 / 50 / 62 / 56 / 15
+  (30 / 19 / 24 / 22 / 6%).
+- Refusals: 197 named, 63 general. Named only where the screen's phrase passed the check and has at
+  most 8 words. Templates are dealt from a shuffled cycle; "never met with the word X" only for
+  kind "word", with the article dropped; "familiar with it" never follows a person.
+- Review: `v3/review/abstention.md` / `.csv`, 102 questions (all 52 eval and dev, 40 train at random,
+  the user's ten). Verdict y / n (replace from the same band) / a corrected refusal.
+- Metadata prefixes are added at assembly, after the eval metadata verdicts.
+
+## 2027-01-01 — eval-metadata verdicts turned into ledger decisions
+
+- User's verdicts in `v3/review/eval_verdicts.csv`: 190 rows, none blank (y 120, v2 38, the rest
+  explicit values). `v3/verdicts_to_decisions.py` turns them into 190 gold decision rows
+  (including keep-v2) plus 3 from notes: n52 audience juvenile (user note), and two CPT-pool
+  genre relabels to `speeches (debates)` (Hawaiian Hansard HNNX98; Abridgment of the Debates of
+  Congress 32044011686235).
+- Congressional Record: the user kept `speeches (debates)` on all three eval volumes against
+  the auditor's `government` (rule P1). 36 random 400-char passages from the full texts: about
+  24 floor speech/debate, the rest bill text, referrals, inserted documents, a prayer. The series
+  has no other volumes in train or CPT; Globe and 106 Hansard volumes are already
+  `speeches (debates)`. Rule adopted: verbatim debates are speeches (debates), journals/minutes
+  stay government (legislative journal).
+- Request 4 appended to `cpt/ledger-requests-from-sft.md`: CPT session to append the 194 rows
+  and rebuild.
+- Open: HN6KXF (In Memoriam, 1900 school edition). Answer is the editor's prose introduction
+  (voice year 1900) but genre is `poetry`; user flagged the contradiction (review n133). Genre
+  decision pending.
+- HN6KXF genre decided by user: `textbook`. Added to EXTRA; file now 194 rows; request 4 updated.
+
+## 2027-01-01 — abstention review applied; year rule
+
+- Ledger rebuilt by the CPT session with the 194 review decisions: snapshot
+  `metadata/snapshots/ledger-2027-01-01-eaa6153fe2.parquet` (use this for v3).
+- User's abstention review (`v3/review/abstention.csv`, 102 items): 78 y, 24 edits, 0 rejected,
+  1 blank (n13, kept as drawn). 23 edits add a present-year sentence where the question names a
+  later year ("It is currently 1833."; "You ask about 1840, but the current date is 1832.";
+  one fused "I beg to say that I cannot answer a question about 1863 in the year 1838."). n17
+  replaced: "I cannot recount anything about the period 1847-49; the current date is 1840."
+- User's rule (2027-01-01): when the question names a year and the refusal does not, add such a
+  sentence; fuse sparingly. `v3/finalize_abstention.py` (seed 20270101) applies verdicts verbatim
+  to reviewed rows and the rule to unreviewed ones, using the user's sentence forms (12 plain,
+  "You ask about Y" at p .15 where one later year, fused at p .35 for three fusable general
+  refusals). Result: 19 unreviewed rows get the sentence (all train). Output
+  `v3/work/abstention_final.csv`, with `answer_source` user_edit 23 / year_rule 19 / drawn 218.
+- Left open for the user: 34 unreviewed rows whose question names a later year but whose
+  refusal already names it ("the Education Act of 1870"). The stated rule skips them; in review
+  the user added the sentence on 9 of 12 such rows.
+- User (2027-01-01): add the sentence to about 3/4 of the 34 rows whose refusal already names
+  the year. `P_NAMED_YEAR = 0.75`, own generator and dealer (seed 20270102) so the earlier 19
+  are unchanged; 27 of 34 drawn. Final: user_edit 23, year_rule 46, drawn 191; 69 of 260
+  refusals now state the present year.
+
+## 2027-01-01 — v3 built
+
+- `sft-experiments/variant_v3.py` (called from build_instances.py) adds *_v3 columns from
+  `metadata/snapshots/ledger-2027-01-01-eaa6153fe2.parquet`: printable (gold/trusted) genre
+  label, preface and group, date, audience, gender; period_v3 (of the printed date, else
+  voice_year); cell/holdout/restricted/matched on the frozen v2 grid. Old columns unchanged.
+  period_v3 ≠ period on 4 eval volumes whose date the user corrected across a period line
+  (HN5ADN 1863→1842, HNP514 1851→1845, HNKVXR 1873→1870, 32044097037568 1913→1910).
+- Held-class mean train sizes v2 → v3 (grid mean 123 → 116): joint 127 → 117, sft_only
+  120 → 126 (+8.6%), cpt_only 126 → 121. Unassigned train 911 → 1,322, eval 155 → 189.
+- `assemble.py --version v3` → `data/v3/`. 9,847 ordinary rows + 260 abstention rows.
+  Ordinary rows: question_core and answer identical to v2; 6,662 rows with unchanged metadata
+  have byte-identical prefixes; 3,185 changed (2,762 train, 390 eval, 33 hold). Every eval
+  change traces to a review decision or a subgenre-only change. Known-in-genotype v2 → v3:
+  date 100 → 92.9%, genre 88.3 → 84.6%, audience 99.9 → 96.5%, gender 69.0 → 64.4%.
+- Abstention rows: Date always shown; source's v3 genre/audience/gender sampled with the row's
+  own seed; 48 fall in SFT-held cells (dropped from model G, out of restricted_v3). Model G:
+  5 ordinary rows dropped for a date/genre hardcode (v2: 4). Metadataless: all 260, empty
+  Context; question_full kept as the full layout in all three files (v2 convention).
+- Tests: `structured-sft/tests/test_v3.py` 11 pass.

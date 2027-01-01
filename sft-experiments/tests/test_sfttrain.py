@@ -535,6 +535,135 @@ def test_loss_falls(tmp_path, tok, df):
     assert man["n_train"] == 8 and len(man["train_spec_ids"]) == 8
 
 
+# ----------------------------------------------------------------------------- structured data
+
+@pytest.fixture(scope="module")
+def sdf():
+    path = D.DATASETS["structured"][0]
+    if not path.exists():
+        pytest.skip(f"{path} not built (structured-sft/assemble.py)")
+    return D.load_instances(path)
+
+
+def test_structured_rows_match_instances(df, sdf):
+    """The structured file has instances.parquet's rows, splits, sets and answers."""
+    cols = ["spec_id", "split", "in_sft_full", "answer", "author_group", "period"]
+    pd.testing.assert_frame_equal(df[cols].reset_index(drop=True), sdf[cols].reset_index(drop=True))
+
+
+def test_structured_format(tok, sdf):
+    """Every training and scoring question splits where the whole text would tokenize, and
+    a question with an empty Context is the same token sequence as Model H's layout."""
+    for _, r in sdf.iterrows():
+        for col in ("question_structured", "question_full"):
+            ex = D.make_example(r.spec_id, r[col], r.answer, tok, fmt="structured")
+            assert tok.encode_ordinary(f"{r[col]}\n\nAnswer:\n{r.answer}") == ex.ids[1:-1], r.spec_id
+    r = sdf[sdf.question_structured.str.startswith("Context:\n\n")].iloc[0]
+    a = D.make_example("x", r.question_structured, r.answer, tok, fmt="structured")
+    b = D.make_example("x", r.question_core, r.answer, tok, fmt="context")
+    assert a.ids == b.ids and a.n_prompt == b.n_prompt
+    with pytest.raises(ValueError):
+        D.make_example("x", r.question_core, r.answer, tok, fmt="structured")
+
+
+def test_structured_variants_change_only_the_date(sdf):
+    from sfttrain import structured_variants as SV
+    rows = sdf[sdf.spec_id.isin(S.load_dev_slice())]
+    v = SV.build(rows)
+    assert (v.groupby("spec_id").size() == 6).all() and set(v.spec_id) == set(rows.spec_id)
+    true = v[v.variant == "true"].set_index("spec_id").question
+    for r in v[v.shift_kind == "year"].itertuples():
+        y = int(re.search(r"^Date: (\d{4})$", r.question, re.M).group(1))
+        lo, hi = map(int, r.supplied_period.split("-"))
+        assert lo <= y <= hi
+        assert re.sub(r"Date: \d{4}", "", r.question) == re.sub(r"Date: \d{4}", "", true[r.spec_id])
+    for r in v[v.variant == "undated"].itertuples():
+        assert "Date:" not in r.question and r.question.startswith("Context:\n")
+        assert re.sub(r"Date: \d{4}\n", "", true[r.spec_id]) == r.question
+
+
+@pytest.fixture(scope="module")
+def s3df():
+    path = D.DATASETS["structured_v3"][0]
+    if not path.exists():
+        pytest.skip(f"{path} not built (structured-sft/assemble.py --version v3)")
+    return D.load_instances(path)
+
+
+def test_structured_v3_loads_with_abstention_rows(s3df):
+    """v3 passes load_instances' invariants; abstention rows are flagged and never verbatim."""
+    ab = s3df[s3df.is_abstention]
+    assert len(ab) == 260 and (ab.provenance == "refusal").all()
+    assert not s3df[~s3df.is_abstention].provenance.eq("refusal").any()
+    dev = s3df[S.dev_mask(s3df)]
+    assert dev.is_abstention.sum() == 10 and (dev.split == "train").all()
+
+
+def test_v3_datasets_use_the_v3_grid(df, s3df):
+    """v3 data selects on the v3 holdout columns and cells; everything else stays on v1."""
+    assert df.attrs["grid"] == "v1" and s3df.attrs["grid"] == "v3"
+    assert D.load_instances(D.DATASETS["structured"][0]).attrs["grid"] == "v1"
+    assert (s3df.in_sft_restricted == s3df.in_sft_restricted_v3.fillna(False).astype(bool)).all()
+    assert (s3df.in_sft_matched == s3df.in_sft_matched_v3.fillna(False).astype(bool)).all()
+    assert (s3df.holdout_class == s3df.holdout_class_v3).all()
+    assert (s3df.cell == s3df.grid_genre_v3.fillna(D.UNASSIGNED) + " | " + s3df.period_v3).all()
+    held = s3df.holdout_class_v3.isin(["joint", "sft_only"])
+    for q in S.CURVE_POINTS:
+        r, m = S.select(s3df, "restricted", q), S.select(s3df, "matched", q)
+        assert not r.spec_id.isin(s3df[held].spec_id).any()
+        assert len(r) == len(m) and (r.split == "train").all()
+    # rows whose v1 and v3 grids disagree really do move
+    assert (s3df.in_sft_restricted != s3df.in_sft_restricted_v1).any()
+
+
+def test_structured_v3_variants_skip_abstention_and_undated(s3df):
+    from sfttrain import structured_variants as SV
+    rows = s3df[s3df.split == "eval"]
+    v = SV.build(rows)
+    dated = rows[~rows.is_abstention & rows.question_full.str.contains(r"(?m)^Date: ", regex=True)]
+    assert set(v.spec_id) == set(dated.spec_id)
+    assert (v.groupby("spec_id").size() == 6).all()
+    assert (v.loc[v.variant == "true", "actual_period"].values
+            == dated.set_index("spec_id").loc[v.loc[v.variant == "true", "spec_id"], "period_v3"].values).all()
+
+
+def test_structured_dev_scoring_matches_pilot_evaluation(tmp_path, tok, sdf, tiny, monkeypatch):
+    """`score --on dev --data structured` and a `data: structured` pilot evaluation score the
+    same rows and variants identically, so the untouched base pairs with the runs."""
+    from sfttrain.train import eval_rows, evaluate
+    monkeypatch.setattr(M, "load_model", lambda *a, **k: tiny)
+    monkeypatch.setattr(D, "load_tokenizer", lambda *a, **k: tok)
+    SC.main(["--model", "talkie-1930-13b-base", "--on", "dev", "--data", "structured",
+             "--checkpoint", "tiny", "--vocab", "x", "--device", "cpu",
+             "--out", str(tmp_path / "cli")])
+    summ = json.loads((tmp_path / "cli" / "summary.json").read_text())
+    assert summ["format"] == "structured" and summ["data"] == "structured"
+    cfg = _cfg(tmp_path, pilot=True, data="structured", format="structured")
+    rows = eval_rows(sdf, cfg)
+    evaluate(tiny, tok, cfg, rows, tmp_path / "pilot", "cpu", sdf, log=lambda *_: None)
+    for f in ("e1_scores.parquet", "e2_scores.parquet"):
+        a, b = (pd.read_parquet(tmp_path / d / f) for d in ("cli", "pilot"))
+        assert len(a) > 0
+        pd.testing.assert_frame_equal(a, b)
+    assert len(pd.read_parquet(tmp_path / "cli" / "e2_scores.parquet")) == 6 * len(rows)
+
+
+def test_structured_run_trains_on_sampled_context(tmp_path, tok, sdf):
+    """A `data: structured` run trains on question_structured, records its data, and keeps a
+    naturalistic run's id unchanged when the key is absent."""
+    from sfttrain.train import run_id, train
+    cfg = _cfg(tmp_path, data="structured", format="structured", stop_after_steps=2, pilot=True)
+    rd = train(cfg, model=M.tiny_model(seed=1), tok=tok, df=sdf, log=lambda *_: None)
+    man = json.loads((rd / "manifest.json").read_text())
+    assert man["data"] == "structured" and man["instances_path"].endswith("structured_instances.parquet")
+    assert not set(man["train_spec_ids"]) & S.load_dev_slice()
+    with pytest.raises(ValueError):
+        train(_cfg(tmp_path, data="structured", format="context"), model=M.tiny_model(seed=1),
+              tok=tok, df=sdf, log=lambda *_: None)
+    assert run_id(_cfg(tmp_path)) == run_id(_cfg(tmp_path, **{}))
+    assert "data" not in _cfg(tmp_path)
+
+
 # ----------------------------------------------------------------------------- GPU (10, 11)
 
 GPU = pytest.mark.skipif(not (torch.cuda.is_available() and os.environ.get("SFTTRAIN_CHECKPOINT")),

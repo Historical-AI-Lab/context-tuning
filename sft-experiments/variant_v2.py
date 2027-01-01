@@ -19,7 +19,9 @@ Columns added:
 
 Assertability (plan Q3): every STM treatise and every audited volume with a real genre can
 be stated; rump treatise, miscellany and "none" cannot. Holdout cells are those of
-holdout_cells.yaml (unchanged); split, in_sft_full and curve_u stay frozen. A pair that
+holdout_cells_v2.yaml (holdouts_v2.py, 2026-12-30), which mixes classes within genres; the
+v1 cells (holdout_cells.yaml) remain only in holdout_class / in_sft_restricted /
+in_sft_matched. split, in_sft_full and curve_u stay frozen. A pair that
 changes cell keeps its curve_u.
 """
 from pathlib import Path
@@ -32,7 +34,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 GENRE_AUDIT = ROOT / "structured-sft/genre_audit/decisions.csv"
 AUDIENCE_AUDIT = ROOT / "structured-sft/audience_audit/decisions.csv"
-CELLS = HERE / "holdout_cells.yaml"
+CELLS = HERE / "holdout_cells_v2.yaml"
 UNASSIGNED = "unassigned"
 STM = "scientific & technical treatise"
 

@@ -106,3 +106,60 @@ def test_reproducible(df, design):
     chosen, _, _ = h.draw_eval(base[~base.chrono_hold], design["seeds"]["eval"])
     frozen = set(df.author_group[df.split == "eval"])
     assert chosen == frozen
+
+
+# ---------------------------------------------------------------- v2 cells (holdouts_v2.py)
+
+DESIGN_V2 = HERE / "holdout_cells_v2.yaml"
+
+
+@pytest.fixture(scope="module")
+def design_v2():
+    return yaml.safe_load(DESIGN_V2.read_text())
+
+
+def test_v2_design_shape(design_v2):
+    cl = design_v2["classes"]
+    assert all(len(v) == 6 for v in cl.values())
+    allc = [c for v in cl.values() for c in v]
+    assert len(set(allc)) == 18
+    genre = lambda c: c.split(" | ")[0]  # noqa: E731
+    period = lambda c: c.split(" | ")[1]  # noqa: E731
+    assert not {genre(c) for c in allc} & {"poetry & drama", "periodical"}
+    assert len({genre(c) for c in allc}) == 10
+    # Two held cells in one genre are in different periods.
+    for g in {genre(c) for c in allc}:
+        ps = [period(c) for c in allc if genre(c) == g]
+        assert len(ps) == len(set(ps)) <= 2
+    # The classes are mixed within genres: every pair type occurs.
+    letter = {"joint": "J", "sft_only": "S", "cpt_only": "C"}
+    types = {}
+    for k, v in cl.items():
+        for c in v:
+            types.setdefault(genre(c), []).append(letter[k])
+    kinds = {"".join(sorted(t)) for t in types.values()}
+    assert {"CJ", "JS", "CS", "J"} <= kinds
+    assert {"".join(sorted(t)) for t in design_v2["genre_types"].values()} == kinds
+    S, C = set(design_v2["S_held_out_of_sft"]), set(design_v2["C_held_out_of_cpt"])
+    assert S == set(cl["joint"]) | set(cl["sft_only"]) and C == set(cl["joint"]) | set(cl["cpt_only"])
+    for cells in (S, C):
+        counts = pd.Series([period(c) for c in cells]).value_counts()
+        assert len(counts) == 5 and counts.between(2, 3).all()
+    for v in cl.values():
+        assert len({period(c) for c in v}) >= 4
+
+
+def test_v2_columns_follow_design(df, design_v2):
+    cls_of = {c: k for k, v in design_v2["classes"].items() for c in v}
+    assert (df.holdout_class_v2 == df.cell_v2.map(cls_of).fillna("none")).all()
+    S = set(design_v2["S_held_out_of_sft"])
+    assert (df.in_sft_restricted_v2 == (df.in_sft_full & ~df.cell_v2.isin(S))).all()
+    assert df.in_sft_matched_v2.sum() == df.in_sft_restricted_v2.sum()
+    assert not (df.in_sft_matched_v2 & ~df.in_sft_full).any()
+
+
+def test_v2_design_reproducible(design_v2):
+    import holdouts_v2 as h2
+
+    d = pd.read_parquet(INST, columns=["split", "grid_genre_v2", "period"])
+    assert h2.design(d, design_v2["seed"]) == design_v2

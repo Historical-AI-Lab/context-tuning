@@ -15,6 +15,9 @@ questions as recorded in data/question_edits_v1.csv.
 Variant v2 (2026-12-27, variant_v2.py): genre and audience corrected by the structured-sft
 audits. It relabels volumes, adding *_v2 genre, grid, holdout and audience columns.
 
+Variant v3 (2027-01-01, variant_v3.py): every printed field (genre, date, audience, gender) from a
+named snapshot of the metadata ledger, with *_v3 genre, date, period, grid and holdout columns.
+
 Outputs: data/instances.parquet, plus data/instances.csv for inspection (dict columns
 serialized as JSON).
 
@@ -32,6 +35,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import treatise_split as ts  # noqa: E402
 import variant_v2  # noqa: E402
+import variant_v3  # noqa: E402
 
 PAIRS = ROOT / "sft/work/4/pairs.jsonl"
 SPECS = ROOT / "sft/work/2/specs.jsonl"
@@ -138,6 +142,7 @@ def main():
         assert set(splits.spec_id) == set(df.spec_id), "splits_1b.parquet is out of step with the pairs"
         df = df.merge(splits, on="spec_id", how="left", validate="1:1")
     df = variant_v2.add_v2(df, GRID_V1)
+    df = variant_v3.add_v3(df)
     OUT.parent.mkdir(exist_ok=True)
     df.to_parquet(OUT.with_suffix(".parquet"), index=False)
     flat = df.copy()

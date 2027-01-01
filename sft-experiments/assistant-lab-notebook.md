@@ -740,3 +740,126 @@ context now sits in a Context block, and 10% of prompts have none.
   (tiny model; pins the bug and checks the fix against full-logit references).
 - **`jobs/chronologic_array.sbatch`**: task 0 = A, tasks 1-3 = H full set, seeds 0-2. Model A is
   rescored here rather than reusing the Delta run (fp32, older code) so A and H pair exactly.
+
+## 2026-12-29: Model B pilot results (structured data, dev slice)
+
+Output of `analysis/structured_pilot.py`, 418 dev answers, one seed. NLL in nats/100 chars;
+brackets are paired bootstrap intervals over answers (they leave out seed noise).
+
+- **Base, structured layout:** NLL 49.79; date effect 0.348, slope 0.160. The true Date line beats
+  no Date line by 0.50. The structured prompt is 0.38 better than the naturalistic one on the
+  same answers.
+- **Epochs:** overfitting starts after epoch 1 at every LR, as in the naturalistic pilot.
+  dNLL vs base by epoch (1/2/3): 1e-4 −3.01/−1.99/−0.05; 2e-4 −2.95/−0.84/+3.90;
+  4e-4 −2.32/+1.12/+10.56. The date effect keeps growing as NLL worsens (2e-4: 0.90, 0.99,
+  1.15), so again it cannot serve as the criterion.
+- **One-epoch runs:** 1e-4 −3.001, 2e-4 −3.024, 4e-4 −2.910. 2e-4 minus 1e-4 is −0.023
+  [−0.044, −0.002], about 1.4× H's seed sd (0.017), so the two are tied. 4e-4 is clearly worse
+  (+0.11 vs 2e-4). With a true one-epoch schedule (the LR decays within the epoch), 2e-4 gains
+  0.08 over epoch 1 of the 3-epoch run and 4e-4 gains 0.59.
+- **Date effect** for one-epoch runs: 0.82 / 0.85 / 0.87 (change over base +0.47 / +0.51 /
+  +0.52), rising with LR by less than H's seed sd (0.04).
+- **Decision (approved by Ted 2026-12-29):** one epoch at 2e-4, the same as H. The optimum is now bracketed (4e-4 is
+  worse) rather than at the edge of the range, and keeping H's settings means B and H differ
+  only in data and layout.
+
+## 2026-12-29: Chronologic results for A and H
+
+`analysis/chronologic_ah.py` on `runs/chronologic/` (job 3706112 failed on a missing `httpx`; rerun succeeded). The script recomputes per-question calibrated Brier as Chronologic does (sigmoid per option, Platt with 5-fold CV, unit weights), pairs models by question, and bootstraps over the 193 source books.
+
+- A, published scoring: Brier 0.1572, accuracy 0.366, matching the leaderboard's 0.1574. The best constant predictor (p=0.214 for every option) gets Brier 0.1634; chance accuracy is 0.187. Brier differences between models are therefore small in absolute terms.
+- Fixing the scoring bug costs A 2.5 points of accuracy (0.366 to 0.341) and leaves Brier about the same (+0.0024, CI spans 0).
+- H minus A, mean of three seeds (seed sd of dBrier 0.0001-0.0003):
+  - published: dBrier -0.0013 [-0.0022, -0.0003], dAcc +0.025 [+0.006, +0.046]
+  - fixed: dBrier +0.0001 [-0.0006, +0.0008], dAcc +0.024 [+0.006, +0.043]
+  - sft layout: dBrier -0.0010 [-0.0024, +0.0009], dAcc +0.032 [+0.010, +0.056]
+- Accuracy gain is consistent across scorings and seeds; the Brier gain is not. Under sft scoring H improves Brier on book- and passage-context questions (about -0.0023, tight CIs) and on every reasoning type except abstention and inference.
+- Abstention questions (62) offset the gain: A is already far worse than the constant there (0.241 vs 0.186, accuracy 0.11), and H is worse still (+0.015 under sft). Knowledge questions show the biggest accuracy gain (0.43 to 0.55).
+- The sft layout helps both models' Brier relative to the fixed Chronologic prompt (A -0.0021, H -0.0033).
+
+## 2026-12-29: Chronologic without abstention questions; the bug and abstention
+
+`analysis/chronologic_ah.py --no-abstention` drops the 62 abstention questions (804 left, 191 books) and refits Platt calibration on the rest. H minus A, mean of three seeds (seed sd 0.0001-0.0003):
+
+- published: dBrier -0.0010 [-0.0019, -0.0001], dAcc +0.027 [+0.007, +0.048]
+- fixed: dBrier -0.0019 [-0.0027, -0.0012], dAcc +0.026 [+0.005, +0.046]; A 0.1504, H 0.1484-0.1486, constant 0.1617
+- sft layout: dBrier -0.0032 [-0.0041, -0.0022], dAcc +0.036 [+0.013, +0.060]
+
+Correction to the previous entry: H is not "less willing to abstain" than A. Under fixed scoring neither model abstains: both pick "insufficient information" on 0.1-0.2% of all questions and get 5% of abstention questions right. Under published scoring both pick it on about 14% of questions and get 90% of abstention questions right. The bug drops the first answer token, so the abstention option is scored as " information" after "insufficient", an easy continuation. Chronologic's published abstention results for base models are largely produced by the bug; this matters for the camera-ready rescoring.
+
+H was trained on 8,324 question-answer instances (the full set, one epoch, 261 steps of 32; 1.39M tokens, 0.99M of them answer tokens), drawn from 3,378 source volumes.
+
+## 2026-12-30: Holdout cells v2 (joint class no longer confounded with genre)
+
+The v1 design (holdouts.py) put exactly one S and one C cell in every genre, so six genres
+held only a J cell and six only S + C: any J-vs-S or J-vs-C contrast was also a genre
+contrast (the note under the RQ2 grid in main-experimental-plan.md). Ted's decisions:
+
+- **Poetry & drama and periodical hold no cells.** Poetry & drama names its form in 70% of its
+  questions (no other genre exceeds 2% for date or genre hardcodes), so its held eval would be
+  small; periodical is the smallest genre (411 train / 75 eval pairs; smallest cell 72 / 14).
+- **Ten genres mix classes, six cells per class.** Genre types J+C ×2, J+S ×3, C+S ×3, lone C,
+  lone J, or the mirror image (J+C ×3, J+S ×2, lone S). Either gives J 6, S-only 6, C-only 6.
+  (A first version of my arithmetic assumed every genre but the lone J held a pair, which
+  forces 6/6/5; Ted pointed out the J's old partner can stay as a singleton.)
+- v1 constraints kept: two cells in one genre differ in period; S cells and C cells 2–3 per
+  period; each class covers ≥4 periods; class mean training size within ±10% of the grid mean
+  (v2 cells). Seeded search (seed 20261230), 500 valid designs (247 lone-C, 253 lone-S), one
+  picked at random.
+
+`holdouts_v2.py` → `holdout_cells_v2.yaml`. Result (lone-S variant; class means 127 / 121 / 126
+train pairs vs grid mean 124; eval pairs J 143, S 129, C 127):
+
+| Genre group | 1831–1850 | 1851–1870 | 1871–1890 | 1891–1910 | 1911–1930 |
+|---|:---:|:---:|:---:|:---:|:---:|
+| essays & oratory |  | C | J |  |  |
+| fiction |  |  |  |  | S |
+| government |  | S |  |  | C |
+| history |  | J | C |  |  |
+| instruction | J |  |  |  |  |
+| law |  |  | S | J |  |
+| life writing & travel | S |  |  | C |  |
+| periodical |  |  |  |  |  |
+| poetry & drama |  |  |  |  |  |
+| politics | C |  |  |  | J |
+| religion |  | S |  | J |  |
+| scientific & technical treatise | C |  |  |  | S |
+
+- `variant_v2.py` now reads holdout_cells_v2.yaml, so `holdout_class_v2`, `in_sft_restricted_v2`
+  and `in_sft_matched_v2` follow the new design (restricted/matched: 6,838 pairs, was 6,835).
+  The v1 columns and holdout_cells.yaml are untouched (the record of v1). split, eval, dev slice,
+  in_sft_full and curve_u are unchanged; rebuilt instances differ from the old file only in those
+  three columns (checked).
+- structured-sft/assemble.py rerun: structured and metadataless contexts unchanged; the model-G
+  file now drops 4 rows for hardcodes (was 94, 86 of them poetry & drama 1911–30) and has 9,843 rows.
+  The known model-G issue of 2026-12-28 is gone with poetry & drama's held cell.
+- CPT must strip labels from the C cells of holdout_cells_v2.yaml, not v1.
+- Tests: test_holdouts.py 12 passed (3 new v2 checks: shape and mixing, columns follow the
+  design, search reproduces the file); test_sfttrain.py 35 passed, 3 skipped.
+- Counts per v2 cell, class totals and training-set sizes: `data/holdouts_v2_report.md`
+  (`holdouts_v2.py --report-only` rewrites it from the yaml). `data/holdouts_report.md` is v1.
+  Ted updated the grid table in main-experimental-plan.md. Smallest held cell: religion
+  1891–1910 (J), 71 train / 20 eval pairs.
+
+## 2027-01-01 — structured-sft v3 wired in
+
+- `variant_v3.py` (from build_instances.py): *_v3 metadata columns from ledger snapshot
+  `ledger-2027-01-01-eaa6153fe2` (see structured-sft/assistant-lab-notebook.md). instances.parquet
+  rebuilt; every earlier column unchanged.
+- sfttrain: datasets `structured_v3`, `metadataless_v3`, `model_g_v3` (data.py, with
+  `is_structured()`); `is_abstention` column (False for other data), provenance "refusal",
+  carried in score META; train.evaluate reports `e1` without abstention rows and
+  `e1_abstention` apart; structured_variants skips abstention rows and v3 rows with no Date line
+  and uses period_v3; `subsets.dev_mask()` puts an abstention row in the dev slice when its
+  source is (10 rows), replacing direct uses of load_dev_slice in train.py and score.py.
+- Not done: training sets and cells in sfttrain still come from the v1 columns (in_sft_*,
+  grid_genre_v1 + period), for every dataset. The v2 and v3 holdout columns exist but no code
+  selects on them yet.
+- Tests: test_sfttrain.py + test_holdouts.py 49 passed, 3 skipped (needs safetensors in the env).
+- Follow-up (same day, user): the v3 datasets now select on the v3 grid. `data.GRID` maps
+  structured_v3 / metadataless_v3 / model_g_v3 to "v3"; `load_instances` then replaces
+  in_sft_restricted, in_sft_matched, holdout_class and period with their _v3 values (originals
+  kept as *_v1) and builds cells from grid_genre_v3 + period_v3; `df.attrs["grid"]` says which.
+  Naturalistic and structured (v2) stay on v1, so earlier runs reproduce. Sizes at q = .125 /
+  .25 / .5 / 1, structured_v3: full 1,034 / 2,105 / 4,251 / 8,542; restricted = matched
+  842 / 1,731 / 3,487 / 6,967 (177 abstention rows in restricted at q = 1). Tests 50 passed.

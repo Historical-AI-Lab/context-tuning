@@ -85,6 +85,16 @@ def load_dev_slice() -> set:
     return set(pd.read_csv(DEV_SLICE).spec_id.astype(str))
 
 
+def dev_mask(df: pd.DataFrame) -> pd.Series:
+    """Rows in the dev slice: the frozen v1 ids, plus (structured-sft v3) each abstention row
+    whose source question is in it, so a refusal never trains while its source is scored."""
+    dev = load_dev_slice()
+    m = df.spec_id.isin(dev)
+    if "source_spec_id" in df:
+        m |= df.is_abstention.astype(bool) & df.source_spec_id.isin(dev)
+    return m
+
+
 def main(argv=None):
     """python -m sfttrain.subsets [--force]: write the frozen dev slice and print sizes."""
     import argparse

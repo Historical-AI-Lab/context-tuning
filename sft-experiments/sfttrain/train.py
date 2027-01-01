@@ -16,6 +16,11 @@ continues bit-for-bit.
 
 --pilot trains on the set minus the frozen dev slice (D4) and evaluates on the dev slice.
 Matrix runs train on the whole set and evaluate on the eval split.
+
+`data: structured` in the config (with `format: structured`) trains on the structured-sft
+dataset instead (data.DATASETS): sampled Context blocks for training, full ones for scoring,
+and E2 date variants that change only the Date line (structured_variants.py). Without the
+key a run is naturalistic, and its run id is unchanged.
 """
 
 from __future__ import annotations
@@ -108,17 +113,28 @@ def staged_sha256(path: str | None) -> str | None:
 
 # ----------------------------------------------------------------------------- data
 
+def dataset(cfg) -> tuple:
+    """(instances path, layout, training question column, scoring question column)."""
+    name = cfg.get("data", "naturalistic")
+    if name not in D.DATASETS:
+        raise ValueError(f"unknown data {name!r}")
+    path, fmt, train_q, eval_q = D.DATASETS[name]
+    if fmt and cfg.get("format") != fmt:
+        raise ValueError(f"data {name!r} needs format {fmt!r}, not {cfg.get('format')!r}")
+    return path, fmt, train_q, eval_q
+
+
 def training_rows(df, cfg):
     rows = S.select(df, cfg["set"], cfg["q"])
     if cfg.get("pilot"):
-        rows = rows[~rows.spec_id.isin(S.load_dev_slice())]
+        rows = rows[~S.dev_mask(rows)]
     assert (rows.split == "train").all()
     return rows
 
 
 def eval_rows(df, cfg):
     if cfg.get("pilot"):
-        return df[df.spec_id.isin(S.load_dev_slice())]
+        return df[S.dev_mask(df)]
     return df[df.split == "eval"]
 
 
@@ -174,7 +190,8 @@ def save_state(run_dir: Path, model, opt, sched, step: int, epoch: int) -> None:
 
 def train(cfg: dict, model=None, tok=None, df=None, log=print) -> Path:
     """Run (or resume) one LoRA run. `model`/`tok`/`df` may be injected (tests)."""
-    df = D.load_instances() if df is None else df
+    inst_path, _, train_q, _ = dataset(cfg)
+    df = D.load_instances(inst_path) if df is None else df
     run_dir = Path(cfg.get("out_root", D.HERE / "runs")) / run_id(cfg)
     run_dir.mkdir(parents=True, exist_ok=True)
     device = torch.device(cfg.get("device") or ("cuda" if torch.cuda.is_available() else "cpu"))
@@ -183,9 +200,11 @@ def train(cfg: dict, model=None, tok=None, df=None, log=print) -> Path:
         tok = D.load_tokenizer(cfg.get("vocab"), style="base")
     pad_id = tok.eot_token
     rows = training_rows(df, cfg)
-    examples = D.examples_from_frame(rows, tok, cfg["format"], max_len=cfg["max_seq_len"])
+    examples = D.examples_from_frame(rows, tok, cfg["format"], question_col=train_q,
+                                     max_len=cfg["max_seq_len"])
     ev_rows = eval_rows(df, cfg)
-    if cfg["eval_every_epoch"] and cfg["eval_e2"] and not cfg.get("pilot"):
+    if (cfg["eval_every_epoch"] and cfg["eval_e2"] and not cfg.get("pilot")
+            and cfg.get("data", "naturalistic") == "naturalistic"):
         from .variants import OUT
         vpath = Path(cfg.get("variants", OUT))
         if not vpath.exists():                # fail now, not after an epoch of training
@@ -234,7 +253,9 @@ def train(cfg: dict, model=None, tok=None, df=None, log=print) -> Path:
             "steps_per_epoch": steps_per_epoch, "total_steps": total,
             "train_spec_ids": sorted(rows.spec_id.astype(str)),
             "eval_on": "dev_slice" if cfg.get("pilot") else "eval",
-            "instances_sha256": file_sha256(D.INSTANCES),
+            "data": cfg.get("data", "naturalistic"),
+            "instances_path": str(inst_path),
+            "instances_sha256": file_sha256(inst_path),
             "checkpoint_sha256": staged_sha256(cfg.get("checkpoint")),
             "n_trainable_params": sum(p.numel() for p in params),
             "versions": {"torch": torch.__version__, "python": platform.python_version()},
@@ -296,16 +317,27 @@ def evaluate(model, tok, cfg, ev_rows, out: Path, device, df, log=print, fn=None
     from . import variants as V
     model.eval()
     fn = fn or SC.talkie_logprob_fn(model)
-    ex = D.examples_from_frame(ev_rows, tok, cfg["format"], meta_cols=SC.META)
+    _, _, _, eval_q = dataset(cfg)
+    structured = D.is_structured(cfg.get("data", "naturalistic"))
+    ex = D.examples_from_frame(ev_rows, tok, cfg["format"], question_col=eval_q,
+                               meta_cols=SC.META)
     t1, t2 = [], []
     e1 = SC.score_examples(fn, ex, tok.eot_token, device, cfg["eval_max_tokens"], t1)
     if write:
         out.mkdir(parents=True, exist_ok=True)
         e1.to_parquet(out / "e1_scores.parquet")
         SC.save_tokens(t1, out / "e1_tokens.parquet")
-    summary = {"e1": SC.summarize(e1).iloc[0].to_dict()}
+    ab = e1.is_abstention.astype(bool) if "is_abstention" in e1 else None
+    if ab is not None and ab.any():     # abstention rows are reported apart, never pooled
+        summary = {"e1": SC.summarize(e1[~ab]).iloc[0].to_dict(),
+                   "e1_abstention": SC.summarize(e1[ab]).iloc[0].to_dict()}
+    else:
+        summary = {"e1": SC.summarize(e1).iloc[0].to_dict()}
     if cfg["eval_e2"]:
-        if cfg.get("pilot"):
+        if structured:
+            from . import structured_variants as SV
+            var = SV.build(ev_rows, eval_q)
+        elif cfg.get("pilot"):
             var, _ = V.build(df, rows_to_vary=ev_rows)
         else:
             var = __import__("pandas").read_parquet(cfg.get("variants", V.OUT))

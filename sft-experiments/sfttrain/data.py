@@ -5,7 +5,18 @@ Formats (D1):
   context  <|endoftext|>Context:\n\nQuestion:\n{q}\n\nAnswer:\n{a}<|endoftext|>
            the main plan's layout (main-experimental-plan.md, "format") with an empty Context
            header: Model H, whose context stays in the question's prose
+  structured  <|endoftext|>{q}\n\nAnswer:\n{a}<|endoftext|>, where q is a structured question
+           that already carries its own "Context:\n<fields>\n\nQuestion:\n" block (the
+           structured-sft dataset). With no fields it is the same text as `context`.
   it     <|user|>{q}<|end|><|assistant|>{a}<|end|>                 (Talkie-IT baseline only)
+
+Datasets (DATASETS): `naturalistic` is instances.parquet with question_v1 for training and
+scoring. `structured` is structured-sft's structured_instances.parquet (instances.parquet's
+rows and columns, plus the structured questions): it trains on question_structured (the
+sampled Context, with dropout) and is scored on question_full (every known field shown).
+`structured_v3`, `metadataless_v3` and `model_g_v3` are structured-sft v3 (data/v3/): metadata
+from the ledger, plus 260 abstention rows (`is_abstention`: the question dated before its
+terminus, answered with a period refusal). Every other dataset gets is_abstention False.
 
 Loss falls on the answer tokens and the closing terminator only. Text is always encoded with
 `encode_ordinary`, so literal "<|endoftext|>" or "<|end|>" inside a question or answer is
@@ -29,6 +40,36 @@ INSTANCES = HERE / "data" / "instances.parquet"
 MAX_LEN = 1024
 UNASSIGNED = "(unassigned)"
 
+DATASETS = {
+    # name: (instances file, layout, training question column, scoring question column)
+    "naturalistic": (INSTANCES, None, "question_v1", "question_v1"),
+    "structured": (HERE.parent / "structured-sft" / "data" / "structured_instances.parquet",
+                   "structured", "question_structured", "question_full"),
+    "structured_v3": (HERE.parent / "structured-sft" / "data" / "v3" / "structured_instances.parquet",
+                      "structured", "question_structured", "question_full"),
+    "metadataless_v3": (HERE.parent / "structured-sft" / "data" / "v3" / "metadataless_instances.parquet",
+                        "structured", "question_structured", "question_full"),
+    "model_g_v3": (HERE.parent / "structured-sft" / "data" / "v3" / "model_g_instances.parquet",
+                   "structured", "question_structured", "question_full"),
+}
+
+
+# Which holdout grid a dataset's sets and cells come from. v1: in_sft_* and grid_genre_v1 + period
+# (everything run so far). v3 (structured-sft v3, 2027-01-01): in_sft_restricted_v3 /
+# in_sft_matched_v3, holdout_class_v3, grid_genre_v3 + period_v3, i.e. the frozen v2 grid
+# applied to the ledger labels. in_sft_full and curve_u are the same in every grid.
+GRID = {"structured_v3": "v3", "metadataless_v3": "v3", "model_g_v3": "v3"}
+
+
+def is_structured(name: str) -> bool:
+    return DATASETS[name][1] == "structured"
+
+
+def grid_of(path: Path | str) -> str:
+    """The grid for an instances file: that of the dataset it belongs to, else v1."""
+    by_path = {Path(p).resolve(): GRID.get(name, "v1") for name, (p, *_) in DATASETS.items()}
+    return by_path.get(Path(path).resolve(), "v1")
+
 SET_COLUMNS = {
     "full": "in_sft_full",
     "restricted": "in_sft_restricted",
@@ -41,14 +82,28 @@ IT_END, IT_USER, IT_ASSISTANT = "<|end|>", "<|user|>", "<|assistant|>"
 
 # ----------------------------------------------------------------------------- loading
 
-def load_instances(path: Path | str = INSTANCES) -> pd.DataFrame:
+def load_instances(path: Path | str = INSTANCES, grid: str | None = None) -> pd.DataFrame:
     """Read instances.parquet, drop ChronoLogic 'hold' rows, add `cell` and `provenance`.
+
+    `grid` (default: the dataset's, grid_of(path)) picks the holdout grid. For v3 the standard
+    columns in_sft_restricted, in_sft_matched, holdout_class and period are replaced by their
+    v3 values, so subsets, training and scoring need no other change; the originals are kept
+    as *_v1. df.attrs["grid"] records which grid is in force.
 
     Asserts the invariants phase 1 promised: eval and training are author-disjoint, and
     the set columns only ever mark training rows.
     """
     df = pd.read_parquet(path)
     df = df[df.split != "hold"].copy()
+    grid = grid or grid_of(path)
+    if grid == "v3":
+        for c in ("in_sft_restricted", "in_sft_matched", "holdout_class", "period"):
+            df[f"{c}_v1"] = df[c]
+            df[c] = df[f"{c}_v3"]
+        for c in ("in_sft_restricted", "in_sft_matched"):
+            df[c] = df[c].fillna(False).astype(bool)
+    elif grid != "v1":
+        raise ValueError(f"unknown grid {grid!r}")
     assert set(df.split) <= {"train", "eval"}, set(df.split)
     assert df.spec_id.is_unique
     for col in SET_COLUMNS.values():
@@ -56,10 +111,16 @@ def load_instances(path: Path | str = INSTANCES) -> pd.DataFrame:
     ev = set(df.loc[df.split == "eval", "author_group"])
     tr = set(df.loc[df.split == "train", "author_group"])
     assert not ev & tr, f"{len(ev & tr)} author groups occur in both eval and train"
-    df["cell_genre"] = df.grid_genre_v1.fillna(UNASSIGNED)
+    df["cell_genre"] = df[f"grid_genre_{grid}"].fillna(UNASSIGNED)
     df["cell"] = df.cell_genre + " | " + df.period
-    df["provenance"] = [provenance(a, s) for a, s in zip(df.answer, df.source_text)]
-    return df.reset_index(drop=True)
+    if "is_abstention" not in df:
+        df["is_abstention"] = False
+    df["is_abstention"] = df.is_abstention.fillna(False).astype(bool)
+    df["provenance"] = ["refusal" if ab else provenance(a, s)
+                        for a, s, ab in zip(df.answer, df.source_text, df.is_abstention)]
+    df = df.reset_index(drop=True)
+    df.attrs["grid"] = grid
+    return df
 
 
 _NORM = re.compile(r"[^0-9a-z]+")
@@ -117,6 +178,11 @@ def render(question: str, answer: str, fmt: str = "plain") -> tuple[list, list]:
                 [f" {answer}", ("special", EOT)])
     if fmt == "context":         # "\n" ends the prompt: BPE never joins it to the next word
         return ([("special", EOT), f"Context:\n\nQuestion:\n{question}\n\nAnswer:\n"],
+                [answer, ("special", EOT)])
+    if fmt == "structured":      # the question brings its own Context block
+        if not question.startswith("Context:"):
+            raise ValueError("structured layout needs a question that starts with 'Context:'")
+        return ([("special", EOT), f"{question}\n\nAnswer:\n"],
                 [answer, ("special", EOT)])
     if fmt == "it":
         return ([("special", IT_USER), question, ("special", IT_END), ("special", IT_ASSISTANT)],

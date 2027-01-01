@@ -31,3 +31,11 @@ trap '[ $? -eq 0 ] && echo "ALL COPIED" || echo "INCOMPLETE: run the same comman
 rsync "${OPTS[@]}" "${EX[@]}" "$@" --rsync-path="mkdir -p $REMOTE/context-tuning/sft-experiments && rsync" \
     "$SFT/" "$HOST:$REMOTE/context-tuning/sft-experiments/"
 rsync "${OPTS[@]}" "${EX[@]}" "$@" --rsync-path="mkdir -p $REMOTE/talkie && rsync" "$TALKIE/" "$HOST:$REMOTE/talkie/"
+# The structured-sft dataset (gitignored parquets, rebuilt by structured-sft/assemble.py)
+STRUCT=$SFT/../structured-sft/data
+if [ -f "$STRUCT/structured_instances.parquet" ]; then
+    rsync "${OPTS[@]}" "${EX[@]}" "$@" --rsync-path="mkdir -p $REMOTE/context-tuning/structured-sft/data && rsync" \
+        "$STRUCT/" "$HOST:$REMOTE/context-tuning/structured-sft/data/"
+else
+    echo "WARNING: $STRUCT/structured_instances.parquet not built; structured runs will fail" >&2
+fi

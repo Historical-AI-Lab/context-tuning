@@ -251,6 +251,8 @@ def train(cfg: dict, state_dict=None, config=None, tok=None, df=None, log=print)
     device = (torch.device("cuda", torch.cuda.current_device())
               if cfg.get("device") != "cpu" and torch.cuda.is_available()
               else torch.device("cpu"))
+    if cfg.get("data", "naturalistic") != "naturalistic":
+        raise NotImplementedError("full fine-tuning reads the naturalistic set only (train.py has `data:`)")
     df = D.load_instances() if df is None else df
     run_dir = Path(cfg.get("out_root", D.HERE / "runs")) / run_id(cfg)
     run_dir.mkdir(parents=True, exist_ok=True)
