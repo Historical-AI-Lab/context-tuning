@@ -1,0 +1,29 @@
+barcode,title,first_label,proposed_genre,gold,winner,verdict,note
+3.20441E+13,"Ambrose Foster's patent improved building block, or Artificial granite",law,guide,treatise (STM),suggestion,treatise (STM),
+HN2BX1,Elements necessary to the formation of business character,politics,guide,lectures,suggestion,lectures,"but this is quite hard, and guide is acceptable"
+3.2044E+13,Victor Emmanuel's political work,politics,periodical (magazine),fiction,suggestion,periodical (magazine),"this is actually a volume of the Atlantic monthly, miscataloged"
+HNRPSL,Papers read before the Jews College Literary Society during the session 1886-7,religion,periodical (society journal),lectures,suggestion,lectures,but periodical (society journal) is defensible and acceptable
+HW2LAH,The Psychical Congress in Paris : also a paper on the cure of two cases of paranoia,religion,periodical (society journal),,suggestion,periodical (society journal),
+3.20441E+13,"Remarks made by Mr.Wilkins, at a social meeting, March 8,1855",politics,religion,speeches,suggestion,speeches,
+HX2X76,"Tribute of the Chamber of Commerce of the state of New York to the memory of Horace B. Claflin : adopted January 7, 1886",politics,speeches,biography,suggestion,biography,
+3.20441E+13,"Dedication of the Memorial Hall, in Dedham, September 29, 1868 : with an appendix",government,speeches,history,suggestion,speeches,
+3.20441E+13,"Province of British Columbia, Canada. Its climate and resources; with information for emigrants",government,travel (geography),guide,suggestion,travel (geography),
+HC28EY,Psycho-analysis : a brief account of the Freudian theory,religion,treatise (STM),,suggestion,treatise (STM),"I know we said not to include psychology, but I was uncertain about that: this is defensibly ""medicine"""
+3.2044E+13,Psychology,religion,treatise (STM),textbook,suggestion,treatise (STM),
+HNHWTJ,The fundamentals of psychology; a brief account of the nature and development of mental processes for the use of teachers,religion,treatise (STM),textbook,suggestion,treatise (STM),
+HN5EPC,Scientific mental healing,religion,treatise (STM),,suggestion,treatise (STM),"defensibly ""medical"""
+3.2044E+13,The emotions and the will,religion,treatise (STM),,suggestion,treatise (STM),this one
+3.2044E+13,"Genius and degeneration, a psychological study",religion,treatise (STM),,suggestion,,"probably better to leave this without a genre label, but it's defensibly a treatise"
+3.20441E+13,"Adjustments of the compass, transit, and level",politics,treatise (STM),guide,suggestion,guide,
+HC4YEE,Hygiene of the nursery; including the general regimen and feeding of infants and children,periodical,treatise (STM),guide,suggestion,guide,
+HN3MQL,Seekers after God,religion,biography,religion,both,both,this is a biography with express religious intent
+AH6RLM,"Robert Owen, and his social philosophy",politics,biography,politics (political theory),both,both,
+3.20441E+13,"Memorials concerning Anna M. Thorne and Sarah M. Upton, deceased, of the Religious Society of Friends within the limits of the Yearly Meeting of New York, with some of their last expressions",religion,biography,religion,both,biography,
+3.20441E+13,Publications,periodical (society journal),diary,periodical (society journal),suggestion,periodical (society journal),
+3.20441E+13,Recess studies,politics,essays,politics (social question),suggestion,both,"both are defensible: these are essays, mostly on political subjects"
+HB261E,"General regulations for the government of officers and employes of the Wilmington, Charlotte and Rutherford rail road company, and for running the trains of the same. Adopted May 24, 1872. To go into effect June 1st, 1872",law,guide,law,suggestion,law,
+3.2044E+13,Minutes of the ... annual meeting,religion,periodical (society journal),religion,both,religion,
+HX4I6K,A review of Wisconsin's legislative apportionment act of 1891,law,politics,law,both,both,
+HNYUQ3,"Attitude of the readjusters of Virginia concerning the state debt, free schools, a free ballot, and a fair count",politics,speeches,politics (economics),both,speeches,
+3.20441E+13,South Carolina. Resources and population. Institutions and industries,government,travel (geography),government (report),suggestion,government (report),
+3.2044E+13,"Memoir, geographical, political, and commercial, on the present state, productive resources, and capabilities for commerce, of Siberia, Manchuria, and the Asiatic Islands of the Northern Pacific Ocean; and on the importance of opening commercial intercourse with those countries, etc. Addressed to his excellency, James K. Polk, President of the United States",government,travel (geography),government (report),suggestion,government (report),

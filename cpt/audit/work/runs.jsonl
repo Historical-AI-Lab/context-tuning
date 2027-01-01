@@ -1,0 +1,21 @@
+{"model": "claude-haiku-5-5", "effort": "low", "prompt_hash": "56f02c4e99", "batch_id": "msgbatch_01FmNtYWs6qK8MvHY3488JJ4", "n": 753, "submitted": 1798670859.56572, "collected": true}
+{"model": "claude-haiku-5-5", "effort": "medium", "prompt_hash": "56f02c4e99", "batch_id": "msgbatch_01NusciBDPqZH2ZPjPfBF3R4", "n": 753, "submitted": 1798670862.818388, "collected": true}
+{"model": "claude-sonnet-5-6", "effort": "low", "prompt_hash": "56f02c4e99", "batch_id": "msgbatch_0114PTT21nF6j1J5Vu486FjF", "n": 753, "submitted": 1798670866.085184, "collected": true}
+{"model": "claude-sonnet-5-6", "effort": "low", "prompt_hash": "dcc5af1010", "batch_id": "msgbatch_01GWWsJJA5cZmuY7yndeSU4v", "n": 753, "submitted": 1798672353.910232, "collected": true}
+{"set": "scoped", "model": "claude-sonnet-5-6", "effort": "low", "prompt_hash": "dcc5af1010", "batch_id": "msgbatch_01Do7oAuvHqNkrQuMvzi8HDG", "n": 5000, "submitted": 1798672994.157027, "collected": true}
+{"set": "scoped", "model": "claude-sonnet-5-6", "effort": "low", "prompt_hash": "dcc5af1010", "batch_id": "msgbatch_01FyGadaDFUUAQBnWfbePrRm", "n": 5000, "submitted": 1798673007.229482, "collected": true}
+{"set": "scoped", "model": "claude-sonnet-5-6", "effort": "low", "prompt_hash": "dcc5af1010", "batch_id": "msgbatch_01PGVPk2iySnuzqems7PgD9M", "n": 5000, "submitted": 1798673020.141856, "collected": true}
+{"set": "scoped", "model": "claude-sonnet-5-6", "effort": "low", "prompt_hash": "dcc5af1010", "batch_id": "msgbatch_017HgGrN1XHsNw87nuwwkP34", "n": 1505, "submitted": 1798673024.209245, "collected": true}
+{"set": "wave1", "model": "claude-sonnet-5-6", "effort": "low", "prompt_hash": "dcc5af1010", "batch_id": "msgbatch_01HmUPM4jA5ev1dbuZsVZbj9", "n": 5000, "submitted": 1798675224.152962, "collected": true}
+{"set": "wave1", "model": "claude-sonnet-5-6", "effort": "low", "prompt_hash": "dcc5af1010", "batch_id": "msgbatch_018f1Rf5R9rQFLNPoSGKU4sr", "n": 5000, "submitted": 1798675241.150409, "collected": true}
+{"set": "wave1", "model": "claude-sonnet-5-6", "effort": "low", "prompt_hash": "dcc5af1010", "batch_id": "msgbatch_01QmratTco4PF8hx5QUCTbud", "n": 5000, "submitted": 1798675321.332791, "collected": true}
+{"set": "wave1", "model": "claude-sonnet-5-6", "effort": "low", "prompt_hash": "dcc5af1010", "batch_id": "msgbatch_011s2i7TNVMFf28BWSD3LQF9", "n": 5000, "submitted": 1798675384.511675, "collected": true}
+{"set": "wave1", "model": "claude-sonnet-5-6", "effort": "low", "prompt_hash": "dcc5af1010", "batch_id": "msgbatch_017imAapwj8mQ2Y6jJC8X7Vt", "n": 5000, "submitted": 1798675436.915853, "collected": true}
+{"set": "wave1", "model": "claude-sonnet-5-6", "effort": "low", "prompt_hash": "dcc5af1010", "batch_id": "msgbatch_011KEZMwvPLV2xiqQpSJc3NE", "n": 1152, "submitted": 1798675450.033334, "collected": true}
+{"set": "wave1b", "model": "claude-sonnet-5-6", "effort": "low", "prompt_hash": "dcc5af1010", "batch_id": "msgbatch_01AEEMTZjCUx5NYbAMyUZqfi", "n": 111, "submitted": 1798675452.536416, "collected": true}
+{"set": "wave2", "model": "claude-sonnet-5-6", "effort": "low", "prompt_hash": "dcc5af1010", "batch_id": "msgbatch_01KFqUpwM9L5s43FSeAjT8Hu", "n": 63, "submitted": 1798675869.25397, "collected": true}
+{"set": "wave1", "model": "claude-sonnet-5-6", "effort": "low", "prompt_hash": "dcc5af1010", "batch_id": "msgbatch_01VmP97CYv1cmFzpWHxVebUb", "n": 1, "submitted": 1798675871.2593868, "collected": true}
+{"set": "second", "model": "claude-sonnet-5-6", "effort": "medium", "prompt_hash": "dcc5af1010", "batch_id": "msgbatch_014bWs36Ucg5kGrFxVRaLDH8", "n": 1939, "submitted": 1798678699.870593, "collected": true}
+{"set": "second_calib", "model": "claude-sonnet-5-6", "effort": "medium", "prompt_hash": "dcc5af1010", "batch_id": "msgbatch_0182MXYwdYFDuskKCizUgBdu", "n": 142, "submitted": 1798678997.5194721, "collected": true}
+{"set": "wave3_sft", "model": "claude-sonnet-5-6", "effort": "low", "prompt_hash": "dcc5af1010", "batch_id": "msgbatch_013sishigcVmmCAf6zVGtj4G", "n": 126, "submitted": 1798690355.103252, "collected": true}
+{"set": "wave4_sft", "model": "claude-sonnet-5-6", "effort": "low", "prompt_hash": "dcc5af1010", "batch_id": "msgbatch_01TQNDwN8qHsmzkraUaD5oue", "n": 582, "submitted": 1798763504.425417, "collected": true}

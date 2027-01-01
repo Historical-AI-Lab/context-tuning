@@ -1,0 +1,57 @@
+{
+  "built": "2027-01-01",
+  "ledger_snapshot": "metadata/snapshots/ledger-2027-01-01-eaa6153fe2.parquet",
+  "selection_sha256": "a2ffe2de52a2",
+  "seed": "cpt-prefix-20261231",
+  "order_seed": "cpt-order-20261231",
+  "p_empty": 0.1,
+  "p_field": {
+    "date": 0.85,
+    "genre": 0.85,
+    "audience": 0.6,
+    "gender": 0.6,
+    "nationality": 0.6,
+    "occupation": 0.6
+  },
+  "field_order": [
+    "date",
+    "genre",
+    "audience",
+    "gender",
+    "nationality",
+    "occupation"
+  ],
+  "labels": {
+    "date": "Date",
+    "genre": "Genre",
+    "audience": "Audience",
+    "gender": "Author gender",
+    "nationality": "Author nationality",
+    "occupation": "Author occupation"
+  },
+  "model_g_drops": [
+    "date",
+    "genre"
+  ],
+  "model_g_volumes": 9807,
+  "context_len": 2048,
+  "counts": {
+    "train": {
+      "instances": 1080746,
+      "shards": 109,
+      "text_tokens": 2000702458,
+      "volumes": 43496
+    },
+    "dev": {
+      "instances": 10985,
+      "shards": 2,
+      "text_tokens": 20325657,
+      "volumes": 441
+    }
+  },
+  "instance_format": "<|endoftext|> + prefix + text; n_prompt = 1 + n_prefix_tokens; loss on text",
+  "boundary_check": {
+    "sampled": 2000,
+    "mismatched": 0
+  }
+}
