@@ -1,0 +1,37 @@
+{
+ "built_by": "cpt/train/cpttrain/mismatch.py",
+ "seed": "cpt-mismatch-20270101",
+ "periods": [
+  [
+   1831,
+   1850
+  ],
+  [
+   1851,
+   1870
+  ],
+  [
+   1871,
+   1890
+  ],
+  [
+   1891,
+   1910
+  ],
+  [
+   1911,
+   1930
+  ]
+ ],
+ "from": "metadata/dev-*",
+ "n_instances": 10985,
+ "pool_sizes": {
+  "date": 94,
+  "genre": 44,
+  "audience": 2,
+  "gender": 2,
+  "nationality": 9,
+  "occupation": 80
+ },
+ "used_train_fallback": false
+}

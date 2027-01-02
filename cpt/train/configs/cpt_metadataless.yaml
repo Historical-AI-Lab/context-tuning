@@ -1,0 +1,33 @@
+# Run 2. Ordinary CPT: models C, D, D′ (main-experimental-plan.md). Every prefix is the empty
+# header 'Context:' plus a blank line. Also scored with the metadata and mismatched prefixes, to
+# see whether plain CPT makes metadata useful.
+variant: metadataless
+tag: C
+eval_variants: [metadataless, metadata, mismatched]
+lr: 1.0e-5                   # peak; set to the pilot's choice before the production runs
+schedule: wsd                # warmup, hold, linear decay (sequence-of-training.md)
+warmup_tokens: 40000000      # 0 -> peak over the first 40M text tokens
+decay_start_tokens: 1800000000   # hold the peak to 1.8B, then decay linearly
+min_lr_frac: 0.1             # ... to 1e-6 at 2.0B
+betas: [0.9, 0.95]
+weight_decay: 0.01           # matrices only, not the gains
+grad_clip: 1.0
+batch_size: 256              # instances per step (~474k text tokens); 4,221 steps for 2.0B
+micro_batch_size: 4          # per GPU per pass; raise after the smoke job reports memory
+total_tokens: null           # the whole stream (2.0B text tokens)
+drop_last: true              # the last 170 instances make a short batch: left out
+milestones: [40000000, 100000000, 200000000, 500000000, half, 1800000000]   # plus final
+grad_checkpoint: true
+compute_dtype: bfloat16
+max_seq_len: 2048
+save_state: true             # ~160 GB, rewritten in place
+save_state_every_tokens: 200000000
+max_minutes: 600             # each 12-hour job saves state and exits after 10 h
+eval_at_checkpoints: true
+eval_at_start: true
+eval_max_instances: null     # all 10,985 dev instances
+eval_micro_batch_size: 8
+checkpoint: ~/scratch_ssci-tunder/tunder/talkie-weights/talkie-1930-13b-base/final.ckpt
+vocab: ~/scratch_ssci-tunder/tunder/talkie-weights/vocab.txt
+out_root: ~/scratch_ssci-tunder/tunder/cpt-runs
+data_root: ~/scratch_ssci-tunder/tunder/context-tuning/cpt/data

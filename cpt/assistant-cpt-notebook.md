@@ -707,3 +707,128 @@ Both read the built `cpt/data/` and the ledger snapshot named in the manifest.
   `cpt/prefixes.py build` rerun: exactly 221 instances' metadata prefixes differ (164 in model G,
   since 4 of the 9 are G-withheld), all from those 9 volumes. Report and review sample
   regenerated. 64 tests pass.
+
+## 2027-01-01 — CPT training code (`cpt/train/`)
+
+The trainer is `cpt/train/cpttrain/` (`data.py`, `train.py`). There is one config per variant:
+`cpt_metadataless` for C, D and D′; `cpt_metadata` for E, F, F′ and I; `cpt_model_g` for G. There
+is also `cpt_smoke`. Skipjack scripts are in `cpt/train/jobs/` and the usage notes in
+`cpt/train/README.md`. 16 tests pass. Nothing has been submitted.
+
+- **Where.** The code lives in `cpt/train/` and imports `sfttrain` rather than forking it.
+  - It reuses `build_sharded`, `make_optimizer`, `save_model`, `save_state`, `load_state`,
+    `my_micro_batches`, `sharded_logprob_fn` and `collate`, so CPT and full-fine-tuning SFT do
+    the same arithmetic.
+  - The import works through `$SFT_ROOT`, or the relative path `../../sft-experiments`, which
+    is the same on Skipjack.
+  - The SFT sync script was left alone; `cpt/train/jobs/sync_to_skipjack.sh` copies
+    `cpt/train`, and `cpt/data` with `--data`.
+- **Full fine-tuning, not LoRA.** This is continued pretraining on 2B tokens, so every weight
+  trains, as in `train_fsdp`. Each 13B run needs at least 2 GPUs.
+- **Data path.** The corpus is read as a stream, shard by shard, and each process tokenizes only
+  its own micro-batches. Nothing is tokenized up front, and there is no shuffle.
+  - Step *s* takes rows `[s·B, (s+1)·B)`.
+  - Micro-batches are consecutive rows. There is no sort by length within a step: padding is
+    only 3.9% without it, and unsorted micro-batches keep the order plain to audit.
+  - Every row is checked: its `instance_id` must match across text and prefix, and its token
+    counts must match the stored ones.
+- **Leakage (§5.4).** Each instance is one right-padded row, never packed. A test checks that
+  a row's log-probabilities are the same alone and in a batch whose neighbours have different
+  prefixes.
+- **Hyperparameters (my defaults; not tuned).**
+  - Batch of 256 instances, about 474k text tokens, giving 4,222 steps.
+  - lr 2e-5 with 2% warmup, then cosine decay to 10% over the whole run.
+  - AdamW (0.9, 0.95), weight decay 0.1 on matrices only, clipping at 1.0.
+  - Milestone saves at 50M, 200M, 500M and 1B tokens (steps 106, 422, 1056, 2111), plus final.
+- **Dev evaluation.** All 10,985 dev instances are scored at the start and at every save, under
+  the run's own prefixes and the empty prefix. G is also scored under the full metadata
+  prefixes, and C under the metadata prefixes. The summary reports bits per character, and
+  information gain over the empty prefix by period and by field. This is the quick
+  per-field check of §5.5.
+- **Long runs.** `--max-minutes` saves the sharded state and exits. `cpt_run.sbatch` is meant
+  to be submitted as `--array=0-3%1`, a chain of 12-hour jobs that each resume. A test shows
+  that resume and pause are bit for bit: the losses and the final model bytes are the same.
+- **Verified locally.**
+  - The tests pass.
+  - A tiny-model dry run on the real shards completed for all three variants (3 steps, saves,
+    dev scores).
+  - All 3 × 111 shard pairs are aligned, the longest instance is 2,007 tokens, and stored
+    counts match the tokenizer on 300 sampled instances per split and variant.
+  - Not verified: anything on GPU or with the 13B model. That is the job of `cpt_smoke.sbatch`.
+
+**Open points for the user.**
+1. **The schedule and intermediate checkpoints.** The cosine schedule covers the whole 2B run,
+   so the 50M–1B checkpoints are taken at high learning rate, before the decay. They are fine
+   for loss curves. If they are meant to stand in for "a 200M-token CPT model", separate
+   shorter runs (`--total-tokens`), or a `schedule: wsd` with decay branches, would be cleaner.
+2. **"Run each CPT twice"** (main plan). With a fixed order and no dropout, a second run with
+   another seed would be bit-identical. Two runs mean something only with a different order or
+   a different sample. If that is wanted, it needs a second order seed in `prefixes.py`.
+3. **Learning rate.** 2e-5 is a guess: Talkie's final pretraining learning rate is not known
+   here. The smoke job's loss curve is one cue; a short sweep over the first 50M tokens would
+   be better.
+
+## 2027-01-01 — CPT trainer revised to `sequence-of-training.md`
+
+The user settled the run sequence, schedule and pilot in `sequence-of-training.md` (with notes
+from Astra). That resolves the three open points above:
+1. The schedule is now warmup, stable, decay, so intermediate checkpoints sit at a constant rate.
+2. The replication varies the passage sample and order, not a seed.
+3. A pilot chooses the learning rate.
+
+The user accepted two additions, both now also recorded in that file:
+- a throwaway cooldown for each pilot candidate;
+- mismatched prefixes built from the dev set's own values.
+
+**Changes to `cpt/train/`.**
+- **Schedule.** The schedule is set in text tokens: warmup to 40M, hold to 1.8B, linear decay to
+  0.1× at 2.0B. Peak lr is 1e-5 until the pilot chooses. Weight decay is 0.01.
+- **Saves.** Models are saved at 40M, 100M, 200M, 500M, `half`, 1.8B and the end.
+- **Dropped batch.** `drop_last` leaves out the short last batch (170 instances), so the stream is
+  4,221 full steps and both halves end on step boundaries.
+- **Halves.** X is the stored stream up to the step where 1.0B tokens have been seen (step 2111),
+  and Y is the rest. The `half` milestone is the end of the first half in either order. The
+  replicate corpus records it in its manifest.
+- **Stop point.** `--stop-at-tokens` and `--stop-at-half` save the model and the state, then exit.
+  The full run's schedule is kept, and the stop point is left out of the run id. So a pilot
+  candidate *is* run 1 interrupted at 100M, and 4a/4b continue from the half. Tested bit for bit
+  against an uninterrupted run.
+- **Cooldown.** `--cooldown-tokens` loads a run's state read-only and decays linearly from the
+  current rate to 0.1× over the next N tokens. It writes only a log and dev scores, to
+  `<run>-cool<N>/`. The pilot uses 20M tokens (43 steps).
+- **Mismatched prefixes.** `cpttrain/mismatch.py` wrote `cpt/data/mismatched/dev-*.parquet`
+  (seed `cpt-mismatch-20270101`).
+  - Every printed value is replaced: dates by a year in another period, other fields by another
+    dev value, frequency-weighted. Empty prefixes stay empty.
+  - The dev set offered an alternative for every field, so the builder's fallback to train
+    values was not needed.
+  - Longest mismatched instance: 2,001 tokens.
+  - `summarize` adds `discrimination_bpc` (metadata against mismatched, empty prefixes left out).
+    Every run now scores the mismatched prefixes.
+- **Replicate corpus.** `cpttrain/replicate.py` builds Y then X, each half in a fresh stratified
+  order (seed `cpt-order-replicate-20270101`, same construction as `prefixes.py`), for the
+  metadata and metadataless variants. Dev shards are copied unchanged.
+  - Built locally into the scratchpad in about 2 minutes, with a 24 GB peak.
+  - Checks passed: the halves hold exactly Y and X, both variants are aligned row for row, and
+    the first 20k rows match Y's period shares to 0.0002 and its stratum-group shares to
+    0.00006.
+  - Order sha256 `46e0ec368249…` (full hash in the README).
+  - I recommend building it on Skipjack with `jobs/cpt_build_replicate.sbatch` rather than
+    uploading it, and checking the hash.
+- **Configs and jobs.** New configs `cpt_metadata_rep.yaml` (tag E-rep) and
+  `cpt_metadataless_rep.yaml` (C-rep). New jobs `cpt_pilot.sbatch` (array 0–2: stop at 100M,
+  then cooldown) and `cpt_build_replicate.sbatch`. The smoke job now exercises the stop, the
+  cooldown and the resume. `cpt_run.sbatch` takes the data folder from the config.
+
+**Verified.**
+- 21 tests pass.
+- A tiny-model dry run on the real shards worked: the pilot stopped at a milestone, the cooldown
+  branched from it, the run resumed and finished, and a run on the replicate corpus completed.
+- Not verified: anything on GPU or with the 13B model. Nothing has been submitted.
+
+**Notes.**
+- The halves are passage-disjoint but not volume-disjoint.
+- A mismatched date can cross a period boundary by a single year, so date discrimination is
+  conservative.
+- Disk is the tightest constraint: about 185 GB of models per run, 160 GB per resume state, and
+  about 640 GB while the pilot's three candidates all exist.

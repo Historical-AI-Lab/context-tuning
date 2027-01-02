@@ -17,3 +17,10 @@ Built by `cpt/prefixes.py build`; seeds, counts and the ledger snapshot are in `
 - **Variants.** metadata: models E, F, F′, I. metadataless: C, D, D′. model_g: metadata minus the
   Date and Genre lines for volumes that may belong to a `C_held_out_of_cpt` cell.
 - **Dev.** `dev-*` shards: 1% of volumes, author-disjoint from train, no SFT volumes.
+- **Mismatched** (`mismatched/dev-*`, added 2027-01-01 by `cpt/train/cpttrain/mismatch.py`): the
+  metadata dev prefixes with every printed value replaced by a wrong one, for discrimination.
+  Dev only; not a training variant.
+- **Provenance and rebuilding.** `manifest.json` names the ledger snapshot and selection hash;
+  `report.md` describes coverage (`cpt/report.py report`). Built from `cpt/work/windows/`, which
+  was deleted on 2027-01-01 because `text/` holds the same text. To rebuild after a ledger change,
+  rerun `cpt/windows.py run` (PRO-G40 mounted; deterministic), then `cpt/prefixes.py build`.
